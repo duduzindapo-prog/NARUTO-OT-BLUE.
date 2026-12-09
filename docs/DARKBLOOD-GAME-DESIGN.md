@@ -104,3 +104,7 @@ O catálogo `darkfantasy/data/loot-progression.json` documenta as recompensas re
 ## Segunda missão: Cemitério Velho
 
 Após concluir a caça de três lobos, o Guia libera a missão do Cemitério Velho. O jogador derrota três esqueletos comuns e recebe 250 moedas e duas poções de vida. O progresso usa storages individuais e um evento de morte separado, e o comando `!cemeteryquest` inicia, consulta e conclui a tarefa. A missão só é liberada depois da primeira, evitando pular a progressão. Os scripts são validados por sintaxe Lua no workflow; a recompensa, o evento e o fluxo ainda precisam de teste dentro do servidor em execução.
+
+## Terceira missão: Cripta Carmesim
+
+Depois de concluir a missão do Cemitério Velho, o Guia libera a Cripta Carmesim. O jogador derrota dois Vampiros Menores e, em seguida, o Senhor Carmesim. O comando `!cryptquest` inicia e consulta o progresso e entrega uma recompensa única de 500 moedas e três poções de vida. O evento de morte só avança a etapa correspondente, e o estado de conclusão é gravado antes da tentativa de entrega para impedir repetição da recompensa. Os scripts entram na validação de sintaxe Lua e nos arquivos de registro do TFS. O fluxo completo ainda precisa de teste com servidor e banco de dados em execução.
