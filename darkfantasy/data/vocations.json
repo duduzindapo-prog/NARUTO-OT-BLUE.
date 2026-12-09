@@ -1,10 +1,12 @@
 {
   "game": "DARKBLOOD",
-  "version": 1,
+  "version": 2,
+  "engine": "The Forgotten Server 1.6",
+  "note": "IDs follow the stock TFS 1.6 data/XML/vocations.xml. Do not reorder these IDs.",
   "vocations": [
-    {"id": 1, "key": "knight", "name": "Knight", "role": "frontline", "weapons": ["sword", "axe", "club", "shield"]},
-    {"id": 2, "key": "sorcerer", "name": "Sorcerer", "role": "magic_damage", "weapons": ["wand", "rod"]},
-    {"id": 3, "key": "paladin", "name": "Paladin", "role": "ranged", "weapons": ["bow", "crossbow"]},
-    {"id": 4, "key": "druid", "name": "Druid", "role": "support_control", "weapons": ["wand", "rod"]}
+    {"id": 4, "key": "knight", "name": "Knight", "server_name": "Knight", "role": "frontline", "weapons": ["sword", "axe", "club", "shield"]},
+    {"id": 1, "key": "sorcerer", "name": "Sorcerer", "server_name": "Sorcerer", "role": "magic_damage", "weapons": ["wand", "rod"]},
+    {"id": 3, "key": "paladin", "name": "Paladin", "server_name": "Paladin", "role": "ranged", "weapons": ["bow", "crossbow"]},
+    {"id": 2, "key": "druid", "name": "Druid", "server_name": "Druid", "role": "support_control", "weapons": ["wand", "rod"]}
   ]
 }
