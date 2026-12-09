@@ -1,0 +1,10 @@
+{
+  "game": "DARKBLOOD",
+  "version": 1,
+  "regions": [
+    {"key": "vila_do_crepusculo", "name": "Vila do Crepúsculo", "type": "safe_town", "pvp": false},
+    {"key": "bosque_dos_corvos", "name": "Bosque dos Corvos", "type": "hunting_area", "recommended_level": 1},
+    {"key": "cemiterio_velho", "name": "Cemitério Velho", "type": "hunting_area", "recommended_level": 8},
+    {"key": "cripta_carmesim", "name": "Cripta Carmesim", "type": "dungeon", "recommended_level": 15}
+  ]
+}
