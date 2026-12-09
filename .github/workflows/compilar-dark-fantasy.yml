@@ -280,6 +280,10 @@ jobs:
           required_monsters = {"Wolf", "Spider", "Bat", "Lobo Sombrio", "Esqueleto Errante", "Vampiro Menor", "Senhor Carmesim"}
           if not required_monsters.issubset(monster_names):
               raise SystemExit(f"Spawns de monstros ausentes: {required_monsters - monster_names}")
+          lesser_vampires = [node for node in spawns.findall(".//monster") if node.attrib.get("name") == "Vampiro Menor"]
+          crimson_lords = [node for node in spawns.findall(".//monster") if node.attrib.get("name") == "Senhor Carmesim"]
+          if len(lesser_vampires) < 2 or len(crimson_lords) != 1:
+              raise SystemExit("A Cripta Carmesim precisa de pelo menos dois Vampiros Menores e um Senhor Carmesim")
           assert (world / "darkblood.otbm").stat().st_size > 1000
           print("OK: OTBM gerado e XML de spawn/casas legíveis")
           PY
