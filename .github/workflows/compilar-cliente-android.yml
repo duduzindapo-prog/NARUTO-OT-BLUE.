@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches:
-      - main
+      - dark-fantasy-reboot
     paths:
       - ".github/workflows/compilar-cliente-android.yml"
 
@@ -59,7 +59,7 @@ RUN mkdir -p /opt/vcpkg/downloads \\
       - name: Publicar APK de teste
         uses: actions/upload-artifact@v4
         with:
-          name: naruto-ot-blue-cliente-android
+          name: darkblood-cliente-android
           path: dist/*.apk
           if-no-files-found: error
           retention-days: 7
