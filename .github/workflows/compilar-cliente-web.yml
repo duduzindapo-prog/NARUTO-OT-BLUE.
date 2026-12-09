@@ -1,0 +1,66 @@
+name: Compilar cliente web DARKBLOOD
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [dark-fantasy-reboot]
+    paths:
+      - ".github/workflows/compilar-cliente-web.yml"
+      - "docs/CLIENTE-OTCLIENT-WEB.md"
+      - "assets/branding/**"
+
+permissions:
+  contents: read
+
+jobs:
+  build-web:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - name: Baixar projeto DARKBLOOD
+        uses: actions/checkout@v4
+
+      - name: Baixar OTClient na mesma revisão do APK
+        run: |
+          git init otclient
+          git -C otclient remote add origin https://github.com/opentibiabr/otclient.git
+          git -C otclient fetch --depth 1 origin 0ddb025a37749a23ac635169f8651d74ad289e68
+          git -C otclient checkout --detach FETCH_HEAD
+
+      - name: Aplicar identidade DARKBLOOD ao cliente web
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          shell = Path("otclient/browser/shell.html")
+          html = shell.read_text()
+          html = html.replace("<title>Loading</title>", "<title>DARKBLOOD</title>", 1)
+          shell.write_text(html)
+          print("Identidade DARKBLOOD aplicada ao shell web")
+          PY
+
+      - name: Preparar Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Compilar OTClient WebAssembly
+        run: |
+          docker buildx build \
+            --progress=plain \
+            --target web-artifacts \
+            --output type=local,dest=./web-dist \
+            -f otclient/Dockerfile.browser \
+            otclient
+
+      - name: Verificar arquivos web
+        run: |
+          test -f web-dist/otclient.html
+          test -f web-dist/otclient.js
+          test -f web-dist/otclient.wasm
+          find web-dist -maxdepth 1 -type f -printf '%f %k KB\\n' | sort
+
+      - name: Publicar cliente web para teste
+        uses: actions/upload-artifact@v4
+        with:
+          name: darkblood-cliente-web
+          path: web-dist/
+          if-no-files-found: error
+          retention-days: 7
