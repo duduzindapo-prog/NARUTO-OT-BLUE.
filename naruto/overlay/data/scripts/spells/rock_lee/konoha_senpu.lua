@@ -15,7 +15,7 @@ end
 spell:name("Konoha Senpu")
 spell:words("konoha senpu")
 spell:group("attack")
-spell:level(6)
+spell:level(1)
 spell:mana(0)
 spell:cooldown(8000)
 spell:needTarget(true)
