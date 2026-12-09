@@ -41,9 +41,17 @@ jobs:
           actual = {v["key"] for v in vocations["vocations"]}
           if actual != expected or len(vocations["vocations"]) != 4:
               raise SystemExit("Catálogo de vocações inválido")
+          import xml.etree.ElementTree as ET
+          stock = ET.parse("tfs/data/XML/vocations.xml").getroot()
+          stock_vocations = {int(node.attrib["id"]): node.attrib["name"] for node in stock.findall("vocation")}
+          for vocation in vocations["vocations"]:
+              if stock_vocations.get(vocation["id"]) != vocation["server_name"]:
+                  raise SystemExit(f"Vocation ID incompatível com TFS: {vocation}")
+          if len({v["id"] for v in vocations["vocations"]}) != 4:
+              raise SystemExit("IDs de vocações duplicados")
           if len({r["key"] for r in regions["regions"]}) != len(regions["regions"]):
               raise SystemExit("IDs de regiões duplicados")
-          print("OK: 4 vocações e regiões iniciais validadas")
+          print("OK: 4 vocações, IDs TFS e regiões iniciais validados")
           creatures = json.loads((root / "creatures.json").read_text())
           if len(creatures["creatures"]) < 5:
               raise SystemExit("Lista de criaturas inicial muito pequena")
@@ -52,6 +60,13 @@ jobs:
               if not target.is_file():
                   raise SystemExit(f"Criatura não encontrada na base TFS: {creature['key']} ({target})")
           print(f"OK: {len(creatures['creatures'])} criaturas encontradas na base TFS")
+          overlay = Path("projeto/darkfantasy/overlays/data")
+          for relative in ["creaturescripts/creaturescripts.xml", "creaturescripts/scripts/darkblood_welcome.lua", "talkactions/talkactions.xml", "talkactions/scripts/darkblood.lua"]:
+              if not (overlay / relative).is_file():
+                  raise SystemExit(f"Overlay ausente: {relative}")
+          ET.parse(overlay / "creaturescripts/creaturescripts.xml")
+          ET.parse(overlay / "talkactions/talkactions.xml")
+          print("OK: overlay Lua/XML DARKBLOOD validado")
           PY
 
       - name: Instalar dependências
@@ -69,6 +84,7 @@ jobs:
           mkdir -p dist/darkblood
           cp tfs/build/tfs dist/darkblood/
           cp -a tfs/data dist/darkblood/
+          cp -a projeto/darkfantasy/overlays/data/. dist/darkblood/data/
           cp tfs/config.lua.dist dist/darkblood/
           cp tfs/schema.sql dist/darkblood/
           cp projeto/docs/DARKBLOOD-GAME-DESIGN.md dist/darkblood/
