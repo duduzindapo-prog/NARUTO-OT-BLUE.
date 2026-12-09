@@ -77,6 +77,27 @@ jobs:
                   raise SystemExit(f"Arquivo de monstro ausente: {monster_file}")
               ET.parse(monster_file)
           print("OK: progressão e quatro monstros originais DARKBLOOD validados")
+          # Validate combat stats and every custom monster loot reference against TFS items.xml.
+          for entry in custom_root.findall("monster"):
+              monster_file = Path("projeto/darkfantasy/overlays/data/monster") / entry.attrib["file"]
+              monster = ET.parse(monster_file).getroot()
+              if not monster.attrib.get("name") or int(monster.attrib.get("experience", "0")) < 1:
+                  raise SystemExit(f"Nome/experiência inválidos: {monster_file}")
+              health = monster.find("health")
+              if health is None or int(health.attrib.get("max", "0")) < 1:
+                  raise SystemExit(f"Vida inválida: {monster_file}")
+              for attack in monster.findall("./attacks/attack"):
+                  if int(attack.attrib.get("interval", "0")) < 500:
+                      raise SystemExit(f"Intervalo de ataque inseguro/inválido: {monster_file}")
+              for loot in monster.findall("./loot/item"):
+                  item_id = int(loot.attrib.get("id", "0"))
+                  chance = int(loot.attrib.get("chance", "0"))
+                  countmax = int(loot.attrib.get("countmax", "1"))
+                  if not any(lo <= item_id <= hi for lo, hi in item_ranges):
+                      raise SystemExit(f"Item de loot não existe no TFS: {item_id} ({monster_file})")
+                  if not 0 <= chance <= 100000 or countmax < 1:
+                      raise SystemExit(f"Chance/quantidade de loot inválida: {monster_file}")
+          print("OK: atributos de combate e itens de loot dos monstros validados")
           progression = json.loads((root / "spell-progression.json").read_text())
           spell_classes = {v["key"]: v["spells"] for v in progression["vocations"]}
           if set(spell_classes) != expected or len(progression["vocations"]) != 4:
