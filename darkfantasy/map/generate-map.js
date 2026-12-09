@@ -39,7 +39,9 @@ function buildBuilding(x1, y1, x2, y2, floorId, wallId, doorSide, doorAt) {
   for (let y = y1; y <= y2; y++) {
     for (let x = x1; x <= x2; x++) {
       const boundary = x === x1 || x === x2 || y === y1 || y === y2;
-      addTile(x, y, floorId, { protection: true });
+      const tile = getTile(x, y);
+      tile.tileid = floorId;
+      tile.zones = { protection: true };
       if (boundary) {
         const isDoorGap =
           (doorSide === "south" && y === y2 && x === doorAt) ||
@@ -76,7 +78,8 @@ buildBuilding(26, 7, 31, 14, 405, 5261, "south", 28);
 
 // Depot chest and lamps. These IDs are present in the TFS 1.6 item catalog.
 putItem(20, 10, 2594, { depotId: 1 });
-putItem(11, 11, 2044);
+putItem(9, 10, 2044);
+putItem(13, 10, 2044);
 putItem(16, 22, 2044);
 putItem(22, 22, 2044);
 
@@ -95,8 +98,6 @@ const treePositions = [
 ];
 for (const [x,y] of treePositions) putItem(x, y, 2701);
 
-// A few scattered grave markers at the edge of the forest.
-for (const [x,y] of [[47,26],[50,29],[55,33]]) putItem(x, y, 2044);
 
 const map = {
   version: otbm.__VERSION__,
