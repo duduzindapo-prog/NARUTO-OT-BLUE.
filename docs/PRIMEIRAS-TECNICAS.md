@@ -5,6 +5,8 @@ Foram adicionados dois scripts RevScriptSys ao overlay do TFS 1.6:
 - **Naruto — Rasengan**: técnica de alvo único, desbloqueio no nível 25, custo 45 de mana/chakra e recarga de 28 segundos.
 - **Sasuke — Katon: Gōkakyū no Jutsu**: técnica de fogo contra um alvo, desbloqueio no nível 1, custo 16 de mana/chakra e recarga de 10 segundos.
 
+- **Hinata e Neji — Byakugan**: ativação temporária de 30 segundos, com bônus de combate; custo 12 de mana/chakra e recarga de 30 segundos. O script restringe o uso aos personagens 7 (Hinata) e 11 (Neji). A percepção visual especial ainda depende de integração no cliente.
+
 ## Importante
 - O TFS ainda usa a mana nativa como reserva temporária de chakra. A interface do cliente ainda não foi alterada para exibir “Chakra”.
 - Os valores de dano são provisórios e precisam de testes dentro do servidor.
