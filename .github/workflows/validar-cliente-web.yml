@@ -38,3 +38,8 @@ jobs:
           grep -q 'id="attack"' web-client/index.html
       - name: Validar JavaScript
         run: node --check web-client/app.js
+
+      - name: Validar contrato do gateway
+        run: |
+          python3 -m json.tool web-client/gateway-message.schema.json > /dev/null
+          grep -q 'HTTPS/WSS' docs/WEB-GATEWAY-PROTOCOL.md
