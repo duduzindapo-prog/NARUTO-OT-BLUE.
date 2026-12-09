@@ -99,6 +99,10 @@ const treePositions = [
 for (const [x,y] of treePositions) putItem(x, y, 2701);
 
 
+if (tiles.length !== 64 * 48) throw new Error("Expected exactly 3,072 map tiles");
+const uniquePositions = new Set(tiles.map(tile => `${tile.x},${tile.y}`));
+if (uniquePositions.size !== tiles.length) throw new Error("Duplicate map tile coordinates detected");
+
 const map = {
   version: otbm.__VERSION__,
   identifier: 0,
