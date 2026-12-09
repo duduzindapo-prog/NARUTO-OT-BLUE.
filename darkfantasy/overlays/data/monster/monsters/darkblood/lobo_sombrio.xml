@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<monster name="Lobo Sombrio" nameDescription="um lobo sombrio" race="blood" experience="28" speed="170">
+  <health now="40" max="40" />
+  <look type="27" corpse="5968" />
+  <targetchange interval="4000" chance="0" />
+  <flags>
+    <flag summonable="0" /><flag attackable="1" /><flag hostile="1" />
+    <flag illusionable="1" /><flag convinceable="0" /><flag pushable="1" />
+    <flag canpushitems="0" /><flag canpushcreatures="0" /><flag targetdistance="1" />
+    <flag staticattack="90" /><flag runonhealth="8" />
+  </flags>
+  <attacks><attack name="melee" interval="2000" min="0" max="-22" /></attacks>
+  <defenses armor="1" defense="2" />
+  <elements><element icePercent="-15" /><element firePercent="10" /></elements>
+  <loot>
+    <item id="2148" chance="65000" countmax="4" />
+    <item id="2666" chance="35000" countmax="1" />
+  </loot>
+</monster>
