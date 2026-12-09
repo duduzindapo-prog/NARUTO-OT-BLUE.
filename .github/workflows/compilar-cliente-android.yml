@@ -19,6 +19,9 @@ jobs:
       - name: Baixar OTClient compatível
         run: git clone --depth 1 https://github.com/opentibiabr/otclient.git otclient
 
+      - name: Fixar revisao do OTClient
+        run: git -C otclient checkout 0ddb025a37749a23ac635169f8651d74ad289e68
+
       - name: Preparar download do FreeType com tentativas
         run: |
           python3 - <<'PY'
