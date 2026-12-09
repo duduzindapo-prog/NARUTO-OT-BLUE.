@@ -2,7 +2,7 @@
 // Generate the first DARKBLOOD OTBM test map using the MIT-licensed OTBM2JSON writer.
 const fs = require("fs");
 const path = require("path");
-const otbm = require(process.argv[2]);
+const otbm = require(path.resolve(process.argv[2]));
 const outDir = process.argv[3];
 if (!otbm || !outDir) throw new Error("Usage: node generate-map.js <otbm2json.js> <output-world-dir>");
 fs.mkdirSync(outDir, { recursive: true });
