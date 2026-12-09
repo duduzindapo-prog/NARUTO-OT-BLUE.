@@ -14,6 +14,10 @@ combat:setCallback(CALLBACK_PARAM_LEVELMAGICVALUE, "onGetFormulaValues")
 
 local spell = Spell(SPELL_INSTANT)
 function spell.onCastSpell(creature, variant)
+    if creature:getStorageValue(45002) ~= 1 then
+        creature:sendTextMessage(MESSAGE_EVENT_ADVANCE, "Esta tecnica pertence a outro personagem.")
+        return false
+    end
     return combat:execute(creature, variant)
 end
 
