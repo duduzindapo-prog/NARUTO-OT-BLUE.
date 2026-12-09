@@ -101,6 +101,13 @@ jobs:
           print("OK: manifesto dos 11 outfits 13.10; IDs finais aguardam integração.")
           PY
 
+      - name: Validar ferramenta de sprites PNG
+        run: |
+          test -f projeto/tools/validar_sprite.py
+          test -f projeto/naruto/overlay/data/naruto/sprites/naruto/README.md
+          python3 -m py_compile projeto/tools/validar_sprite.py
+          echo "OK: validador PNG e entrada do Naruto presentes"
+
       - name: Validar sintaxe dos scripts Lua Naruto
         run: |
           set -e
