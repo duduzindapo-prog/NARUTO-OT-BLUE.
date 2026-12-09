@@ -1,0 +1,37 @@
+name: Preparar base TFS 1.6
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  prepare:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Baixar personalizações do projeto
+        uses: actions/checkout@v4
+
+      - name: Baixar The Forgotten Server 1.6
+        uses: actions/checkout@v4
+        with:
+          repository: otland/forgottenserver
+          ref: v1.6
+          path: tfs
+
+      - name: Aplicar arquivos Naruto OT BLUE
+        run: |
+          if [ -d naruto/overlay ]; then
+            cp -a naruto/overlay/. tfs/
+          fi
+
+      - name: Empacotar código-fonte
+        run: tar -czf naruto-ot-blue-tfs-source.tar.gz -C tfs .
+
+      - name: Publicar pacote
+        uses: actions/upload-artifact@v4
+        with:
+          name: naruto-ot-blue-tfs-source
+          path: naruto-ot-blue-tfs-source.tar.gz
+          retention-days: 7
