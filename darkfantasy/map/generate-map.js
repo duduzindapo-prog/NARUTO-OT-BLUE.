@@ -75,6 +75,7 @@ for (let y = 17; y <= 29; y++) {
 buildBuilding(7, 7, 15, 15, 413, 371, "east", 11);
 buildBuilding(17, 7, 24, 14, 405, 5261, "south", 20);
 buildBuilding(26, 7, 31, 14, 405, 5261, "south", 28);
+buildBuilding(26, 16, 31, 22, 413, 371, "south", 28);
 
 // Depot chest and lamps. These IDs are present in the TFS 1.6 item catalog.
 putItem(20, 10, 2594, { depotId: 1 });
