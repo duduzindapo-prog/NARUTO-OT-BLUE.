@@ -24,3 +24,8 @@ Não distribuir APKs de fontes desconhecidas. Não considerar o cliente compatí
 Referências:
 - https://github.com/opentibiabr/otclient
 - https://github.com/opentibiabr/otclient/blob/main/docs/building/android.md
+
+
+## Revisão fixada
+
+O workflow fixa o OTClient na revisão `0ddb025a37749a23ac635169f8651d74ad289e68` para evitar que uma mudança na branch principal altere silenciosamente a compilação. A revisão ainda precisa gerar um APK e passar por teste em aparelho.
