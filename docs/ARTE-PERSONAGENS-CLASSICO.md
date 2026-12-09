@@ -1,28 +1,40 @@
-# Direcao de arte — Naruto clássico
+# Pipeline de sprites e compatibilidade de assets
 
-## Objetivo
-Criar 11 personagens jogáveis com pixel art 2D legível no mapa, mantendo a leitura visual de um MMORPG no estilo Tibia. A arte precisa funcionar em escala pequena, nas quatro direções e durante a caminhada.
+## Decisão técnica atual
 
-## Primeira amostra visual
-A primeira exploração visual apresenta Naruto, Sasuke e Sakura em quatro vistas. Ela serve apenas como referência de aparência e paleta: não é um spritesheet final, não tem transparência garantida e ainda não pode ser importada como outfit do OTClient.
+O cliente candidato é OTClient OpenTibiaBR e o servidor usa TFS 1.6 com protocolo 13.10. Ainda não foi concluída uma compilação Android funcional nem um teste de login. Portanto, não vamos inventar IDs de outfits, dimensões de frames ou formato de importação antes de confirmar a revisão e o carregador de assets do cliente que realmente será distribuído.
 
-## Padrão técnico a validar
-- Alvo inicial: células de 32×32 pixels.
-- Quatro direções: sul, oeste, leste e norte.
-- Animações planejadas: parado e caminhada.
-- Fundo transparente, sem sombra ou cenário embutidos.
-- Paleta limitada e contorno nítido.
-- O tamanho final e a quantidade de frames serão confirmados após validar os assets e a versão do OTClient.
+O OTClient possui fluxos distintos de assets conforme a versão do cliente. A documentação upstream de instalação automática descreve, por exemplo, assets modernos em `data/things/<version>/`; isso não prova que esse seja o formato aplicável ao nosso alvo 13.10.
 
-## Ordem de produção
-1. Validar o formato real de assets do cliente Android escolhido.
-2. Fechar Naruto, Sasuke e Sakura como primeiro trio.
-3. Criar os outros oito personagens clássicos.
-4. Criar sprites separados para Akamaru e clones.
-5. Converter/importar os sprites no pacote de assets do cliente.
-6. Registrar os outfits no cliente e no servidor e testar no mapa.
+## Pipeline obrigatório
 
-## Regra importante
-Não preencher `outfitId` no catálogo enquanto o outfit não estiver realmente dentro dos assets do cliente. Uma imagem de referência ou PNG isolado não cria automaticamente um outfit utilizável no jogo.
+1. Fixar uma revisão do OTClient para que as builds sejam reproduzíveis.
+2. Confirmar no código dessa revisão como o cliente seleciona e carrega os assets para o protocolo 13.10.
+3. Identificar o formato de sprites e a ferramenta de importação compatível com essa versão.
+4. Criar um personagem de teste com quatro direções e animação de caminhada no formato-fonte correto.
+5. Importar o personagem no cliente e validar no Android.
+6. Registrar o outfit correspondente no servidor, sem IDs provisórios.
+7. Só então produzir e integrar os outros dez personagens.
 
-A lista completa de conceitos e os requisitos de integração estão em `naruto/overlay/data/naruto/sprite-design-classico.json`.
+## Regras de arte
+
+- A arte-fonte deve ter fundo transparente.
+- Manter a mesma escala, âncora dos pés, contorno e paleta em todos os personagens.
+- As quatro direções devem manter os mesmos acessórios e detalhes.
+- Não usar imagens de referência, montagens ou spritesheets de apresentação diretamente como assets do jogo.
+- Akamaru e clones são entidades visuais separadas, não partes do outfit do Kiba/Naruto.
+
+## Estado
+
+- [x] Catálogo conceitual dos 11 personagens.
+- [x] Direção visual inicial de Naruto, Sasuke e Sakura.
+- [ ] Revisão do cliente Android compilada e testada.
+- [ ] Formato de assets 13.10 confirmado no código do cliente.
+- [ ] Personagem técnico de teste importado e exibido no jogo.
+- [ ] Onze outfits finais registrados e testados.
+
+## Referências
+
+- OTClient OpenTibiaBR: https://github.com/opentibiabr/otclient
+- Guia upstream de assets: https://github.com/opentibiabr/otclient/blob/main/docs/client-assets-auto-install.md
+- Guia Android do projeto: https://github.com/opentibiabr/otclient/blob/main/docs/building/android.md
