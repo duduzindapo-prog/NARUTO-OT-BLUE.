@@ -1,7 +1,7 @@
 {
   "game": "DARKBLOOD",
   "version": 1,
-  "note": "Progressao inicial de habilidades. Catalogo de design; nao representa ainda magias registradas no runtime do TFS.",
+  "note": "Progressao inicial de 16 habilidades. As oito magias dos niveis 8 e 14 estao implementadas no overlay TFS; as de niveis 22 e 30 permanecem planejadas e todas ainda precisam de teste em servidor ativo.",
   "vocations": [
     {
       "key": "knight",
@@ -93,8 +93,8 @@
           "name": "Leque de Flechas",
           "level": 14,
           "mana": 14,
-          "kind": "ranged_area",
-          "description": "Dispara flechas em uma pequena área frontal."
+          "kind": "ranged",
+          "description": "Dispara uma sequência rápida de flechas contra um alvo."
         },
         {
           "key": "silver_mark",
