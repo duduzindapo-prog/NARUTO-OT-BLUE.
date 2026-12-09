@@ -40,7 +40,7 @@ jobs:
           xml = path.read_text(encoding="utf-8")
           entry = '    <monster name="Clone das Sombras" file="monsters/clone_das_sombras.xml" />'
           if entry not in xml:
-              xml = xml.replace("</monsters>", entry + "\\n</monsters>")
+              xml = xml.replace("</monsters>", entry + "\n</monsters>")
               path.write_text(xml, encoding="utf-8")
           PY
 
