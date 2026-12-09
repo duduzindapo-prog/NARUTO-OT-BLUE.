@@ -26,15 +26,15 @@
 	<talkaction words="/removetutor" separator=" " script="remove_tutor.lua" />
 	<talkaction words="/looktype" separator=" " script="looktype.lua" />
 	<talkaction words="/summon" separator=" " script="place_summon.lua" />
-	<talkaction words="/chameleon" script="chameleon.lua" />
+	<talkaction words="/chameleon" separator=" " script="chameleon.lua" />
 	<talkaction words="/addskill" separator=" " script="add_skill.lua" />
 	<talkaction words="/mccheck" script="mc_check.lua" />
 	<talkaction words="/ghost" script="ghost.lua" />
 	<talkaction words="/clean" script="clean.lua" />
 	<talkaction words="/hide" script="hide.lua" />
 	<talkaction words="/reload" separator=" " script="reload.lua" />
+
 	<!-- player talkactions -->
-	<talkaction words="!darkblood" script="darkblood.lua" />
 	<talkaction words="!buypremium" script="buy_premium.lua" />
 	<talkaction words="!buyhouse" script="buy_house.lua" />
 	<talkaction words="!sellhouse" separator=" " script="sell_house.lua" />
@@ -42,4 +42,12 @@
 	<talkaction words="!changesex" script="change_sex.lua" />
 	<talkaction words="!uptime" script="uptime.lua" />
 	<talkaction words="!deathlist" separator=" " script="death_list.lua" />
+	<talkaction words="!kills" script="kills.lua" />
+	<talkaction words="!online;/online" script="online.lua" />
+	<talkaction words="!serverinfo" script="server_info.lua" />
+
+	<!-- test talkactions -->
+	<talkaction words="!z" separator=" " script="magic_effect.lua" />
+	<talkaction words="!x" separator=" " script="animation_effect.lua" />
+	<talkaction words="!darkblood" script="darkblood.lua" />
 </talkactions>
