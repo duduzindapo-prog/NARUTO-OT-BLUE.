@@ -36,4 +36,16 @@
   <instant group="attack" name="Raizes Espinhosas" words="exevo darkblood tera" level="22" mana="24" range="4" needtarget="1" blockwalls="1" aggressive="1" cooldown="7000" groupcooldown="2000" needlearn="0" script="darkblood/briar_root.lua">
     <vocation name="Druid" />
   </instant>
+  <instant group="support" name="Muralha de Ferro" words="utamo darkblood gran" level="30" mana="28" selftarget="1" aggressive="0" cooldown="12000" groupcooldown="2000" needlearn="0" script="darkblood/iron_wall.lua">
+    <vocation name="Knight" />
+  </instant>
+  <instant group="attack" name="Tempestade do Vazio" words="exevo darkblood mort" level="30" mana="48" aggressive="1" cooldown="9000" groupcooldown="2000" needlearn="0" script="darkblood/void_storm.lua">
+    <vocation name="Sorcerer" />
+  </instant>
+  <instant group="attack" name="Chuva de Flechas" words="exevo darkblood con hur" level="30" mana="38" aggressive="1" cooldown="9000" groupcooldown="2000" needlearn="0" script="darkblood/rain_of_arrows.lua">
+    <vocation name="Paladin" />
+  </instant>
+  <instant group="healing" name="Recuperacao Maior" words="adura darkblood gran" level="30" mana="42" selftarget="1" aggressive="0" cooldown="8000" groupcooldown="2000" needlearn="0" script="darkblood/greater_recovery.lua">
+    <vocation name="Druid" />
+  </instant>
 </spells>
