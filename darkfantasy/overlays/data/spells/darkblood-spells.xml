@@ -12,4 +12,16 @@
   <instant group="healing" name="Toque Restaurador" words="adura darkblood" level="8" mana="10" selftarget="1" aggressive="0" cooldown="5000" groupcooldown="2000" needlearn="0" script="darkblood/mending_touch.lua">
     <vocation name="Druid" />
   </instant>
+  <instant group="attack" name="Golpe Pesado" words="exori darkblood gran" level="14" mana="8" range="1" needtarget="1" aggressive="1" cooldown="4000" groupcooldown="2000" needlearn="0" script="darkblood/heavy_strike.lua">
+    <vocation name="Knight" />
+  </instant>
+  <instant group="attack" name="Pulso Sombrio" words="exevo darkblood umbra" level="14" mana="18" range="4" needtarget="1" blockwalls="1" aggressive="1" cooldown="5000" groupcooldown="2000" needlearn="0" script="darkblood/dark_pulse.lua">
+    <vocation name="Sorcerer" />
+  </instant>
+  <instant group="attack" name="Leque de Flechas" words="exori darkblood con" level="14" mana="14" range="4" needtarget="1" blockwalls="1" aggressive="1" cooldown="5000" groupcooldown="2000" needlearn="0" script="darkblood/fan_of_arrows.lua">
+    <vocation name="Paladin" />
+  </instant>
+  <instant group="attack" name="Estilhaco de Gelo" words="exevo darkblood frigo" level="14" mana="14" range="4" needtarget="1" blockwalls="1" aggressive="1" cooldown="4000" groupcooldown="2000" needlearn="0" script="darkblood/frost_shard.lua">
+    <vocation name="Druid" />
+  </instant>
 </spells>
