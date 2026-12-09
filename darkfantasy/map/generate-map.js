@@ -134,6 +134,36 @@ buildDungeonRoom(48, 15, 61, 22, { side: "north", at: 57 });
 paveDungeonCorridor(39, 9, 43, 9); // forest entrance
 paveDungeonCorridor(50, 9, 53, 9); // first to second chamber
 paveDungeonCorridor(57, 12, 57, 15); // descent to the boss chamber
+ 
+// Cemitério Velho: walled graveyard south of the forest road.
+function buildCemetery() {
+  const x1 = 34, y1 = 31, x2 = 43, y2 = 44;
+  // Stone walk from the forest road to the cemetery gate.
+  for (let y = 27; y <= 31; y++) {
+    const tile = getTile(38, y);
+    tile.tileid = 19744;
+    tile.items = [];
+  }
+  // Carve the graveyard interior and its stone perimeter.
+  for (let y = y1; y <= y2; y++) {
+    for (let x = x1; x <= x2; x++) {
+      const tile = getTile(x, y);
+      tile.tileid = 413;
+      tile.items = [];
+      const boundary = x === x1 || x === x2 || y === y1 || y === y2;
+      const gate = y === y1 && x === 38;
+      if (boundary && !gate) putItem(x, y, 371);
+    }
+  }
+  // Low stone grave markers leave clear lanes for movement and hunting.
+  for (const [x, y] of [[36,34],[40,34],[36,38],[40,38],[36,42],[40,42]]) {
+    putItem(x, y, 371);
+  }
+  // Lanterns mark the gate and the rear corners.
+  for (const [x, y] of [[35,32],[42,32],[35,43],[42,43]]) putItem(x, y, 2044);
+}
+buildCemetery();
+
 
 
 if (tiles.length !== 64 * 48) throw new Error("Expected exactly 3,072 map tiles");
@@ -191,9 +221,10 @@ const spawnXml = `<?xml version="1.0" encoding="UTF-8"?>
     <monster name="Spider" x="0" y="0" z="${Z}" spawntime="75" />
     <monster name="Bat" x="1" y="1" z="${Z}" spawntime="75" />
   </spawn>
-  <spawn centerx="${BASE_X + 51}" centery="${BASE_Y + 37}" centerz="${Z}" radius="3">
-    <monster name="Esqueleto Errante" x="0" y="0" z="${Z}" spawntime="100" />
-    <monster name="Esqueleto Errante" x="2" y="1" z="${Z}" spawntime="100" />
+  <spawn centerx="${BASE_X + 38}" centery="${BASE_Y + 37}" centerz="${Z}" radius="2">
+    <monster name="Esqueleto Errante" x="-1" y="0" z="${Z}" spawntime="100" />
+    <monster name="Esqueleto Errante" x="1" y="0" z="${Z}" spawntime="100" />
+    <monster name="Esqueleto Errante" x="0" y="2" z="${Z}" spawntime="100" />
   </spawn>
   <spawn centerx="${BASE_X + 46}" centery="${BASE_Y + 8}" centerz="${Z}" radius="1">
     <monster name="Vampiro Menor" x="0" y="0" z="${Z}" spawntime="150" />
