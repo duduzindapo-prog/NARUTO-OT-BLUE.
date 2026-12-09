@@ -15,7 +15,7 @@ end
 spell:name("Golpe de Chakra")
 spell:words("golpe chakra")
 spell:group("attack")
-spell:level(5)
+spell:level(1)
 spell:mana(12)
 spell:cooldown(9000)
 spell:needTarget(true)
