@@ -6,7 +6,10 @@
     "resource": "chakra (temporariamente representado por mana no TFS até a interface ser adaptada)",
     "unlock": "por nível e missão; técnicas avançadas não ficam disponíveis desde o início",
     "cooldowns": "cada técnica terá recarga própria",
-    "outfits": "IDs reservados; sprites 2D serão adicionados depois, sem usar IDs fictícios como se já existissem"
+    "outfits": "IDs reservados; sprites 2D serão adicionados depois, sem usar IDs fictícios como se já existissem",
+    "characterStorage": 45002,
+    "clanStorage": 45001,
+    "characterSelection": "permanente nesta primeira versao; IDs correspondem ao storageId"
   },
   "characters": [
     {
@@ -41,7 +44,9 @@
           "cooldownSeconds": 28,
           "description": "Técnica aprendida durante a fase clássica; golpe concentrado de alto impacto."
         }
-      ]
+      ],
+      "storageId": 1,
+      "outfitStatus": "pendente_sprite"
     },
     {
       "id": "sasuke",
@@ -75,7 +80,9 @@
           "cooldownSeconds": 30,
           "description": "Investida elétrica de alto impacto, disponível na etapa avançada do clássico."
         }
-      ]
+      ],
+      "storageId": 2,
+      "outfitStatus": "pendente_sprite"
     },
     {
       "id": "sakura",
@@ -109,7 +116,9 @@
           "cooldownSeconds": 35,
           "description": "Ajuda um aliado próximo com suporte; efeito final será balanceado no jogo."
         }
-      ]
+      ],
+      "storageId": 3,
+      "outfitStatus": "pendente_sprite"
     },
     {
       "id": "shikamaru",
@@ -143,7 +152,9 @@
           "cooldownSeconds": 38,
           "description": "Reduz temporariamente a mobilidade de um inimigo."
         }
-      ]
+      ],
+      "storageId": 4,
+      "outfitStatus": "pendente_sprite"
     },
     {
       "id": "ino",
@@ -177,7 +188,9 @@
           "cooldownSeconds": 35,
           "description": "Detecta presenças próximas por um breve período."
         }
-      ]
+      ],
+      "storageId": 5,
+      "outfitStatus": "pendente_sprite"
     },
     {
       "id": "choji",
@@ -211,7 +224,9 @@
           "cooldownSeconds": 30,
           "description": "Amplia um membro para um golpe pesado."
         }
-      ]
+      ],
+      "storageId": 6,
+      "outfitStatus": "pendente_sprite"
     },
     {
       "id": "hinata",
@@ -245,7 +260,9 @@
           "cooldownSeconds": 14,
           "description": "Golpe preciso que enfraquece temporariamente o alvo."
         }
-      ]
+      ],
+      "storageId": 7,
+      "outfitStatus": "pendente_sprite"
     },
     {
       "id": "kiba",
@@ -279,7 +296,9 @@
           "cooldownSeconds": 32,
           "description": "Marca um alvo para facilitar o rastreamento."
         }
-      ]
+      ],
+      "storageId": 8,
+      "outfitStatus": "pendente_sprite"
     },
     {
       "id": "shino",
@@ -313,7 +332,9 @@
           "cooldownSeconds": 35,
           "description": "Insetos formam uma proteção temporária."
         }
-      ]
+      ],
+      "storageId": 9,
+      "outfitStatus": "pendente_sprite"
     },
     {
       "id": "rock_lee",
@@ -347,7 +368,9 @@
           "cooldownSeconds": 55,
           "description": "Técnica avançada ligada à abertura dos portões; terá custo de energia e penalidade após o uso."
         }
-      ]
+      ],
+      "storageId": 10,
+      "outfitStatus": "pendente_sprite"
     },
     {
       "id": "neji",
@@ -381,7 +404,9 @@
           "cooldownSeconds": 40,
           "description": "Sequência de golpes precisos nos pontos de chakra."
         }
-      ]
+      ],
+      "storageId": 11,
+      "outfitStatus": "pendente_sprite"
     }
   ]
 }
