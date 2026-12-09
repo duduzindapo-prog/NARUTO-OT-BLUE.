@@ -62,3 +62,10 @@ Entrar, andar pela vila, sair para uma área inicial, derrotar uma criatura, gan
 
 ## Fora do escopo inicial
 PvP complexo, casas, guerras de guilda, dezenas de vocações e mundo enorme. Entram depois que o loop básico estiver estável.
+
+
+## Equipamento inicial por vocação
+
+No primeiro login, cada personagem recebe um conjunto único, entregue uma única vez e controlado por storage: Knight recebe clava e escudo; Sorcerer recebe wand e spellbook; Paladin recebe arco e flechas; Druid recebe rod e spellbook. Todos recebem proteção básica de couro. Os IDs dos itens são conferidos contra o catálogo TFS 1.6 na compilação. A entrega está implementada em script, mas ainda precisa de teste dentro de um servidor em execução.
+
+A Boticária do Crepúsculo fica na construção ao sul do salão comercial e vende três poções iniciais. Seu NPC foi incluído no XML de spawn gerado pelo mapa.
