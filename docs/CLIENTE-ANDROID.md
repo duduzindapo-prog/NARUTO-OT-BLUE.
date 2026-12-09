@@ -7,6 +7,10 @@ O candidato inicial é `opentibiabr/otclient`:
 - O repositório inclui trabalho de suporte mobile.
 - A documentação de compilação Android atualmente descreve um processo com Android Studio e dependências locais; portanto, ainda não temos um APK pronto e validado para este projeto.
 
+## Compilação automatizada
+
+Foi adicionado o workflow manual `.github/workflows/compilar-cliente-android.yml`. No GitHub, abra **Actions → Compilar cliente Android → Run workflow**. Ele tenta compilar o projeto oficial usando o `Dockerfile.android` do próprio OTClient e publica o APK como artefato por 7 dias. A compilação ainda precisa terminar com sucesso e o APK precisa ser instalado e testado no aparelho.
+
 ## Plano de validação
 
 1. Preparar uma compilação Android reproduzível em CI, se todas as dependências puderem ser obtidas de fontes oficiais.
