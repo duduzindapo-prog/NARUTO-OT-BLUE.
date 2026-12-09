@@ -6,8 +6,8 @@ on:
     branches:
       - dark-fantasy-reboot
     paths:
-      - ".github/workflows/compilar-cliente-android.yml"\n      - "docs/CLIENTE-OTCLIENT-ANDROID.md"
-
+      - ".github/workflows/compilar-cliente-android.yml"
+      - "docs/CLIENTE-OTCLIENT-ANDROID.md"
 permissions:
   contents: read
 
