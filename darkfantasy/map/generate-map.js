@@ -154,6 +154,9 @@ const spawnXml = `<?xml version="1.0" encoding="UTF-8"?>
   <spawn centerx="${BASE_X + 12}" centery="${BASE_Y + 11}" centerz="${Z}" radius="1">
     <npc name="Guia de Darkblood" x="0" y="0" z="${Z}" spawntime="60" />
   </spawn>
+  <spawn centerx="${BASE_X + 28}" centery="${BASE_Y + 11}" centerz="${Z}" radius="1">
+    <npc name="Armeiro do Crepusculo" x="0" y="0" z="${Z}" spawntime="60" />
+  </spawn>
 </spawns>
 `;
 fs.writeFileSync(path.join(outDir, "darkblood-spawn.xml"), spawnXml);
@@ -166,4 +169,4 @@ const tileArea = mapData.features.find(n => n.type === H.OTBM_TILE_AREA);
 const towns = mapData.features.find(n => n.type === H.OTBM_TOWNS);
 if (!tileArea || tileArea.tiles.length !== 64 * 48) throw new Error("OTBM tile count check failed");
 if (!towns || !towns.towns || towns.towns[0].name !== "Vila do Crepusculo") throw new Error("OTBM town check failed");
-console.log(`Generated DARKBLOOD map: ${mapPath}; ${tileArea.tiles.length} tiles; town + two spawn groups.`);
+console.log(`Generated DARKBLOOD map: ${mapPath}; ${tileArea.tiles.length} tiles; town + monster and NPC spawn groups.`);
