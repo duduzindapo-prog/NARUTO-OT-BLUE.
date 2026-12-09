@@ -39,7 +39,16 @@ jobs:
 
       - name: Validar sintaxe dos scripts Lua Naruto
         run: |
-          luac5.3 -p tfs/data/scripts/talkactions/clan.lua
+          set -e
+          for script in \
+            tfs/data/scripts/talkactions/clan.lua \
+            tfs/data/scripts/spells/naruto/rasengan.lua \
+            tfs/data/scripts/spells/sasuke/gokakyu.lua \
+            tfs/data/scripts/spells/naruto_classico_basico.lua
+          do
+            luac5.3 -p "$script"
+            echo "OK: $script"
+          done
 
       - name: Compilar servidor
         run: |
