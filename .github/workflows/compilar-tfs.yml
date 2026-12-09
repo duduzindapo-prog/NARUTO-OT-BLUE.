@@ -32,6 +32,18 @@ jobs:
             cp -a projeto/naruto/overlay/. tfs/
           fi
 
+      - name: Registrar monstro Clone das Sombras
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          path = Path("tfs/data/monster/monsters.xml")
+          xml = path.read_text(encoding="utf-8")
+          entry = '    <monster name="Clone das Sombras" file="monsters/clone_das_sombras.xml" />'
+          if entry not in xml:
+              xml = xml.replace("</monsters>", entry + "\\n</monsters>")
+              path.write_text(xml, encoding="utf-8")
+          PY
+
       - name: Instalar dependências
         run: |
           sudo apt-get update
@@ -57,6 +69,7 @@ jobs:
           for script in \
             tfs/data/scripts/talkactions/clan.lua \
             tfs/data/scripts/spells/naruto/rasengan.lua \
+            tfs/data/scripts/spells/naruto/kage_bunshin.lua \
             tfs/data/scripts/spells/sasuke/gokakyu.lua \
             tfs/data/scripts/spells/naruto_classico_basico.lua \
             tfs/data/scripts/spells/sakura/chakra_precision.lua \
