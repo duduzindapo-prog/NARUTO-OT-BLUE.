@@ -6,6 +6,10 @@ combat:setFormula(COMBAT_FORMULA_LEVELMAGIC, -1.0, -15, -1.5, -28)
 
 local spell = Spell(SPELL_INSTANT)
 function spell.onCastSpell(creature, variant)
+    if creature:getStorageValue(45002) ~= 4 then
+        creature:sendTextMessage(MESSAGE_EVENT_ADVANCE, "Esta tecnica pertence a outro personagem.")
+        return false
+    end
     return combat:execute(creature, variant)
 end
 spell:name("Kage Mane")
