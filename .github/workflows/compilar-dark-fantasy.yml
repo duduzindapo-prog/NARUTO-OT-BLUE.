@@ -70,7 +70,7 @@ jobs:
               else:
                   continue
               item_ranges.append((lo, hi))
-          for item_id in [103, 371, 405, 413, 2044, 2190, 2382, 2386, 2406, 2456, 2461, 2467, 2512, 2544, 2594, 2643, 2649, 2701, 4526, 5261, 19744]:
+          for item_id in [103, 371, 405, 413, 2044, 2190, 2382, 2386, 2406, 2456, 2461, 2467, 2512, 2544, 2594, 2643, 2666, 5897, 2649, 2701, 4526, 5261, 19744]:
               if not any(lo <= item_id <= hi for lo, hi in item_ranges):
                   raise SystemExit(f"Item do mapa não existe no TFS: {item_id}")
           monster_root = ET.parse("tfs/data/monster/monsters.xml").getroot()
@@ -120,6 +120,10 @@ jobs:
           world = Path("dist/darkblood/data/world")
           ET.parse(world / "darkblood-spawn.xml")
           ET.parse(world / "darkblood-house.xml")
+          spawns = ET.parse(world / "darkblood-spawn.xml").getroot()
+          npc_names = {node.attrib["name"] for node in spawns.findall(".//npc")}
+          if not {"Guia de Darkblood", "Armeiro do Crepusculo"}.issubset(npc_names):
+              raise SystemExit("NPCs da vila ausentes no spawn")
           assert (world / "darkblood.otbm").stat().st_size > 1000
           print("OK: OTBM gerado e XML de spawn/casas legíveis")
           PY
