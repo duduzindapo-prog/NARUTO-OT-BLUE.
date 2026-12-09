@@ -44,6 +44,14 @@ jobs:
           if len({r["key"] for r in regions["regions"]}) != len(regions["regions"]):
               raise SystemExit("IDs de regiões duplicados")
           print("OK: 4 vocações e regiões iniciais validadas")
+          creatures = json.loads((root / "creatures.json").read_text())
+          if len(creatures["creatures"]) < 5:
+              raise SystemExit("Lista de criaturas inicial muito pequena")
+          for creature in creatures["creatures"]:
+              target = Path("tfs/data/monster") / creature["file"]
+              if not target.is_file():
+                  raise SystemExit(f"Criatura não encontrada na base TFS: {creature['key']} ({target})")
+          print(f"OK: {len(creatures['creatures'])} criaturas encontradas na base TFS")
           PY
 
       - name: Instalar dependências
@@ -64,6 +72,8 @@ jobs:
           cp tfs/config.lua.dist dist/darkblood/
           cp tfs/schema.sql dist/darkblood/
           cp projeto/docs/DARKBLOOD-GAME-DESIGN.md dist/darkblood/
+          mkdir -p dist/darkblood/darkfantasy
+          cp -a projeto/darkfantasy/data dist/darkblood/darkfantasy/
           tar -czf darkblood-server-linux.tar.gz -C dist/darkblood .
 
       - name: Publicar servidor
