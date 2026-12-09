@@ -44,7 +44,10 @@ jobs:
             tfs/data/scripts/talkactions/clan.lua \
             tfs/data/scripts/spells/naruto/rasengan.lua \
             tfs/data/scripts/spells/sasuke/gokakyu.lua \
-            tfs/data/scripts/spells/naruto_classico_basico.lua
+            tfs/data/scripts/spells/naruto_classico_basico.lua \
+            tfs/data/scripts/spells/sakura/chakra_precision.lua \
+            tfs/data/scripts/spells/shikamaru/kage_mane.lua \
+            tfs/data/scripts/spells/ino/shintenshin.lua
           do
             luac5.3 -p "$script"
             echo "OK: $script"
