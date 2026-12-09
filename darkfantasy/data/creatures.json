@@ -1,0 +1,16 @@
+{
+  "game": "DARKBLOOD",
+  "source": "The Forgotten Server 1.6 stock monster library",
+  "license_note": "Use only with the upstream project's applicable license and preserve its notices.",
+  "creatures": [
+    {"key":"wolf","name":"Wolf","file":"monsters/wolf.xml","role":"starter","recommended_level":1},
+    {"key":"spider","name":"Spider","file":"monsters/spider.xml","role":"starter","recommended_level":1},
+    {"key":"bat","name":"Bat","file":"monsters/bat.xml","role":"starter","recommended_level":2},
+    {"key":"skeleton","name":"Skeleton","file":"monsters/skeleton.xml","role":"undead","recommended_level":5},
+    {"key":"ghoul","name":"Ghoul","file":"monsters/ghoul.xml","role":"undead","recommended_level":8},
+    {"key":"witch","name":"Witch","file":"monsters/witch.xml","role":"caster","recommended_level":10},
+    {"key":"vampire","name":"Vampire","file":"monsters/vampire.xml","role":"boss_guardian","recommended_level":15},
+    {"key":"vampire_bride","name":"Vampire Bride","file":"monsters/vampire_bride.xml","role":"elite","recommended_level":18},
+    {"key":"werewolf","name":"Werewolf","file":"monsters/werewolf.xml","role":"elite","recommended_level":20}
+  ]
+}
