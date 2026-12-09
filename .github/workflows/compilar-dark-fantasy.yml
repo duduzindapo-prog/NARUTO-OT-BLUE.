@@ -123,6 +123,29 @@ jobs:
                   if not 0 <= chance <= 100000 or countmax < 1:
                       raise SystemExit(f"Chance/quantidade de loot inválida: {monster_file}")
           print("OK: atributos de combate e itens de loot dos monstros validados")
+          loot_catalog = json.loads((root / "loot-progression.json").read_text())
+          catalog_names = set()
+          for record in loot_catalog.get("monsters", []):
+              name = record["name"]
+              if name in catalog_names or not record.get("drops"):
+                  raise SystemExit(f"Entrada de loot duplicada ou vazia: {name}")
+              catalog_names.add(name)
+              registry_entry = next((node for node in custom_root.findall("monster") if node.attrib["name"] == name), None)
+              if registry_entry is None:
+                  raise SystemExit(f"Monstro do catálogo de loot não registrado: {name}")
+              monster = ET.parse(Path("projeto/darkfantasy/overlays/data/monster") / registry_entry.attrib["file"]).getroot()
+              actual = sorted((int(x.attrib["id"]), int(x.attrib.get("chance", "0")), int(x.attrib.get("countmax", "1"))) for x in monster.findall("./loot/item"))
+              declared = sorted((int(x["item_id"]), int(x["chance"]), int(x["count_max"])) for x in record["drops"])
+              if actual != declared:
+                  raise SystemExit(f"Catálogo de loot diferente do XML real: {name}")
+              for drop in record["drops"]:
+                  if not any(lo <= int(drop["item_id"]) <= hi for lo, hi in item_ranges):
+                      raise SystemExit(f"Item de loot não existe: {drop['item_id']} ({name})")
+                  if not 0 <= int(drop["chance"]) <= 100000 or int(drop["count_max"]) < 1:
+                      raise SystemExit(f"Chance/quantidade inválida no catálogo: {name}")
+          if catalog_names != {node.attrib["name"] for node in custom_root.findall("monster")}:
+              raise SystemExit("Catálogo de loot deve cobrir os quatro monstros originais")
+          print("OK: catálogo de loot sincronizado com os quatro monstros e itens TFS")
           equipment = json.loads((root / "equipment-progression.json").read_text())
           equipment_vocations = equipment.get("vocations", [])
           if {v["key"] for v in equipment_vocations} != expected or len(equipment_vocations) != 4:
