@@ -79,6 +79,28 @@ jobs:
           print("OK: conceitos visuais dos 11 personagens")
           PY
 
+      - name: Validar manifesto dos 11 outfits 13.10
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          base = Path("projeto/naruto/overlay/data/naruto")
+          manifest = json.loads((base / "outfits-classico.json").read_text(encoding="utf-8"))
+          design = json.loads((base / "sprite-design-classico.json").read_text(encoding="utf-8"))
+          entries = manifest.get("characters", [])
+          expected = {item["key"] for item in design.get("characters", [])}
+          actual = {item.get("key") for item in entries}
+          if len(entries) != 11 or actual != expected:
+              raise SystemExit("Manifesto de outfits deve conter exatamente os 11 personagens do catálogo visual.")
+          if manifest.get("client", {}).get("protocol") != "13.10":
+              raise SystemExit("Manifesto deve apontar para o protocolo 13.10.")
+          if any(item.get("outfitId") is not None for item in entries):
+              raise SystemExit("Não atribua outfitId antes da importação e validação no cliente.")
+          if any(item.get("assetStatus") != "not_created" for item in entries):
+              raise SystemExit("Não marque sprite como criado sem arquivos e teste real.")
+          print("OK: manifesto dos 11 outfits 13.10; IDs finais aguardam integração.")
+          PY
+
       - name: Validar sintaxe dos scripts Lua Naruto
         run: |
           set -e
