@@ -6,6 +6,10 @@ combat:setFormula(COMBAT_FORMULA_LEVELMAGIC, -1.0, -12, -1.4, -24)
 
 local spell = Spell(SPELL_INSTANT)
 function spell.onCastSpell(creature, variant)
+    if creature:getStorageValue(45002) ~= 3 then
+        creature:sendTextMessage(MESSAGE_EVENT_ADVANCE, "Esta tecnica pertence a outro personagem.")
+        return false
+    end
     return combat:execute(creature, variant)
 end
 spell:name("Golpe de Chakra")
