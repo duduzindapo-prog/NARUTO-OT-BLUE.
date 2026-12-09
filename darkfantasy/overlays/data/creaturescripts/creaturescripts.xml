@@ -2,6 +2,9 @@
 <creaturescripts>
 	<event type="login" name="PlayerLogin" script="login.lua" />
 	<event type="login" name="DarkbloodWelcome" script="darkblood_welcome.lua" />
+	<event type="kill" name="DarkbloodWolfQuest" script="darkblood_wolf_quest.lua" />
+	<event type="kill" name="DarkbloodCemeteryQuest" script="darkblood_cemetery_quest.lua" />
+	<event type="login" name="DarkbloodStarterKit" script="darkblood_starter_kit.lua" />
 	<event type="kill" name="DarkbloodCemeteryQuest" script="darkblood_cemetery_quest.lua" />
 	<event type="advance" name="DarkbloodProgression" script="darkblood_progression.lua" />
 	<event type="logout" name="PlayerLogout" script="logout.lua" />
