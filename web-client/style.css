@@ -12,3 +12,5 @@
 .setup-screen{position:absolute;inset:0;z-index:3;display:grid;place-items:center;background:#09090bdc;padding:14px;line-height:normal}
 .setup-card{width:min(100%,330px);padding:20px;background:linear-gradient(145deg,#282129,#151419);border:1px solid #80634f;box-shadow:0 10px 35px #000d;border-radius:6px}
 .setup-mark{display:block;text-align:center;color:#d0aa70;font-size:25px}.setup-card h2{text-align:center;font:21px Georgia,serif;letter-spacing:1px;margin:5px 0;color:#e4cfaa}.setup-card p{text-align:center;color:#a99da0;font-size:11px;margin:0 0 15px}.setup-card label{display:block;font-size:10px;color:#c7b8a5;margin:10px 0 4px}.setup-card input,.setup-card select{width:100%;padding:10px;background:#0d0c10;color:#eee2d1;border:1px solid #55464b;border-radius:3px;font:13px system-ui}.setup-card button{width:100%;margin-top:16px;padding:12px;background:linear-gradient(#9b4140,#5e2429);color:#fff0dc;border:1px solid #bd7770;border-radius:4px;font-weight:800;letter-spacing:1px}
+
+.setup-screen[hidden]{display:none}
