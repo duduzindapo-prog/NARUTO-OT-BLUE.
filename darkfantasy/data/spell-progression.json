@@ -1,7 +1,7 @@
 {
   "game": "DARKBLOOD",
   "version": 1,
-  "note": "Progressao inicial de 16 habilidades. As oito magias dos niveis 8 e 14 estao implementadas no overlay TFS; as de niveis 22 e 30 permanecem planejadas e todas ainda precisam de teste em servidor ativo.",
+  "note": "Progressao inicial de 16 habilidades. As doze magias dos niveis 8, 14 e 22 estao implementadas no overlay TFS; as de nivel 30 permanecem planejadas e todas ainda precisam de teste em servidor ativo.",
   "vocations": [
     {
       "key": "knight",
