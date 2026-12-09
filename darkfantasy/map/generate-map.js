@@ -161,6 +161,7 @@ const spawnXml = `<?xml version="1.0" encoding="UTF-8"?>
   </spawn>
   <spawn centerx="${BASE_X + 59}" centery="${BASE_Y + 20}" centerz="${Z}" radius="2">
     <monster name="Vampiro Menor" x="0" y="0" z="${Z}" spawntime="150" />
+    <monster name="Vampiro Menor" x="1" y="1" z="${Z}" spawntime="150" />
   </spawn>
   <spawn centerx="${BASE_X + 59}" centery="${BASE_Y + 40}" centerz="${Z}" radius="1">
     <monster name="Senhor Carmesim" x="0" y="0" z="${Z}" spawntime="3600" />
