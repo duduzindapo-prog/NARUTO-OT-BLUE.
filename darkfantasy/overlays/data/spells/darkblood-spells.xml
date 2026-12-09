@@ -24,4 +24,16 @@
   <instant group="attack" name="Estilhaco de Gelo" words="exevo darkblood frigo" level="14" mana="14" range="4" needtarget="1" blockwalls="1" aggressive="1" cooldown="4000" groupcooldown="2000" needlearn="0" script="darkblood/frost_shard.lua">
     <vocation name="Druid" />
   </instant>
+  <instant group="attack" name="Brado de Guerra" words="exori darkblood mas" level="22" mana="18" selftarget="1" aggressive="1" cooldown="7000" groupcooldown="2000" needlearn="0" script="darkblood/battle_cry.lua">
+    <vocation name="Knight" />
+  </instant>
+  <instant group="attack" name="Onda Flamejante" words="exevo darkblood flam hur" level="22" mana="32" aggressive="1" cooldown="7000" groupcooldown="2000" needlearn="0" script="darkblood/flame_wave.lua">
+    <vocation name="Sorcerer" />
+  </instant>
+  <instant group="attack" name="Marca Prateada" words="exori darkblood san mas" level="22" mana="22" range="4" needtarget="1" blockwalls="1" aggressive="1" cooldown="6000" groupcooldown="2000" needlearn="0" script="darkblood/silver_mark.lua">
+    <vocation name="Paladin" />
+  </instant>
+  <instant group="attack" name="Raizes Espinhosas" words="exevo darkblood tera" level="22" mana="24" range="4" needtarget="1" blockwalls="1" aggressive="1" cooldown="7000" groupcooldown="2000" needlearn="0" script="darkblood/briar_root.lua">
+    <vocation name="Druid" />
+  </instant>
 </spells>
