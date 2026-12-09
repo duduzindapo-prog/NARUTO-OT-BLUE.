@@ -45,9 +45,13 @@ Pixel art top-down coerente com Tibia, paleta fria, luz noturna e acentos vermel
 ## Primeiro mapa de teste
 O gerador `darkfantasy/map/generate-map.js` cria `darkblood.otbm` com 3.072 tiles no piso 7, registra a cidade como town ID 1 e gera os arquivos XML de spawn e casas. O mapa usa IDs de itens verificados no catálogo do TFS 1.6. O fluxo de build seleciona `mapName = darkblood`.
 
-O spawn inicial também inclui o Guia de Darkblood dentro do templo, com diálogos de orientação sobre vocações, ajuda, área de caça e a primeira missão. A missão inicial pede três lobos no Bosque dos Corvos, acompanha as eliminações por personagem e concede 100 moedas de ouro ao concluir; o comando `!wolfquest` inicia, consulta e entrega a recompensa.
+O spawn inicial inclui o Guia de Darkblood no templo e o Armeiro do Crepúsculo no salão comercial ao lado, com loja TFS funcional para equipamentos iniciais. A missão inicial pede três lobos no Bosque dos Corvos, acompanha as eliminações por personagem e concede 100 moedas de ouro ao concluir; o comando `!wolfquest` inicia, consulta e entrega a recompensa.
 
 Este é um layout técnico inicial, ainda sem acabamento de bordas, lojas funcionais, quests ou arte própria. A aparência final depende do conjunto de assets do cliente compatível.
+
+## Comércio inicial
+
+O Armeiro do Crepúsculo foi adicionado ao salão comercial da vila. A loja usa o `ShopModule` padrão do TFS 1.6 e oferece armas simples, escudo de madeira, peças de armadura de couro, arco e flechas, wand e rod. Os itens e IDs são conferidos contra o catálogo de itens do TFS durante a compilação. Os preços foram mantidos baixos para a economia inicial; o jogador pode guardar a recompensa da missão para comprar parte do equipamento.
 
 ## Primeira missão implementada
 
