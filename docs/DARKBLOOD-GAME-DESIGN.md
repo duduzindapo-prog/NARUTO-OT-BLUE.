@@ -79,3 +79,12 @@ O catálogo `darkfantasy/data/spell-progression.json` define quatro habilidades 
 ## Dezesseis magias implementadas no overlay
 
 Cada vocação agora possui quatro magias registradas nos níveis 8, 14, 22 e 30. Knight: **Guarda de Ferro**, **Golpe Pesado**, **Brado de Guerra** e **Muralha de Ferro**. Sorcerer: **Projétil de Brasa**, **Pulso Sombrio**, **Onda Flamejante** e **Tempestade do Vazio**. Paladin: **Disparo Preciso**, **Leque de Flechas**, **Marca Prateada** e **Chuva de Flechas**. Druid: **Toque Restaurador**, **Estilhaço de Gelo**, **Raízes Espinhosas** e **Recuperação Maior**. Os registros incluem custos de mana, recargas, fórmulas e restrições de vocação. O workflow valida os XMLs, palavras únicas, scripts Lua e sua sintaxe, e integra os registros ao `spells.xml` original do TFS durante o empacotamento. **As magias ainda não foram testadas em runtime**; precisamos confirmar os efeitos no jogo e ajustar o balanceamento.
+
+
+## Progressão de monstros e regiões
+
+O catálogo `darkfantasy/data/monster-progression.json` organiza as caçadas por faixa de nível e define valores iniciais de vida, experiência e tipos de loot. O Bosque dos Corvos concentra criaturas de início; o Cemitério Velho recebe esqueletos; a Cripta Carmesim é o destino de vampiros e do chefe Senhor Carmesim. Esses valores são metas iniciais de balanceamento, não números finais.
+
+Foram adicionadas quatro criaturas originais ao overlay do TFS: **Lobo Sombrio**, **Esqueleto Errante**, **Vampiro Menor** e **Senhor Carmesim**. Elas usam, nesta primeira etapa, sprites base já existentes do TFS (lobo, esqueleto e vampiro), com atributos, ataques e recompensas próprios; ainda não são sprites inéditos. O gerador de mapa inclui pontos de spawn para essas criaturas, e a compilação valida os XMLs, o registro e os spawns.
+
+A Cripta Carmesim e o Cemitério Velho ainda são áreas de caça representadas de forma provisória no mapa inicial, não masmorras completas com salas e decoração final. Experiência, dano, vida, loot e comportamento precisam de teste real e ajuste de dificuldade em runtime.
