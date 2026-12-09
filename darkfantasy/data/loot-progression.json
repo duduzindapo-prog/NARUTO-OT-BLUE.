@@ -1,0 +1,42 @@
+{
+  "game": "DARKBLOOD",
+  "version": 1,
+  "note": "Tabela de referência sincronizada com o loot real dos quatro monstros originais. Chances usam a escala TFS de 0 a 100000; valores ainda precisam de balanceamento em jogo.",
+  "monsters": [
+    {
+      "name": "Lobo Sombrio",
+      "region": "bosque_dos_corvos",
+      "drops": [
+        {"item_id": 2148, "item_name": "gold coin", "chance": 65000, "count_max": 4, "rarity": "common"},
+        {"item_id": 2666, "item_name": "meat", "chance": 35000, "count_max": 1, "rarity": "common"}
+      ]
+    },
+    {
+      "name": "Esqueleto Errante",
+      "region": "cemiterio_velho",
+      "drops": [
+        {"item_id": 2148, "item_name": "gold coin", "chance": 80000, "count_max": 12, "rarity": "common"},
+        {"item_id": 2230, "item_name": "bone", "chance": 30000, "count_max": 1, "rarity": "uncommon"},
+        {"item_id": 2229, "item_name": "skull", "chance": 5000, "count_max": 1, "rarity": "rare"}
+      ]
+    },
+    {
+      "name": "Vampiro Menor",
+      "region": "cripta_carmesim",
+      "drops": [
+        {"item_id": 2148, "item_name": "gold coin", "chance": 90000, "count_max": 35, "rarity": "common"},
+        {"item_id": 2229, "item_name": "skull", "chance": 12000, "count_max": 1, "rarity": "uncommon"},
+        {"item_id": 7618, "item_name": "health potion", "chance": 3500, "count_max": 1, "rarity": "rare"}
+      ]
+    },
+    {
+      "name": "Senhor Carmesim",
+      "region": "cripta_carmesim",
+      "drops": [
+        {"item_id": 2148, "item_name": "gold coin", "chance": 100000, "count_max": 150, "rarity": "common"},
+        {"item_id": 2229, "item_name": "skull", "chance": 45000, "count_max": 2, "rarity": "uncommon"},
+        {"item_id": 7618, "item_name": "health potion", "chance": 12000, "count_max": 2, "rarity": "rare"}
+      ]
+    }
+  ]
+}
