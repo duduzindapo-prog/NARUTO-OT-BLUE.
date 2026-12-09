@@ -15,7 +15,7 @@ end
 spell:name("Punho Gentil")
 spell:words("punho gentil")
 spell:group("attack")
-spell:level(10)
+spell:level(8)
 spell:mana(20)
 spell:cooldown(14000)
 spell:needTarget(true)
