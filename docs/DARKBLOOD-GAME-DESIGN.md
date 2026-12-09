@@ -21,7 +21,7 @@ RPG online 2D de fantasia sombria, com leitura visual e controles familiares aos
 Usar outfits padrão compatíveis; não inventar IDs antes de confirmar os assets no cliente.
 
 ## Regiões
-- Vila do Crepúsculo: primeiro mapa em construção, com praça protegida, templo, depot e edifícios reservados para lojas/NPCs.
+- Vila do Crepúsculo: praça protegida, templo, depot, salão comercial, botica, pátio murado de treino com acesso pela estrada e pequena praça pavimentada para o mercado.
 - Bosque dos Corvos: faixa de floresta conectada por uma estrada a leste, com grupos iniciais de lobos, aranhas e morcegos.
 - Bosque dos Corvos: caça inicial e quests curtas.
 - Cemitério Velho: esqueletos e mortos-vivos.
@@ -108,3 +108,8 @@ Após concluir a caça de três lobos, o Guia libera a missão do Cemitério Vel
 ## Terceira missão: Cripta Carmesim
 
 Depois de concluir a missão do Cemitério Velho, o Guia libera a Cripta Carmesim. O jogador derrota dois Vampiros Menores e, em seguida, o Senhor Carmesim. O comando `!cryptquest` inicia e consulta o progresso e entrega uma recompensa única de 500 moedas e três poções de vida. O evento de morte só avança a etapa correspondente, e o estado de conclusão é gravado antes da tentativa de entrega para impedir repetição da recompensa. Os scripts entram na validação de sintaxe Lua e nos arquivos de registro do TFS. O fluxo completo ainda precisa de teste com servidor e banco de dados em execução.
+
+
+## Preparação do primeiro teste no Android
+
+A etapa de expansão inicial da cidade foi encerrada com o pátio de treino e a praça do mercado. O foco passa agora para o cliente: o workflow Android foi alinhado à branch `dark-fantasy-reboot`, e o artefato passou a se chamar `darkblood-cliente-android`. O candidato é o OTClient da OpenTibiaBR, fixado numa revisão documentada como compatível com TFS 1.6/protocolo 13.10. O APK só será considerado pronto depois de a compilação terminar e o pacote ser instalado e testado em aparelho Android. Depois disso, conectaremos o cliente ao servidor DARKBLOOD e validaremos login, personagem, movimento, combate e loot.
