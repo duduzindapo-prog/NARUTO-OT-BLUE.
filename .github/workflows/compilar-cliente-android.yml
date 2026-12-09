@@ -38,7 +38,7 @@ jobs:
               "       -o /opt/vcpkg/downloads/freetype-freetype-VER-2-13-3.tar.gz",
               "",
           ]
-          patch = "\\n".join(patch_lines) + "\\n"
+          patch = "\n".join(patch_lines) + "\n"
           if marker not in dockerfile:
               raise SystemExit("Não encontrei o ponto de inserção no Dockerfile do OTClient")
           path.write_text(dockerfile.replace(marker, patch + marker, 1))
