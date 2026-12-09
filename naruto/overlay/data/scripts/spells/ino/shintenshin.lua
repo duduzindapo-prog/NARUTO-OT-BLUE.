@@ -15,7 +15,7 @@ end
 spell:name("Shintenshin")
 spell:words("shintenshin")
 spell:group("attack")
-spell:level(12)
+spell:level(1)
 spell:mana(25)
 spell:cooldown(18000)
 spell:needTarget(true)
