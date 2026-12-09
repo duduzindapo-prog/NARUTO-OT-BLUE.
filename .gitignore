@@ -1,0 +1,15 @@
+# Builds e arquivos temporários
+/build/
+/tfs/
+*.o
+*.so
+*.dll
+*.exe
+*.log
+*.tar.gz
+*.zip
+# Dados locais e segredos
+config.lua
+.env
+*.sqlite
+*.db
