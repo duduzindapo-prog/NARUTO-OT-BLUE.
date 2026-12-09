@@ -88,3 +88,10 @@ O catálogo `darkfantasy/data/monster-progression.json` organiza as caçadas por
 Foram adicionadas quatro criaturas originais ao overlay do TFS: **Lobo Sombrio**, **Esqueleto Errante**, **Vampiro Menor** e **Senhor Carmesim**. Elas usam, nesta primeira etapa, sprites base já existentes do TFS (lobo, esqueleto e vampiro), com atributos, ataques e recompensas próprios; ainda não são sprites inéditos. O gerador de mapa inclui pontos de spawn para essas criaturas, e a compilação valida os XMLs, o registro e os spawns.
 
 A Cripta Carmesim e o Cemitério Velho ainda são áreas de caça representadas de forma provisória no mapa inicial, não masmorras completas com salas e decoração final. Experiência, dano, vida, loot e comportamento precisam de teste real e ajuste de dificuldade em runtime.
+
+
+## Progressão de personagem
+
+A evolução de nível usa a curva nativa de experiência do TFS 1.6 e os ganhos por vocação definidos no catálogo padrão do servidor: Knight recebe mais vida e capacidade; Sorcerer e Druid recebem mais mana; Paladin mantém crescimento intermediário de vida, mana e capacidade. Assim evitamos substituir o sistema testado de experiência do motor.
+
+O evento `DarkbloodProgression` avisa quando o personagem alcança os níveis 8, 14, 22 e 30, correspondentes às quatro habilidades iniciais de sua vocação. O comando `!status` mostra vocação, nível, progresso de experiência até o próximo nível, vida, mana e a próxima habilidade prevista. Os scripts e registros foram incluídos no overlay e na validação automática; o funcionamento ainda precisa ser confirmado em runtime.
