@@ -50,4 +50,5 @@
 	<talkaction words="!z" separator=" " script="magic_effect.lua" />
 	<talkaction words="!x" separator=" " script="animation_effect.lua" />
 	<talkaction words="!darkblood" script="darkblood.lua" />
+	<talkaction words="!status" script="darkblood_status.lua" />
 </talkactions>
