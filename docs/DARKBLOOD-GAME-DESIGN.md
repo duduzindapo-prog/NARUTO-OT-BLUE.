@@ -21,7 +21,8 @@ RPG online 2D de fantasia sombria, com leitura visual e controles familiares aos
 Usar outfits padrão compatíveis; não inventar IDs antes de confirmar os assets no cliente.
 
 ## Regiões
-- Vila do Crepúsculo: cidade segura, lojas, depot, templo e NPCs.
+- Vila do Crepúsculo: primeiro mapa em construção, com praça protegida, templo, depot e edifícios reservados para lojas/NPCs.
+- Bosque dos Corvos: faixa de floresta conectada por uma estrada a leste, com grupos iniciais de lobos, aranhas e morcegos.
 - Bosque dos Corvos: caça inicial e quests curtas.
 - Cemitério Velho: esqueletos e mortos-vivos.
 - Cripta Carmesim: vampiros e chefe.
@@ -40,6 +41,11 @@ Rat, spider, wolf, skeleton, ghoul, vampire, witch e um chefe vampírico origina
 
 ## Direção visual
 Pixel art top-down coerente com Tibia, paleta fria, luz noturna e acentos vermelho-escuros. Usar somente recursos cuja licença permita o uso. Imagens conceituais não contam como sprites prontos.
+
+## Primeiro mapa de teste
+O gerador `darkfantasy/map/generate-map.js` cria `darkblood.otbm` com 3.072 tiles no piso 7, registra a cidade como town ID 1 e gera os arquivos XML de spawn e casas. O mapa usa IDs de itens verificados no catálogo do TFS 1.6. O fluxo de build seleciona `mapName = darkblood`.
+
+Este é um layout técnico inicial, ainda sem acabamento de bordas, NPCs, lojas funcionais, quests ou arte própria. A aparência final depende do conjunto de assets do cliente compatível.
 
 ## Primeiro teste jogável
 Entrar, andar pela vila, sair para uma área inicial, derrotar uma criatura, ganhar experiência, pegar loot e voltar à cidade.
