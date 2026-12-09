@@ -45,22 +45,17 @@ jobs:
           from pathlib import Path
           path = Path("otclient/Dockerfile.android")
           text = path.read_text()
-          marker = "# Build APK inside the image"
-          patch = """# Cache the exact source archive required by the pinned FreeType port
-          COPY ../otclient-cache/freetype-freetype-VER-2-13-3.tar.gz /opt/vcpkg/downloads/freetype-freetype-VER-2-13-3.tar.gz
-
-          """
-          # Docker COPY cannot read outside the build context; place the cache in the context.
+          marker = "RUN cd /otclient && chmod +x build_luajit_android.sh && ./build_luajit_android.sh"
           cache = Path("otclient-cache/freetype-freetype-VER-2-13-3.tar.gz")
           target = Path("otclient/freetype-freetype-VER-2-13-3.tar.gz")
           target.write_bytes(cache.read_bytes())
-          patch = """# Cache the exact source archive required by the pinned FreeType port
+          patch = """# Cache FreeType antes da compilacao das dependencias Android
           RUN mkdir -p /opt/vcpkg/downloads
           COPY freetype-freetype-VER-2-13-3.tar.gz /opt/vcpkg/downloads/freetype-freetype-VER-2-13-3.tar.gz
 
           """
           if marker not in text:
-              raise SystemExit("Marcador do Dockerfile não encontrado")
+              raise SystemExit("Comando de compilacao LuaJIT nao encontrado")
           path.write_text(text.replace(marker, patch + marker, 1))
           PY
 
