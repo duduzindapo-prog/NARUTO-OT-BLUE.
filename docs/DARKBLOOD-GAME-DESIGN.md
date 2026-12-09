@@ -95,3 +95,8 @@ A Cripta Carmesim e o Cemitério Velho ainda são áreas de caça representadas 
 A evolução de nível usa a curva nativa de experiência do TFS 1.6 e os ganhos por vocação definidos no catálogo padrão do servidor: Knight recebe mais vida e capacidade; Sorcerer e Druid recebem mais mana; Paladin mantém crescimento intermediário de vida, mana e capacidade. Assim evitamos substituir o sistema testado de experiência do motor.
 
 O evento `DarkbloodProgression` avisa quando o personagem alcança os níveis 8, 14, 22 e 30, correspondentes às quatro habilidades iniciais de sua vocação. O comando `!status` mostra vocação, nível, progresso de experiência até o próximo nível, vida, mana e a próxima habilidade prevista. Os scripts e registros foram incluídos no overlay e na validação automática; o funcionamento ainda precisa ser confirmado em runtime.
+
+
+## Loot e economia inicial
+
+O catálogo `darkfantasy/data/loot-progression.json` documenta as recompensas reais dos quatro monstros originais: Lobo Sombrio, Esqueleto Errante, Vampiro Menor e Senhor Carmesim. Cada entrada registra região, ID do item, chance na escala TFS (0–100000), quantidade máxima e categoria de raridade. O workflow compara o catálogo diretamente com os XMLs dos monstros e confere os IDs no catálogo de itens do TFS, evitando que a documentação fique diferente do loot configurado. As categorias Comum, Incomum e Raro são classificações de design; ainda não existe rolagem de atributos ou equipamento épico aleatório. Chances e quantidades são valores iniciais e precisam de teste em servidor real.
