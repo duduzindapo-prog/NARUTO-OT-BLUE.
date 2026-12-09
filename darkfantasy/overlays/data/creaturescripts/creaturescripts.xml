@@ -4,6 +4,7 @@
 	<event type="login" name="DarkbloodWelcome" script="darkblood_welcome.lua" />
 	<event type="kill" name="DarkbloodWolfQuest" script="darkblood_wolf_quest.lua" />
 	<event type="kill" name="DarkbloodCemeteryQuest" script="darkblood_cemetery_quest.lua" />
+	<event type="kill" name="DarkbloodCryptQuest" script="darkblood_crypt_quest.lua" />
 	<event type="login" name="DarkbloodStarterKit" script="darkblood_starter_kit.lua" />
 	<event type="kill" name="DarkbloodCemeteryQuest" script="darkblood_cemetery_quest.lua" />
 	<event type="advance" name="DarkbloodProgression" script="darkblood_progression.lua" />
