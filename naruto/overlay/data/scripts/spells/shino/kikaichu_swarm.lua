@@ -15,7 +15,7 @@ end
 spell:name("Enxame Kikaichu")
 spell:words("kikaichu")
 spell:group("attack")
-spell:level(8)
+spell:level(1)
 spell:mana(18)
 spell:cooldown(13000)
 spell:needTarget(true)
