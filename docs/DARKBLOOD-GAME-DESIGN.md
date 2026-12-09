@@ -45,7 +45,9 @@ Pixel art top-down coerente com Tibia, paleta fria, luz noturna e acentos vermel
 ## Primeiro mapa de teste
 O gerador `darkfantasy/map/generate-map.js` cria `darkblood.otbm` com 3.072 tiles no piso 7, registra a cidade como town ID 1 e gera os arquivos XML de spawn e casas. O mapa usa IDs de itens verificados no catálogo do TFS 1.6. O fluxo de build seleciona `mapName = darkblood`.
 
-Este é um layout técnico inicial, ainda sem acabamento de bordas, NPCs, lojas funcionais, quests ou arte própria. A aparência final depende do conjunto de assets do cliente compatível.
+O spawn inicial também inclui o Guia de Darkblood dentro do templo, com diálogos de orientação sobre vocações, ajuda e a área de caça inicial.
+
+Este é um layout técnico inicial, ainda sem acabamento de bordas, lojas funcionais, quests ou arte própria. A aparência final depende do conjunto de assets do cliente compatível.
 
 ## Primeiro teste jogável
 Entrar, andar pela vila, sair para uma área inicial, derrotar uma criatura, ganhar experiência, pegar loot e voltar à cidade.
