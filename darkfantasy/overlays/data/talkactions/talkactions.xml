@@ -51,5 +51,6 @@
 	<talkaction words="!x" separator=" " script="animation_effect.lua" />
 	<talkaction words="!darkblood" script="darkblood.lua" />
 	<talkaction words="!status" script="darkblood_status.lua" />
-	<talkaction words="!cemeteryquest" script="player/darkblood_cemetery_quest.lua" />
+	<talkaction words="!wolfquest" script="darkblood_wolf_quest.lua" />
+	<talkaction words="!cemeteryquest" script="darkblood_cemetery_quest.lua" />
 </talkactions>
