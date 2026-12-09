@@ -15,7 +15,7 @@ end
 spell:name("Kage Mane")
 spell:words("kage mane")
 spell:group("attack")
-spell:level(10)
+spell:level(1)
 spell:mana(22)
 spell:cooldown(16000)
 spell:needTarget(true)
