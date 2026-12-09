@@ -284,6 +284,12 @@ jobs:
           crimson_lords = [node for node in spawns.findall(".//monster") if node.attrib.get("name") == "Senhor Carmesim"]
           if len(lesser_vampires) < 2 or len(crimson_lords) != 1:
               raise SystemExit("A Cripta Carmesim precisa de pelo menos dois Vampiros Menores e um Senhor Carmesim")
+          skeletons = [node for node in spawns.findall(".//monster") if node.attrib.get("name") == "Esqueleto Errante"]
+          if len(skeletons) < 3:
+              raise SystemExit("O Cemitério Velho precisa de pelo menos três Esqueletos Errantes")
+          cemetery_spawn = next((node for node in spawns.findall("spawn") if int(node.attrib.get("centerx", "0")) == 32038 and int(node.attrib.get("centery", "0")) == 32037), None)
+          if cemetery_spawn is None or len(cemetery_spawn.findall("monster")) < 3:
+              raise SystemExit("Os esqueletos precisam estar agrupados dentro do Cemitério Velho")
           assert (world / "darkblood.otbm").stat().st_size > 1000
           print("OK: OTBM gerado e XML de spawn/casas legíveis")
           PY
