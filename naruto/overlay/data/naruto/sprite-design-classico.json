@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "status": "guia_visual; nao sao sprites finais nem outfits registrados no cliente",
+  "style": {
+    "camera": "top-down 2D, proporcoes compativeis com Tibia classico",
+    "targetCell": "32x32 pixels por frame como alvo inicial; validar com a versao real dos assets do OTClient",
+    "directions": [
+      "south",
+      "west",
+      "east",
+      "north"
+    ],
+    "animation": "idle e caminhada; iniciar com 3 frames por direcao se o formato de assets permitir",
+    "background": "transparente",
+    "palette": "limitada, contorno legivel, contraste forte em escala pequena",
+    "export": "spritesheet PNG de trabalho; converter para o formato de assets do cliente e registrar no DAT/SPR antes de usar outfitId"
+  },
+  "characters": [
+    {
+      "id": 1,
+      "key": "naruto",
+      "name": "Naruto Uzumaki",
+      "design": "cabelo loiro espetado, bandana azul com placa metalica, jaqueta laranja e azul, sandalias ninja",
+      "accent": "laranja e azul",
+      "status": "conceito visual inicial"
+    },
+    {
+      "id": 2,
+      "key": "sasuke",
+      "name": "Sasuke Uchiha",
+      "design": "cabelo preto espetado, camisa azul escura, shorts claros, bandana da Folha",
+      "accent": "azul-marinho",
+      "status": "conceito visual inicial"
+    },
+    {
+      "id": 3,
+      "key": "sakura",
+      "name": "Sakura Haruno",
+      "design": "cabelo rosa curto, roupa vermelha classica, luvas e sandalias ninja",
+      "accent": "vermelho e rosa",
+      "status": "conceito visual inicial"
+    },
+    {
+      "id": 4,
+      "key": "shikamaru",
+      "name": "Shikamaru Nara",
+      "design": "cabelo castanho preso em rabo alto, roupa verde de chuunin e protecoes",
+      "accent": "verde-oliva",
+      "status": "planejado"
+    },
+    {
+      "id": 5,
+      "key": "ino",
+      "name": "Ino Yamanaka",
+      "design": "cabelo loiro longo preso, roupa roxa classica e sandalias ninja",
+      "accent": "roxo",
+      "status": "planejado"
+    },
+    {
+      "id": 6,
+      "key": "choji",
+      "name": "Choji Akimichi",
+      "design": "cabelo castanho, roupa vermelha, simbolos do cla Akimichi e silhueta robusta",
+      "accent": "vermelho",
+      "status": "planejado"
+    },
+    {
+      "id": 7,
+      "key": "hinata",
+      "name": "Hinata Hyuga",
+      "design": "cabelo azul-escuro curto, olhos claros estilizados, jaqueta clara de gola alta",
+      "accent": "lilas e creme",
+      "status": "planejado"
+    },
+    {
+      "id": 8,
+      "key": "kiba",
+      "name": "Kiba Inuzuka",
+      "design": "cabelo castanho espetado, marcas vermelhas nas bochechas, jaqueta com gola alta; Akamaru sera sprite separado",
+      "accent": "marrom e vermelho",
+      "status": "planejado"
+    },
+    {
+      "id": 9,
+      "key": "shino",
+      "name": "Shino Aburame",
+      "design": "capuz alto, oculos escuros, casaco bege e gola cobrindo parte do rosto",
+      "accent": "bege",
+      "status": "planejado"
+    },
+    {
+      "id": 10,
+      "key": "rocklee",
+      "name": "Rock Lee",
+      "design": "cabelo preto em tigela, sobrancelhas marcadas, macacao verde e bandagens nas maos",
+      "accent": "verde",
+      "status": "planejado"
+    },
+    {
+      "id": 11,
+      "key": "neji",
+      "name": "Neji Hyuga",
+      "design": "cabelo castanho longo, olhos claros estilizados, roupa bege de mangas largas",
+      "accent": "bege e marrom",
+      "status": "planejado"
+    }
+  ],
+  "integrationRules": [
+    "Nao atribuir outfitId definitivo antes de validar os assets e o formato do cliente.",
+    "Cada direcao precisa ter orientacao coerente de rosto, cabelo, roupa e acessorios.",
+    "Os sprites precisam ser legiveis em tamanho real no mapa, sem fundos ou sombras incorporados.",
+    "Kiba tera Akamaru como criatura/companheiro separado; clones terao sprite separado do Naruto.",
+    "Depois da importacao no cliente, testar no mapa e validar o mesmo outfit no servidor."
+  ]
+}
