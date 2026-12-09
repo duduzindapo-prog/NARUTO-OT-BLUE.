@@ -1,0 +1,36 @@
+local keywordHandler = KeywordHandler:new()
+local npcHandler = NpcHandler:new(keywordHandler)
+NpcSystem.parseParameters(npcHandler)
+
+function onCreatureAppear(cid)
+    npcHandler:onCreatureAppear(cid)
+end
+
+function onCreatureDisappear(cid)
+    npcHandler:onCreatureDisappear(cid)
+end
+
+function onCreatureSay(cid, type, msg)
+    npcHandler:onCreatureSay(cid, type, msg)
+end
+
+function onThink()
+    npcHandler:onThink()
+end
+
+keywordHandler:addKeyword({"classe", "classes", "vocacao", "vocation"}, StdModule.say, {
+    npcHandler = npcHandler,
+    text = "Há quatro caminhos: Knight, resistente na linha de frente; Sorcerer, especialista em magia ofensiva; Paladin, combatente à distância; e Druid, voltado a cura e controle."
+})
+
+keywordHandler:addKeyword({"ajuda", "help"}, StdModule.say, {
+    npcHandler = npcHandler,
+    text = "Explore a vila em segurança. Siga pela estrada a leste para chegar ao Bosque dos Corvos. Lá você encontrará lobos, aranhas e morcegos."
+})
+
+keywordHandler:addKeyword({"caca", "caça", "hunt", "bosque"}, StdModule.say, {
+    npcHandler = npcHandler,
+    text = "O Bosque dos Corvos fica a leste da vila. Comece com cuidado, derrote criaturas e retorne à cidade para se recuperar."
+})
+
+npcHandler:addModule(FocusModule:new())
