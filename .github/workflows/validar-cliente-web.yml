@@ -14,6 +14,8 @@ on:
     paths:
       - 'web-client/**'
       - 'docs/CLIENTE-WEB.md'
+      - 'docs/WEB-GATEWAY-PROTOCOL.md'
+      - 'web-client/gateway-message.schema.json'
       - '.github/workflows/validar-cliente-web.yml'
   workflow_dispatch:
 
