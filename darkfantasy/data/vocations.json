@@ -1,0 +1,10 @@
+{
+  "game": "DARKBLOOD",
+  "version": 1,
+  "vocations": [
+    {"id": 1, "key": "knight", "name": "Knight", "role": "frontline", "weapons": ["sword", "axe", "club", "shield"]},
+    {"id": 2, "key": "sorcerer", "name": "Sorcerer", "role": "magic_damage", "weapons": ["wand", "rod"]},
+    {"id": 3, "key": "paladin", "name": "Paladin", "role": "ranged", "weapons": ["bow", "crossbow"]},
+    {"id": 4, "key": "druid", "name": "Druid", "role": "support_control", "weapons": ["wand", "rod"]}
+  ]
+}
