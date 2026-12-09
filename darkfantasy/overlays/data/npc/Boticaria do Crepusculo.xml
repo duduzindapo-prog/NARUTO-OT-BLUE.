@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Boticaria do Crepusculo" script="darkblood_alchemist.lua" walkinterval="2000" floorchange="0">
+  <health now="100" max="100" />
+  <look type="141" head="95" body="114" legs="86" feet="76" addons="0" />
+  <parameters>
+    <parameter key="message_greet" value="Entre, viajante. Tenho poções para recuperar sua vida e mana. Diga trade para ver os frascos." />
+    <parameter key="message_farewell" value="Cuide de suas reservas. A floresta não perdoa distrações." />
+  </parameters>
+</npc>
