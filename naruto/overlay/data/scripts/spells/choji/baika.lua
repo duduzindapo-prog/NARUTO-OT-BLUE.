@@ -15,7 +15,7 @@ end
 spell:name("Baika no Jutsu")
 spell:words("baika")
 spell:group("attack")
-spell:level(12)
+spell:level(1)
 spell:mana(28)
 spell:cooldown(17000)
 spell:needTarget(true)
