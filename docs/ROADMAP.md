@@ -3,9 +3,10 @@
 ## Etapa 1 — Base
 - [x] Repositório de personalização
 - [x] Workflow para preparar o código-fonte oficial TFS 1.6
-- [ ] Compilar e validar o servidor
+- [x] Compilar o servidor Linux (build aprovado no GitHub Actions)
+- [ ] Validar inicialização do servidor em hospedagem
 - [ ] Escolher e validar cliente Android compatível
-- [ ] Definir hospedagem Linux e banco de dados
+- [ ] Escolher hospedagem Linux e provisionar banco MySQL/MariaDB
 
 ## Etapa 2 — Identidade Naruto
 - [ ] Criar vocações ninja
