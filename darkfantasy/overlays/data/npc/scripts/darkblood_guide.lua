@@ -33,4 +33,9 @@ keywordHandler:addKeyword({"caca", "caça", "hunt", "bosque"}, StdModule.say, {
     text = "O Bosque dos Corvos fica a leste da vila. Comece com cuidado, derrote criaturas e retorne à cidade para se recuperar."
 })
 
+keywordHandler:addKeyword({"missao", "quest", "lobos"}, StdModule.say, {
+    npcHandler = npcHandler,
+    text = "Tenho uma tarefa para voce: derrote tres lobos no Bosque dos Corvos. Use !wolfquest para iniciar, acompanhar e concluir a missao. A recompensa sera de 100 moedas de ouro."
+})
+
 npcHandler:addModule(FocusModule:new())
