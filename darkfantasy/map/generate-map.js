@@ -89,6 +89,16 @@ for (let x = 32; x <= 36; x++) {
   for (let y = 22; y <= 26; y++) getTile(x, y).tileid = 19744;
 }
 
+// Dark forest: tree clusters deliberately leave a clear path and spawn pockets.
+const treePositions = [
+  [39,8],[42,10],[46,7],[51,9],[57,7],[61,12],
+  [39,16],[44,17],[49,14],[54,18],[60,17],
+  [39,32],[43,36],[48,34],[53,38],[58,33],[62,37],
+  [36,41],[42,44],[48,42],[55,44],[61,43],
+  [34,6],[36,12],[46,40],[52,5],[59,27],[37,29]
+];
+for (const [x,y] of treePositions) putItem(x, y, 2701);
+
 // Cripta Carmesim: three connected chambers carved into the eastern forest.
 function buildDungeonRoom(x1, y1, x2, y2, door) {
   for (let y = y1; y <= y2; y++) {
@@ -124,16 +134,6 @@ buildDungeonRoom(48, 15, 61, 22, { side: "north", at: 57 });
 paveDungeonCorridor(39, 9, 43, 9); // forest entrance
 paveDungeonCorridor(50, 9, 53, 9); // first to second chamber
 paveDungeonCorridor(57, 12, 57, 15); // descent to the boss chamber
-
-// Dark forest: tree clusters deliberately leave a clear path and spawn pockets.
-const treePositions = [
-  [39,8],[42,10],[46,7],[51,9],[57,7],[61,12],
-  [39,16],[44,17],[49,14],[54,18],[60,17],
-  [39,32],[43,36],[48,34],[53,38],[58,33],[62,37],
-  [36,41],[42,44],[48,42],[55,44],[61,43],
-  [34,6],[36,12],[46,40],[52,5],[59,27],[37,29]
-];
-for (const [x,y] of treePositions) putItem(x, y, 2701);
 
 
 if (tiles.length !== 64 * 48) throw new Error("Expected exactly 3,072 map tiles");
