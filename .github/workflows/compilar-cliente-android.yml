@@ -59,11 +59,14 @@ RUN mkdir -p /opt/vcpkg/downloads \\
               raise SystemExit("Nome original do aplicativo não encontrado")
           strings.write_text(s.replace('<string name="app_name">otclient</string>', '<string name="app_name">DARKBLOOD</string>', 1))
           d = dockerfile.read_text()
-          old_cmd = 'RUN cd /otclient/android \\\\n'
-          if old_cmd not in d:
+          lines = d.splitlines(keepends=True)
+          build_index = next((i for i, line in enumerate(lines) if line.startswith("RUN cd /otclient/android")), None)
+          if build_index is None:
               raise SystemExit("Etapa Gradle Android não encontrada no Dockerfile")
-          dockerfile.write_text(d.replace(old_cmd, 'ENV OTCLIENT_ANDROID_ABIS=arm64-v8a\\n' + old_cmd, 1))
-          print("OK: pacote com.d... e rótulo DARKBLOOD; build Android limitado a arm64-v8a")
+          if not any("OTCLIENT_ANDROID_ABIS=arm64-v8a" in line for line in lines):
+              lines.insert(build_index, "ENV OTCLIENT_ANDROID_ABIS=arm64-v8a\\n")
+          dockerfile.write_text("".join(lines))
+          print("OK: pacote com.darkblood.otclient, nome DARKBLOOD e build ARM64")
           PY
 
       - name: Preparar Docker Buildx
