@@ -86,7 +86,8 @@ jobs:
           ET.parse(overlay / "creaturescripts/creaturescripts.xml")
           ET.parse(overlay / "talkactions/talkactions.xml")
           ET.parse(overlay / "npc/Guia de Darkblood.xml")
-          ET.parse(overlay / "npc/Armeiro do Crepusculo.xml")\n          ET.parse(overlay / "npc/Boticaria do Crepusculo.xml")
+          ET.parse(overlay / "npc/Armeiro do Crepusculo.xml")
+          ET.parse(overlay / "npc/Boticaria do Crepusculo.xml")
           print("OK: overlay Lua/XML DARKBLOOD validado")
           PY
 
@@ -107,7 +108,8 @@ jobs:
           luac -p projeto/darkfantasy/overlays/data/creaturescripts/scripts/darkblood_welcome.lua
           luac -p projeto/darkfantasy/overlays/data/talkactions/scripts/darkblood.lua
           luac -p "projeto/darkfantasy/overlays/data/npc/scripts/darkblood_guide.lua"
-          luac -p "projeto/darkfantasy/overlays/data/npc/scripts/darkblood_armorer.lua"\n          luac -p "projeto/darkfantasy/overlays/data/npc/scripts/darkblood_alchemist.lua"
+          luac -p "projeto/darkfantasy/overlays/data/npc/scripts/darkblood_armorer.lua"
+          luac -p "projeto/darkfantasy/overlays/data/npc/scripts/darkblood_alchemist.lua"
           luac -p projeto/darkfantasy/overlays/data/scripts/creaturescripts/player/darkblood_wolf_quest.lua
           luac -p projeto/darkfantasy/overlays/data/scripts/talkactions/player/darkblood_wolf_quest.lua
 
