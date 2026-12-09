@@ -30,13 +30,15 @@ jobs:
           path = Path("otclient/Dockerfile.android")
           dockerfile = path.read_text()
           marker = "# Build APK inside the image"
-          patch = '''# Retry the exact FreeType archive required by the pinned OTClient port
-RUN mkdir -p /opt/vcpkg/downloads \\
-    && curl --fail --location --retry 10 --retry-all-errors --retry-delay 3 --connect-timeout 30 \\
-       "https://github.com/freetype/freetype/archive/VER-2-13-3.tar.gz" \\
-       -o /opt/vcpkg/downloads/freetype-freetype-VER-2-13-3.tar.gz
-
-'''
+          patch_lines = [
+              "# Retry the exact FreeType archive required by the pinned OTClient port",
+              "RUN mkdir -p /opt/vcpkg/downloads \\",
+              "    && curl --fail --location --retry 10 --retry-all-errors --retry-delay 3 --connect-timeout 30 \\",
+              '       "https://github.com/freetype/freetype/archive/VER-2-13-3.tar.gz" \\',
+              "       -o /opt/vcpkg/downloads/freetype-freetype-VER-2-13-3.tar.gz",
+              "",
+          ]
+          patch = "\\n".join(patch_lines) + "\\n"
           if marker not in dockerfile:
               raise SystemExit("Não encontrei o ponto de inserção no Dockerfile do OTClient")
           path.write_text(dockerfile.replace(marker, patch + marker, 1))
