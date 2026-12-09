@@ -29,3 +29,7 @@ Referências:
 ## Revisão fixada
 
 O workflow fixa o OTClient na revisão `0ddb025a37749a23ac635169f8651d74ad289e68` para evitar que uma mudança na branch principal altere silenciosamente a compilação. A revisão ainda precisa gerar um APK e passar por teste em aparelho.
+
+## Dependência FreeType
+
+O workflow prepara em cache o arquivo FreeType `VER-2-13-3`, que é a versão declarada pelo portfile do OTClient na revisão fixada. O download usa a origem oficial do projeto FreeType no GitHub e tentativas automáticas. Isso substitui uma tentativa anterior que apontava para uma versão/host diferentes do portfile e não garantia o arquivo esperado pelo vcpkg.
