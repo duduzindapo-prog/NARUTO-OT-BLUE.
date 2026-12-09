@@ -48,6 +48,25 @@ O cliente candidato é OTClient OpenTibiaBR na revisão fixada `0ddb025a37749a23
 - Como nosso alvo é 13.10, o caminho a investigar é o formato moderno de assets (11+), não importar o pacote antigo OTSP.
 - Ainda falta abrir uma cópia real dos assets da revisão escolhida do OTClient e confirmar que o editor preserva exatamente os arquivos e recursos exigidos pelo nosso cliente. Não salvar nem substituir assets originais antes desse teste.
 
+
+### Ferramentas para trabalhar com assets 13.10 no celular
+
+- **Tibia MultiTool Editor (Android):** https://github.com/whitecrixu/TibiaAssetEditor
+- O README informa que a versão Android abre clientes 11+ pela pasta de assets, permite visualizar outfits em quatro direções, alternar idle/walk e exportar imagens/frames. Também identifica o cliente 13.10.
+- Atenção: o próprio autor marca o app Android como **em teste**. Vamos usar primeiro para inspeção/exportação em cópias, nunca para editar os arquivos principais sem backup.
+- **Spritework (navegador):** https://spritework.otservers.online/spritework
+- O Spritework declara suporte aos assets 11+ e ao formato do OTClient; permite importar uma imagem PNG como outfit e salvar os arquivos alterados. É a segunda opção para edição no navegador.
+- **ObjectBuilder:** https://github.com/punkice3407/ObjectBuilder
+- Declara suporte até 13.10, mas é uma ferramenta desktop Windows; não é a primeira escolha para nosso fluxo somente pelo Android.
+
+### Fluxo visual escolhido
+
+1. Obter assets legítimos do cliente 13.10 e manter uma cópia intacta.
+2. Abrir a cópia no Tibia MultiTool Editor Android para inspecionar outfits existentes e exportar imagens de referência.
+3. Selecionar um outfit-base com licença/origem clara ou criar um sprite original compatível.
+4. Preparar Naruto como primeiro teste, com quatro direções e animações necessárias.
+5. Aplicar e validar no cliente OTClient; só então repetir para os outros dez.
+
 ### Regras para selecionar arte
 
 1. Preferir sprites/outfits com licença explícita e créditos identificáveis.
