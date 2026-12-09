@@ -1,0 +1,155 @@
+{
+  "game": "DARKBLOOD",
+  "version": 1,
+  "note": "Progressao inicial de habilidades. Catalogo de design; nao representa ainda magias registradas no runtime do TFS.",
+  "vocations": [
+    {
+      "key": "knight",
+      "spells": [
+        {
+          "key": "shield_guard",
+          "name": "Guarda de Ferro",
+          "level": 8,
+          "mana": 0,
+          "kind": "defense",
+          "description": "Fortalece temporariamente a defesa do cavaleiro."
+        },
+        {
+          "key": "heavy_strike",
+          "name": "Golpe Pesado",
+          "level": 14,
+          "mana": 8,
+          "kind": "melee",
+          "description": "Ataque corpo a corpo concentrado em um alvo."
+        },
+        {
+          "key": "battle_cry",
+          "name": "Brado de Guerra",
+          "level": 22,
+          "mana": 18,
+          "kind": "area",
+          "description": "Provoca inimigos próximos e fortalece a presença do cavaleiro."
+        },
+        {
+          "key": "iron_wall",
+          "name": "Muralha de Ferro",
+          "level": 30,
+          "mana": 28,
+          "kind": "defense",
+          "description": "Aumenta bastante a resistência por um curto período."
+        }
+      ]
+    },
+    {
+      "key": "sorcerer",
+      "spells": [
+        {
+          "key": "ember_bolt",
+          "name": "Projétil de Brasa",
+          "level": 8,
+          "mana": 8,
+          "kind": "fire",
+          "description": "Dispara uma pequena carga de fogo contra um inimigo."
+        },
+        {
+          "key": "dark_pulse",
+          "name": "Pulso Sombrio",
+          "level": 14,
+          "mana": 18,
+          "kind": "dark",
+          "description": "Libera energia sombria em uma área pequena."
+        },
+        {
+          "key": "flame_wave",
+          "name": "Onda Flamejante",
+          "level": 22,
+          "mana": 32,
+          "kind": "fire",
+          "description": "Lança uma onda de fogo à frente do feiticeiro."
+        },
+        {
+          "key": "void_storm",
+          "name": "Tempestade do Vazio",
+          "level": 30,
+          "mana": 48,
+          "kind": "dark",
+          "description": "Invoca energia arcana em uma área ao redor do alvo."
+        }
+      ]
+    },
+    {
+      "key": "paladin",
+      "spells": [
+        {
+          "key": "precise_shot",
+          "name": "Disparo Preciso",
+          "level": 8,
+          "mana": 4,
+          "kind": "ranged",
+          "description": "Disparo de precisão contra um único alvo."
+        },
+        {
+          "key": "fan_of_arrows",
+          "name": "Leque de Flechas",
+          "level": 14,
+          "mana": 14,
+          "kind": "ranged_area",
+          "description": "Dispara flechas em uma pequena área frontal."
+        },
+        {
+          "key": "silver_mark",
+          "name": "Marca Prateada",
+          "level": 22,
+          "mana": 22,
+          "kind": "holy",
+          "description": "Marca um inimigo, tornando-o vulnerável a ataques."
+        },
+        {
+          "key": "rain_of_arrows",
+          "name": "Chuva de Flechas",
+          "level": 30,
+          "mana": 38,
+          "kind": "ranged_area",
+          "description": "Uma chuva de flechas atinge a área selecionada."
+        }
+      ]
+    },
+    {
+      "key": "druid",
+      "spells": [
+        {
+          "key": "mending_touch",
+          "name": "Toque Restaurador",
+          "level": 8,
+          "mana": 10,
+          "kind": "healing",
+          "description": "Recupera uma pequena quantidade de vida."
+        },
+        {
+          "key": "frost_shard",
+          "name": "Estilhaço de Gelo",
+          "level": 14,
+          "mana": 14,
+          "kind": "ice",
+          "description": "Lança gelo contra um inimigo."
+        },
+        {
+          "key": "briar_root",
+          "name": "Raízes Espinhosas",
+          "level": 22,
+          "mana": 24,
+          "kind": "control",
+          "description": "Dificulta o avanço dos inimigos em uma pequena área."
+        },
+        {
+          "key": "greater_recovery",
+          "name": "Recuperação Maior",
+          "level": 30,
+          "mana": 42,
+          "kind": "healing",
+          "description": "Recupera uma quantidade maior de vida."
+        }
+      ]
+    }
+  ]
+}
