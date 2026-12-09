@@ -148,6 +148,9 @@ const spawnXml = `<?xml version="1.0" encoding="UTF-8"?>
     <monster name="Wolf" x="0" y="0" z="${Z}" spawntime="60" />
     <monster name="Wolf" x="2" y="1" z="${Z}" spawntime="60" />
   </spawn>
+  <spawn centerx="${BASE_X + 45}" centery="${BASE_Y + 27}" centerz="${Z}" radius="2">
+    <monster name="Lobo Sombrio" x="0" y="0" z="${Z}" spawntime="90" />
+  </spawn>
   <spawn centerx="${BASE_X + 55}" centery="${BASE_Y + 30}" centerz="${Z}" radius="3">
     <monster name="Spider" x="0" y="0" z="${Z}" spawntime="75" />
     <monster name="Bat" x="1" y="1" z="${Z}" spawntime="75" />
