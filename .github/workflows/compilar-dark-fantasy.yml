@@ -123,6 +123,28 @@ jobs:
                   if not 0 <= chance <= 100000 or countmax < 1:
                       raise SystemExit(f"Chance/quantidade de loot inválida: {monster_file}")
           print("OK: atributos de combate e itens de loot dos monstros validados")
+          equipment = json.loads((root / "equipment-progression.json").read_text())
+          equipment_vocations = equipment.get("vocations", [])
+          if {v["key"] for v in equipment_vocations} != expected or len(equipment_vocations) != 4:
+              raise SystemExit("Catálogo de equipamentos deve conter as quatro vocações")
+          rarity_keys = {r["key"] for r in equipment.get("rarities", [])}
+          for vocation in equipment_vocations:
+              tiers = vocation.get("tiers", [])
+              if not tiers or [tier["level"] for tier in tiers] != sorted(tier["level"] for tier in tiers):
+                  raise SystemExit(f"Progressão de equipamentos inválida: {vocation['key']}")
+              for tier in tiers:
+                  if tier.get("rarity") not in rarity_keys:
+                      raise SystemExit(f"Raridade desconhecida: {vocation['key']}")
+                  candidates = []
+                  for slot in ["weapon", "shield", "focus", "ammunition"]:
+                      if slot in tier:
+                          candidates.append(tier[slot])
+                  candidates.extend(tier.get("armor", []))
+                  for item in candidates:
+                      item_id = int(item["id"])
+                      if not any(lo <= item_id <= hi for lo, hi in item_ranges):
+                          raise SystemExit(f"Item de equipamento inexistente no TFS: {item_id}")
+          print("OK: progressão de equipamentos das quatro vocações e IDs TFS validados")
           for item_id in [103, 371, 405, 413, 2044, 2190, 2382, 2386, 2406, 2456, 2461, 2467, 2512, 2544, 2594, 2643, 2666, 5897, 8704, 7618, 7620, 2175, 2182, 2649, 2701, 4526, 5261, 19744]:
               if not any(lo <= item_id <= hi for lo, hi in item_ranges):
                   raise SystemExit(f"Item do mapa não existe no TFS: {item_id}")
