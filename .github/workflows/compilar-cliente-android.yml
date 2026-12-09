@@ -8,6 +8,8 @@ on:
     paths:
       - ".github/workflows/compilar-cliente-android.yml"
       - "docs/CLIENTE-OTCLIENT-ANDROID.md"
+      - "assets/branding/**"
+      - "docs/IDENTIDADE-VISUAL-CLIENTE.md"
 permissions:
   contents: read
 
@@ -16,6 +18,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
+      - name: Baixar arquivos do DARKBLOOD
+        uses: actions/checkout@v4
+
       - name: Baixar a revisao exata do OTClient
         run: |
           git init otclient
@@ -23,7 +28,42 @@ jobs:
           git -C otclient fetch --depth 1 origin 0ddb025a37749a23ac635169f8651d74ad289e68
           git -C otclient checkout --detach FETCH_HEAD
 
-      - name: Aplicar identidade visual DARKBLOOD\n        run: |\n          python3 -m pip install --user cairosvg\n          python3 - <<'PY'\n          from pathlib import Path\n          import cairosvg\n\n          # O fundo real do OTClient continua sendo um widget; apenas sua textura muda.\n          image_dir = Path("otclient/data/images")\n          image_dir.mkdir(parents=True, exist_ok=True)\n          cairosvg.svg2png(\n              url="assets/branding/darkblood-login-background.svg",\n              write_to=str(image_dir / "darkblood_background.png"),\n              output_width=1280, output_height=720\n          )\n\n          otui = Path("otclient/modules/client_background/background.otui")\n          ui = otui.read_text()\n          old_source = "image-source: /images/background"\n          if ui.count(old_source) != 1:\n              raise SystemExit("Não encontrei a textura padrão do módulo de fundo")\n          otui.write_text(ui.replace(old_source, "image-source: /images/darkblood_background", 1))\n\n          res = Path("otclient/android/app/src/main/res/drawable")\n          res.mkdir(parents=True, exist_ok=True)\n          (res / "ic_darkblood.xml").write_text(Path("assets/branding/ic_darkblood.xml").read_text())\n          manifest = Path("otclient/android/app/src/main/AndroidManifest.xml")\n          xml = manifest.read_text()\n          xml = xml.replace("@mipmap/ic_launcher_round", "@drawable/ic_darkblood")\n          xml = xml.replace("@mipmap/ic_launcher", "@drawable/ic_darkblood")\n          if "@drawable/ic_darkblood" not in xml:\n              raise SystemExit("Não foi possível aplicar o ícone no Manifest")\n          manifest.write_text(xml)\n          print("OK: fundo de login DARKBLOOD e ícone Android aplicados")\n          PY\n\n      - name: Preparar download do FreeType com tentativas
+      - name: Aplicar identidade visual DARKBLOOD
+        run: |
+          python3 -m pip install --user cairosvg
+          python3 - <<'PY'
+          from pathlib import Path
+          import cairosvg
+
+          image_dir = Path("otclient/data/images")
+          image_dir.mkdir(parents=True, exist_ok=True)
+          cairosvg.svg2png(
+              url="assets/branding/darkblood-login-background.svg",
+              write_to=str(image_dir / "darkblood_background.png"),
+              output_width=1280, output_height=720
+          )
+
+          otui = Path("otclient/modules/client_background/background.otui")
+          ui = otui.read_text()
+          old_source = "image-source: /images/background"
+          if ui.count(old_source) != 1:
+              raise SystemExit("Não encontrei a textura padrão do módulo de fundo")
+          otui.write_text(ui.replace(old_source, "image-source: /images/darkblood_background", 1))
+
+          res = Path("otclient/android/app/src/main/res/drawable")
+          res.mkdir(parents=True, exist_ok=True)
+          (res / "ic_darkblood.xml").write_text(Path("assets/branding/ic_darkblood.xml").read_text())
+          manifest = Path("otclient/android/app/src/main/AndroidManifest.xml")
+          xml = manifest.read_text()
+          xml = xml.replace("@mipmap/ic_launcher_round", "@drawable/ic_darkblood")
+          xml = xml.replace("@mipmap/ic_launcher", "@drawable/ic_darkblood")
+          if "@drawable/ic_darkblood" not in xml:
+              raise SystemExit("Não foi possível aplicar o ícone no Manifest")
+          manifest.write_text(xml)
+          print("OK: fundo de login DARKBLOOD e ícone Android aplicados")
+          PY
+
+      - name: Preparar download do FreeType com tentativas
         run: |
           python3 - <<'PY'
           from pathlib import Path
