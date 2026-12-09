@@ -1,27 +1,26 @@
-# NARUTO OT BLUE
+# DARKBLOOD — Dark Fantasy MMORPG
 
-Projeto de MMORPG 2D inspirado no universo ninja, baseado no The Forgotten Server (TFS).
+MMORPG 2D de fantasia sombria, com jogabilidade clássica inspirada em Tibia.
 
-## Estado atual
-- Repositório de personalização criado.
-- Base planejada: The Forgotten Server 1.6 (protocolo 13.10).
-- O código original do TFS será obtido automaticamente pelo workflow; ele não é copiado para este repositório.
-- Cliente Android ainda será escolhido e testado separadamente.
+## Direção
+- Mundo medieval sombrio: cidades seguras, florestas amaldiçoadas, criptas e castelos.
+- Quatro vocações: Knight, Sorcerer, Paladin e Druid.
+- Progressão por experiência, níveis, habilidades, equipamentos e quests.
+- Vampiros, esqueletos, lobisomens, aranhas, bruxas e chefes.
+- Pixel art top-down usando assets compatíveis e com licença adequada.
 
-## Preparar a base
-1. Abra a aba Actions.
-2. Selecione Preparar base TFS 1.6.
-3. Toque em Run workflow.
-4. Ao terminar, baixe o artefato naruto-ot-blue-tfs-source.
+## Base técnica
+- Servidor: The Forgotten Server (TFS) 1.6.
+- Cliente-alvo: OTClient Android; protocolo será confirmado no primeiro build funcional.
+- Banco de dados: MariaDB.
+- Build: GitHub Actions.
 
-O pacote contém o código-fonte do TFS 1.6 com os arquivos de personalização deste projeto aplicados. Ele ainda precisa ser compilado e configurado em uma hospedagem Linux antes de ficar online.
+## Estado
+Este branch inicia a reformulação temática. O servidor TFS já foi compilado no projeto anterior, mas este novo perfil ainda precisa de integração, validação, hospedagem e teste real. Ainda não há servidor online nem APK funcional publicado.
 
-## Personalizações
-Os arquivos que criarmos ficarão em naruto/overlay/, organizados para serem aplicados sobre a pasta correspondente do TFS.
+## Estrutura
+- `darkfantasy/`: dados e personalizações do novo jogo.
+- `docs/DARKBLOOD-GAME-DESIGN.md`: escopo e decisões.
+- `.github/workflows/compilar-dark-fantasy.yml`: build da base do servidor.
 
-## Links
-- https://github.com/otland/forgottenserver
-- https://github.com/otland/forgottenserver/wiki/Compiling
-
-## Aviso
-Este projeto é independente e não é afiliado à franquia Naruto, à CipSoft ou aos mantenedores do TFS. Use somente imagens, sprites e outros recursos que você tenha direito de utilizar.
+Use somente sprites, mapas, sons e outros recursos com licença compatível, preservando os créditos. Este projeto não é afiliado à CipSoft ou a outros titulares de Tibia.
