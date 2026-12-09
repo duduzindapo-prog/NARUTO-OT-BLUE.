@@ -1,0 +1,171 @@
+{
+  "schemaVersion": 1,
+  "client": {
+    "protocol": "13.10",
+    "assetsFormat": "modern-assets",
+    "clientRevision": "0ddb025a37749a23ac635169f8651d74ad289e68"
+  },
+  "status": "planejamento_visual; nenhum sprite ou appearanceId foi criado ainda",
+  "productionRules": {
+    "directions": [
+      "south",
+      "west",
+      "east",
+      "north"
+    ],
+    "frameGroups": [
+      "idle",
+      "walking"
+    ],
+    "transparentBackground": true,
+    "pixelArt": true,
+    "camera": "top-down Tibia-style",
+    "preserveOriginalAssets": true,
+    "importOnlyAfterClientValidation": true
+  },
+  "characters": [
+    {
+      "id": 1,
+      "key": "naruto",
+      "name": "Naruto Uzumaki",
+      "outfitId": null,
+      "assetStatus": "not_created",
+      "palette": [
+        "#F28C28",
+        "#1769AA",
+        "#F2C66D"
+      ],
+      "visual": "cabelo loiro espetado, bandana azul com placa metalica, jaqueta laranja e azul, sandalias ninja"
+    },
+    {
+      "id": 2,
+      "key": "sasuke",
+      "name": "Sasuke Uchiha",
+      "outfitId": null,
+      "assetStatus": "not_created",
+      "palette": [
+        "#20243A",
+        "#344D78",
+        "#D7DCE5"
+      ],
+      "visual": "cabelo preto espetado, camisa azul escura, shorts claros, bandana da Folha"
+    },
+    {
+      "id": 3,
+      "key": "sakura",
+      "name": "Sakura Haruno",
+      "outfitId": null,
+      "assetStatus": "not_created",
+      "palette": [
+        "#D94A67",
+        "#E78AA0",
+        "#D7DCE5"
+      ],
+      "visual": "cabelo rosa curto, roupa vermelha classica, luvas e sandalias ninja"
+    },
+    {
+      "id": 4,
+      "key": "shikamaru",
+      "name": "Shikamaru Nara",
+      "outfitId": null,
+      "assetStatus": "not_created",
+      "palette": [
+        "#596B3B",
+        "#7A8060",
+        "#B88B62"
+      ],
+      "visual": "cabelo castanho preso em rabo alto, roupa verde de chuunin e protecoes"
+    },
+    {
+      "id": 5,
+      "key": "ino",
+      "name": "Ino Yamanaka",
+      "outfitId": null,
+      "assetStatus": "not_created",
+      "palette": [
+        "#6F4A9A",
+        "#D9C5E8",
+        "#E6C36A"
+      ],
+      "visual": "cabelo loiro longo preso, roupa roxa classica e sandalias ninja"
+    },
+    {
+      "id": 6,
+      "key": "choji",
+      "name": "Choji Akimichi",
+      "outfitId": null,
+      "assetStatus": "not_created",
+      "palette": [
+        "#B83B35",
+        "#7C382D",
+        "#D9B38C"
+      ],
+      "visual": "cabelo castanho, roupa vermelha, simbolos Akimichi e silhueta robusta"
+    },
+    {
+      "id": 7,
+      "key": "hinata",
+      "name": "Hinata Hyuga",
+      "outfitId": null,
+      "assetStatus": "not_created",
+      "palette": [
+        "#B8A3C9",
+        "#E5DDD0",
+        "#303B5D"
+      ],
+      "visual": "cabelo azul-escuro curto, olhos claros estilizados, jaqueta clara de gola alta"
+    },
+    {
+      "id": 8,
+      "key": "kiba",
+      "name": "Kiba Inuzuka",
+      "outfitId": null,
+      "assetStatus": "not_created",
+      "palette": [
+        "#805238",
+        "#B74B43",
+        "#D5D0C3"
+      ],
+      "visual": "cabelo castanho espetado, marcas vermelhas nas bochechas, jaqueta de gola alta; Akamaru separado"
+    },
+    {
+      "id": 9,
+      "key": "shino",
+      "name": "Shino Aburame",
+      "outfitId": null,
+      "assetStatus": "not_created",
+      "palette": [
+        "#B9A47B",
+        "#3D4145",
+        "#D5C9AC"
+      ],
+      "visual": "capuz alto, oculos escuros, casaco bege e gola cobrindo parte do rosto"
+    },
+    {
+      "id": 10,
+      "key": "rocklee",
+      "name": "Rock Lee",
+      "outfitId": null,
+      "assetStatus": "not_created",
+      "palette": [
+        "#477B45",
+        "#222A27",
+        "#C9B49A"
+      ],
+      "visual": "cabelo preto em tigela, sobrancelhas marcadas, macacao verde e bandagens nas maos"
+    },
+    {
+      "id": 11,
+      "key": "neji",
+      "name": "Neji Hyuga",
+      "outfitId": null,
+      "assetStatus": "not_created",
+      "palette": [
+        "#C9B99A",
+        "#755B4B",
+        "#D8D4C9"
+      ],
+      "visual": "cabelo castanho longo, olhos claros estilizados, roupa bege de mangas largas"
+    }
+  ]
+}
