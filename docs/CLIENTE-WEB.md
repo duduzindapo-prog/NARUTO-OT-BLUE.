@@ -1,0 +1,25 @@
+# Cliente Web DARKBLOOD
+
+## Estado
+
+Primeiro protótipo de interface 2D top-down, responsivo para Android e desktop. Abre diretamente em `web-client/index.html`.
+
+Inclui cenário demonstrativo da Vila do Crepúsculo, HUD de vida/mana, controles por toque e teclado, monstros de demonstração e ataque local simplificado.
+
+## Limite importante
+
+Esta versão ainda é um protótipo frontend isolado: movimento, monstros, combate e experiência são simulados no navegador. Ela **não** autentica jogadores, não persiste personagens e não está conectada ao TFS. Não apresentar como multiplayer ou gameplay online.
+
+## Próxima integração
+
+1. Criar um gateway de sessão/API entre o navegador e o servidor TFS.
+2. Definir autenticação e seleção de personagem/vocação.
+3. Sincronizar mapa, posição, criaturas, combate, experiência e inventário.
+4. Validar segurança no servidor; o navegador nunca decide dano, loot ou XP.
+5. Implantar HTTPS/WSS e testar no Android.
+
+O protocolo nativo do OTClient/TFS não é uma API WebSocket. A ponte precisa ser implementada e validada separadamente antes de prometer conexão online.
+
+## Execução local
+
+Abra `web-client/index.html` em um navegador moderno. Para desenvolvimento, qualquer servidor estático pode servir a pasta.
