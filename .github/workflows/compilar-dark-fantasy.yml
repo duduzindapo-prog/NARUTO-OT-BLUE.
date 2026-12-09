@@ -69,6 +69,13 @@ jobs:
           print("OK: overlay Lua/XML DARKBLOOD validado")
           PY
 
+      - name: Baixar conversor OTBM (versão fixada)
+        run: |
+          git init map-tools
+          git -C map-tools remote add origin https://github.com/Inconcessus/OTBM2JSON.git
+          git -C map-tools fetch --depth 1 origin f965328b3455264bd2dd5ce5fd1a30e8516ebad2
+          git -C map-tools checkout FETCH_HEAD
+
       - name: Instalar dependências
         run: |
           sudo apt-get update
@@ -78,6 +85,19 @@ jobs:
         run: |
           luac -p projeto/darkfantasy/overlays/data/creaturescripts/scripts/darkblood_welcome.lua
           luac -p projeto/darkfantasy/overlays/data/talkactions/scripts/darkblood.lua
+
+      - name: Gerar mapa OTBM DARKBLOOD
+        run: |
+          node projeto/darkfantasy/map/generate-map.js map-tools/otbm2json.js dist/darkblood/data/world
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+          world = Path("dist/darkblood/data/world")
+          ET.parse(world / "darkblood-spawn.xml")
+          ET.parse(world / "darkblood-house.xml")
+          assert (world / "darkblood.otbm").stat().st_size > 1000
+          print("OK: OTBM gerado e XML de spawn/casas legíveis")
+          PY
 
       - name: Compilar TFS
         run: |
@@ -90,7 +110,7 @@ jobs:
           cp tfs/build/tfs dist/darkblood/
           cp -a tfs/data dist/darkblood/
           cp -a projeto/darkfantasy/overlays/data/. dist/darkblood/data/
-          cp tfs/config.lua.dist dist/darkblood/
+          cp tfs/config.lua.dist dist/darkblood/config.lua
           python3 - <<'PY'
           from pathlib import Path
           config = Path("dist/darkblood/config.lua")
@@ -98,7 +118,11 @@ jobs:
           old = 'serverName = "Forgotten"'
           if old not in text:
               raise SystemExit("Não encontrei serverName padrão no config.lua")
-          config.write_text(text.replace(old, 'serverName = "DARKBLOOD"', 1))
+          text = text.replace(old, 'serverName = "DARKBLOOD"', 1)
+          old_map = 'mapName = "forgotten"'
+          if old_map not in text:
+              raise SystemExit("Não encontrei mapName padrão no config.lua")
+          config.write_text(text.replace(old_map, 'mapName = "darkblood"', 1))
           PY
           cp tfs/schema.sql dist/darkblood/
           cp projeto/docs/DARKBLOOD-GAME-DESIGN.md dist/darkblood/
