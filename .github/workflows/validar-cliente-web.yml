@@ -6,6 +6,8 @@ on:
     paths:
       - 'web-client/**'
       - 'docs/CLIENTE-WEB.md'
+      - 'docs/WEB-GATEWAY-PROTOCOL.md'
+      - 'web-client/gateway-message.schema.json'
       - '.github/workflows/validar-cliente-web.yml'
   pull_request:
     branches: [dark-fantasy-reboot]
@@ -29,6 +31,7 @@ jobs:
           test -s web-client/index.html
           test -s web-client/style.css
           test -s web-client/app.js
+          test -s web-client/gateway-message.schema.json
           grep -q 'id="world"' web-client/index.html
           grep -q 'id="attack"' web-client/index.html
       - name: Validar JavaScript
