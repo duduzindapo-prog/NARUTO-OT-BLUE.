@@ -198,6 +198,10 @@ jobs:
           npc_names = {node.attrib["name"] for node in spawns.findall(".//npc")}
           if not {"Guia de Darkblood", "Armeiro do Crepusculo", "Boticaria do Crepusculo"}.issubset(npc_names):
               raise SystemExit("NPCs da vila ausentes no spawn")
+          monster_names = {node.attrib["name"] for node in spawns.findall(".//monster")}
+          required_monsters = {"Wolf", "Spider", "Bat", "Lobo Sombrio", "Esqueleto Errante", "Vampiro Menor", "Senhor Carmesim"}
+          if not required_monsters.issubset(monster_names):
+              raise SystemExit(f"Spawns de monstros ausentes: {required_monsters - monster_names}")
           assert (world / "darkblood.otbm").stat().st_size > 1000
           print("OK: OTBM gerado e XML de spawn/casas legíveis")
           PY
