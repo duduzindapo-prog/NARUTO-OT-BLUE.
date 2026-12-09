@@ -16,12 +16,13 @@ MMORPG 2D de fantasia sombria, com jogabilidade clássica inspirada em Tibia.
 - Build: GitHub Actions.
 
 ## Estado
-A base TFS 1.6 está em processo de compilação neste branch. O pacote inclui catálogo de vocações/regiões/criaturas, evento de boas-vindas, comando `!darkblood` e overlay aplicado sobre os dados originais do TFS. A validação automática confere IDs reais das vocações, arquivos de monstros e XML/Lua. Ainda faltam mapa OTBM próprio, spawn points, cliente Android compatível, hospedagem e teste real; ainda não há servidor online nem APK DARKBLOOD publicado.
+A base TFS 1.6 está em processo de compilação neste branch. O projeto agora gera um mapa OTBM inicial com 3.072 tiles no piso 7, Vila do Crepúsculo (town ID 1), praça protegida, templo, depot, prédios reservados para lojas e estrada até o Bosque dos Corvos. O pacote também inclui spawn XML de lobos, aranhas e morcegos, catálogo de vocações/regiões/criaturas, evento de boas-vindas e comando `!darkblood`. A compilação valida os IDs de itens e criaturas contra os dados originais do TFS. Ainda faltam NPCs funcionais, acabamento visual, cliente Android compatível, hospedagem e teste real; ainda não há servidor online nem APK DARKBLOOD publicado.
 
 ## Estrutura
 - `darkfantasy/`: dados e personalizações do novo jogo.
 - `docs/DARKBLOOD-GAME-DESIGN.md`: escopo e decisões.
 - `darkfantasy/overlays/`: scripts Lua e registros XML aplicados ao pacote TFS.
+- `darkfantasy/map/generate-map.js`: gera o primeiro mapa OTBM e os arquivos de spawn/casas.
 - `.github/workflows/compilar-dark-fantasy.yml`: validação e build do pacote do servidor.
 
 Use somente sprites, mapas, sons e outros recursos com licença compatível, preservando os créditos. Este projeto não é afiliado à CipSoft ou a outros titulares de Tibia.
