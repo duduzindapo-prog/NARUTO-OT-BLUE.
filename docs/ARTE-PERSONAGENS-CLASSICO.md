@@ -2,9 +2,7 @@
 
 ## Decisão técnica atual
 
-O cliente candidato é OTClient OpenTibiaBR e o servidor usa TFS 1.6 com protocolo 13.10. Ainda não foi concluída uma compilação Android funcional nem um teste de login. Portanto, não vamos inventar IDs de outfits, dimensões de frames ou formato de importação antes de confirmar a revisão e o carregador de assets do cliente que realmente será distribuído.
-
-O OTClient possui fluxos distintos de assets conforme a versão do cliente. A documentação upstream de instalação automática descreve, por exemplo, assets modernos em `data/things/<version>/`; isso não prova que esse seja o formato aplicável ao nosso alvo 13.10.
+O cliente candidato é OTClient OpenTibiaBR na revisão fixada `0ddb025a37749a23ac635169f8651d74ad289e68`; o servidor usa TFS 1.6 com protocolo 13.10. O README dessa revisão lista explicitamente TFS 1.6 (13.10) como compatível. A documentação de assets da mesma revisão define o fluxo moderno para versões >= 12.81 e instala os arquivos em `data/things/<version>/`. A compilação Android e o login ainda não foram validados, mas agora temos uma base técnica concreta para preparar os assets sem misturar formatos antigos.
 
 ## Pipeline obrigatório
 
@@ -29,7 +27,7 @@ O OTClient possui fluxos distintos de assets conforme a versão do cliente. A do
 - [x] Catálogo conceitual dos 11 personagens.
 - [x] Direção visual inicial de Naruto, Sasuke e Sakura.
 - [ ] Revisão do cliente Android compilada e testada.
-- [ ] Formato de assets 13.10 confirmado no código do cliente.
+- [x] Formato moderno de assets confirmado na documentação da revisão fixada: `data/things/1310/`.
 - [ ] Personagem técnico de teste importado e exibido no jogo.
 - [ ] Onze outfits finais registrados e testados.
 
@@ -65,7 +63,7 @@ O OTClient possui fluxos distintos de assets conforme a versão do cliente. A do
 - [x] Verificada a incompatibilidade direta do pacote OTSP (protocolo padrão 10.41).
 - [x] Identificado editor que declara suporte a assets modernos 11+.
 - [ ] Cliente Android compilado e iniciado com sucesso.
-- [ ] Assets reais do cliente 13.10 inspecionados e backupados.
+- [ ] Pacote real de assets 13.10 baixado, inspecionado e backupado.
 - [ ] Um outfit de teste importado e validado no Android.
 - [ ] Onze outfits finais registrados e testados.
 
@@ -74,6 +72,7 @@ O OTClient possui fluxos distintos de assets conforme a versão do cliente. A do
 - Guia OTSP e protocolo 10.41: https://github.com/peonso/opentibia_sprite_pack/blob/master/GUIDE.md
 - Licença e créditos OTSP: https://github.com/peonso/opentibia_sprite_pack
 - Spritework e formatos 7.10–10.99 / 11+: https://spritework.otservers.online/spritework
-- OTClient OpenTibiaBR: https://github.com/opentibiabr/otclient
-- Guia upstream de assets: https://github.com/opentibiabr/otclient/blob/main/docs/client-assets-auto-install.md
+- OTClient OpenTibiaBR na revisão fixada: https://github.com/opentibiabr/otclient/tree/0ddb025a37749a23ac635169f8651d74ad289e68
+- README da revisão (compatibilidade TFS 1.6 / 13.10): https://github.com/opentibiabr/otclient/blob/0ddb025a37749a23ac635169f8651d74ad289e68/README.md
+- Guia de assets da mesma revisão: https://github.com/opentibiabr/otclient/blob/0ddb025a37749a23ac635169f8651d74ad289e68/docs/client-assets-auto-install.md
 - Guia Android do projeto: https://github.com/opentibiabr/otclient/blob/main/docs/building/android.md
