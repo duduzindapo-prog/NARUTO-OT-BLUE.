@@ -33,6 +33,19 @@ O OTClient possui fluxos distintos de assets conforme a versão do cliente. A do
 - [ ] Personagem técnico de teste importado e exibido no jogo.
 - [ ] Onze outfits finais registrados e testados.
 
+## Fontes externas de sprites já localizadas
+
+Encontramos uma base comunitária de sprites OpenTibia que pode poupar trabalho na parte de cenário, criaturas genéricas e referências de estilo:
+
+- OpenTibia Sprite Pack: https://github.com/peonso/opentibia_sprite_pack
+- Licença declarada pelo repositório: Creative Commons Attribution 4.0 (CC BY 4.0).
+- O pacote contém pastas separadas para client_files, server_files, sprite_sheets e sprites_by_author.
+- Os autores devem ser conferidos em AUTHORS.md e os créditos preservados antes de integrar qualquer arquivo.
+
+Importante: esse pacote é de assets comunitários genéricos; não confirmei nele um conjunto completo dos 11 personagens de Naruto. Não vamos renomear sprites aleatórios como Naruto/Sasuke. Primeiro vamos selecionar um outfit-base realmente compatível com o nosso cliente, conferir a autoria e licença do arquivo específico, e testar a importação no protocolo 13.10.
+
+Ferramenta útil para inspecionar e editar assets OpenTibia no navegador: https://spritework.otservers.online/spritework. Ela anuncia suporte a assets OTClient, mas ainda precisamos validar a compatibilidade com a revisão exata usada pelo projeto.
+
 ## Referências
 
 - OTClient OpenTibiaBR: https://github.com/opentibiabr/otclient
