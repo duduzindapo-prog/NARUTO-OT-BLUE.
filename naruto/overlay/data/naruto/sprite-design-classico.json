@@ -3,17 +3,17 @@
   "status": "guia_visual; nao sao sprites finais nem outfits registrados no cliente",
   "style": {
     "camera": "top-down 2D, proporcoes compativeis com Tibia classico",
-    "targetCell": "32x32 pixels por frame como alvo inicial; validar com a versao real dos assets do OTClient",
+    "targetCell": "A definir depois de confirmar o formato de sprites e os assets da versao de cliente efetivamente compilada.",
     "directions": [
       "south",
       "west",
       "east",
       "north"
     ],
-    "animation": "idle e caminhada; iniciar com 3 frames por direcao se o formato de assets permitir",
+    "animation": "Idle e caminhada; quantidade de frames por direcao sera definida conforme o formato de assets confirmado.",
     "background": "transparente",
     "palette": "limitada, contorno legivel, contraste forte em escala pequena",
-    "export": "spritesheet PNG de trabalho; converter para o formato de assets do cliente e registrar no DAT/SPR antes de usar outfitId"
+    "export": "PNG transparente como fonte de arte; converter para o formato de assets realmente suportado pelo cliente e registrar outfit no servidor apenas apos teste."
   },
   "characters": [
     {
