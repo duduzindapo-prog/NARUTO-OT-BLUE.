@@ -74,3 +74,8 @@ A Boticária do Crepúsculo fica na construção ao sul do salão comercial e ve
 ## Progressão inicial de habilidades
 
 O catálogo `darkfantasy/data/spell-progression.json` define quatro habilidades planejadas para cada vocação, distribuídas entre os níveis 8, 14, 22 e 30. O Knight prioriza defesa e combate próximo; o Sorcerer, fogo e energia sombria; o Paladin, ataques à distância e dano sagrado; e o Druid, cura, gelo e controle. O catálogo é validado na compilação quanto às quatro vocações, quantidade de habilidades, ordem dos níveis e integridade dos dados. **Importante:** nesta etapa as habilidades estão especificadas como conteúdo de design; ainda não estão registradas nem testadas como magias utilizáveis no servidor TFS. A próxima etapa é implementar os scripts e registros reais de cada magia, com custos, efeitos e restrições por vocação.
+
+
+## Primeiras magias jogáveis implementadas
+
+Foram adicionadas quatro magias iniciais ao overlay do TFS, uma por vocação, todas liberadas no nível 8: **Guarda de Ferro** (Knight, reforço temporário de escudo), **Projétil de Brasa** (Sorcerer, dano de fogo à distância), **Disparo Preciso** (Paladin, dano sagrado à distância) e **Toque Restaurador** (Druid, cura própria). Cada magia possui custo de mana, intervalo de recarga, fórmula baseada nos atributos do personagem e restrição de vocação. O workflow valida os XMLs, verifica palavras únicas, confere os arquivos Lua e sua sintaxe, e integra os registros ao `spells.xml` original do TFS durante o empacotamento. As quatro magias ainda precisam de teste em runtime para confirmar efeitos e balanceamento dentro do jogo.
