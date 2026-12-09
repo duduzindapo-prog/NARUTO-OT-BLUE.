@@ -6,6 +6,10 @@ combat:setFormula(COMBAT_FORMULA_LEVELMAGIC, -1.0, -16, -1.4, -30)
 
 local spell = Spell(SPELL_INSTANT)
 function spell.onCastSpell(creature, variant)
+    if creature:getStorageValue(45002) ~= 7 then
+        creature:sendTextMessage(MESSAGE_EVENT_ADVANCE, "Esta tecnica pertence a outro personagem.")
+        return false
+    end
     return combat:execute(creature, variant)
 end
 spell:name("Punho Gentil")
