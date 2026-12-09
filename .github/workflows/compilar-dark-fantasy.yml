@@ -117,7 +117,16 @@ jobs:
                   raise SystemExit(f"Script de magia ausente: {script}")
           if len(custom_spells.findall("instant")) != 12:
               raise SystemExit("Esperadas doze magias jogáveis: três por vocação")
-          print("OK: overlay Lua/XML DARKBLOOD e doze magias validados")
+          vocation_counts = {name: 0 for name in ["Knight", "Sorcerer", "Paladin", "Druid"]}
+          for spell in custom_spells.findall("instant"):
+              for vocation in spell.findall("vocation"):
+                  name = vocation.attrib.get("name")
+                  if name not in vocation_counts:
+                      raise SystemExit(f"Vocação inválida em magia: {name}")
+                  vocation_counts[name] += 1
+          if any(count != 3 for count in vocation_counts.values()):
+              raise SystemExit(f"Distribuição de magias por vocação inválida: {vocation_counts}")
+          print("OK: overlay Lua/XML DARKBLOOD e 12 magias (3 por vocação) validados")
           PY
 
       - name: Baixar conversor OTBM (versão fixada)
