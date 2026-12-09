@@ -95,7 +95,7 @@ jobs:
                   raise SystemExit(f"Monstro do mapa não existe no TFS: {name}")
           print("OK: itens e criaturas do mapa existem no catálogo TFS")
           overlay = Path("projeto/darkfantasy/overlays/data")
-          for relative in ["creaturescripts/creaturescripts.xml", "creaturescripts/scripts/darkblood_welcome.lua", "talkactions/talkactions.xml", "talkactions/scripts/darkblood.lua", "npc/Guia de Darkblood.xml", "npc/scripts/darkblood_guide.lua", "npc/Armeiro do Crepusculo.xml", "npc/scripts/darkblood_armorer.lua", "npc/Boticaria do Crepusculo.xml", "npc/scripts/darkblood_alchemist.lua", "scripts/creaturescripts/player/darkblood_wolf_quest.lua", "scripts/talkactions/player/darkblood_wolf_quest.lua", "scripts/creaturescripts/player/darkblood_starter_kit.lua"]:
+          for relative in ["creaturescripts/creaturescripts.xml", "creaturescripts/scripts/darkblood_welcome.lua", "talkactions/talkactions.xml", "talkactions/scripts/darkblood.lua", "npc/Guia de Darkblood.xml", "npc/scripts/darkblood_guide.lua", "npc/Armeiro do Crepusculo.xml", "npc/scripts/darkblood_armorer.lua", "npc/Boticaria do Crepusculo.xml", "npc/scripts/darkblood_alchemist.lua", "scripts/creaturescripts/player/darkblood_wolf_quest.lua", "scripts/talkactions/player/darkblood_wolf_quest.lua", "scripts/creaturescripts/player/darkblood_starter_kit.lua", "spells/darkblood-spells.xml", "spells/scripts/darkblood/iron_guard.lua", "spells/scripts/darkblood/ember_bolt.lua", "spells/scripts/darkblood/precise_shot.lua", "spells/scripts/darkblood/mending_touch.lua"]:
               if not (overlay / relative).is_file():
                   raise SystemExit(f"Overlay ausente: {relative}")
           ET.parse(overlay / "creaturescripts/creaturescripts.xml")
@@ -103,7 +103,21 @@ jobs:
           ET.parse(overlay / "npc/Guia de Darkblood.xml")
           ET.parse(overlay / "npc/Armeiro do Crepusculo.xml")
           ET.parse(overlay / "npc/Boticaria do Crepusculo.xml")
-          print("OK: overlay Lua/XML DARKBLOOD validado")
+          custom_spells = ET.parse(overlay / "spells/darkblood-spells.xml").getroot()
+          stock_spells = ET.parse("tfs/data/spells/spells.xml").getroot()
+          stock_words = {node.attrib.get("words") for node in stock_spells.findall("instant")}
+          custom_words = []
+          for spell in custom_spells.findall("instant"):
+              words = spell.attrib.get("words")
+              if not words or words in stock_words or words in custom_words:
+                  raise SystemExit(f"Palavra de magia duplicada ou vazia: {words}")
+              custom_words.append(words)
+              script = overlay / "spells/scripts" / spell.attrib["script"]
+              if not script.is_file():
+                  raise SystemExit(f"Script de magia ausente: {script}")
+          if len(custom_spells.findall("instant")) != 4:
+              raise SystemExit("Esperadas quatro magias jogáveis iniciais")
+          print("OK: overlay Lua/XML DARKBLOOD e quatro magias validados")
           PY
 
       - name: Baixar conversor OTBM (versão fixada)
@@ -128,6 +142,10 @@ jobs:
           luac -p "projeto/darkfantasy/overlays/data/npc/scripts/darkblood_alchemist.lua"
           luac -p projeto/darkfantasy/overlays/data/scripts/creaturescripts/player/darkblood_wolf_quest.lua
           luac -p projeto/darkfantasy/overlays/data/scripts/talkactions/player/darkblood_wolf_quest.lua
+          luac -p projeto/darkfantasy/overlays/data/spells/scripts/darkblood/iron_guard.lua
+          luac -p projeto/darkfantasy/overlays/data/spells/scripts/darkblood/ember_bolt.lua
+          luac -p projeto/darkfantasy/overlays/data/spells/scripts/darkblood/precise_shot.lua
+          luac -p projeto/darkfantasy/overlays/data/spells/scripts/darkblood/mending_touch.lua
 
       - name: Gerar mapa OTBM DARKBLOOD
         run: |
@@ -157,6 +175,19 @@ jobs:
           cp tfs/build/tfs dist/darkblood/
           cp -a tfs/data dist/darkblood/
           cp -a projeto/darkfantasy/overlays/data/. dist/darkblood/data/
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+          base = Path("dist/darkblood/data/spells/spells.xml")
+          fragment = Path("dist/darkblood/data/spells/darkblood-spells.xml")
+          main_root = ET.parse(base).getroot()
+          extra_root = ET.parse(fragment).getroot()
+          for spell in extra_root.findall("instant"):
+              main_root.append(spell)
+          ET.ElementTree(main_root).write(base, encoding="UTF-8", xml_declaration=True)
+          ET.parse(base)
+          print("OK: quatro magias DARKBLOOD integradas ao spells.xml do TFS")
+          PY
           cp tfs/config.lua.dist dist/darkblood/config.lua
           python3 - <<'PY'
           from pathlib import Path
