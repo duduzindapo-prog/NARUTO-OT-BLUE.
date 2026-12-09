@@ -6,6 +6,10 @@ combat:setFormula(COMBAT_FORMULA_LEVELMAGIC, -1.1, -18, -1.5, -32)
 
 local spell = Spell(SPELL_INSTANT)
 function spell.onCastSpell(creature, variant)
+    if creature:getStorageValue(45002) ~= 11 then
+        creature:sendTextMessage(MESSAGE_EVENT_ADVANCE, "Esta tecnica pertence a outro personagem.")
+        return false
+    end
     return combat:execute(creature, variant)
 end
 spell:name("Hakkesho Kaiten")
