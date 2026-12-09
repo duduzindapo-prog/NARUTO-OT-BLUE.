@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<monster name="Vampiro Menor" nameDescription="um vampiro menor" race="undead" experience="220" speed="205">
+  <health now="350" max="350" />
+  <look type="68" corpse="6006" />
+  <targetchange interval="4000" chance="10" />
+  <flags>
+    <flag summonable="0" /><flag attackable="1" /><flag hostile="1" />
+    <flag illusionable="0" /><flag convinceable="0" /><flag pushable="0" />
+    <flag canpushitems="1" /><flag canpushcreatures="1" /><flag targetdistance="1" />
+    <flag staticattack="90" /><flag runonhealth="25" />
+  </flags>
+  <attacks>
+    <attack name="melee" interval="2000" min="0" max="-95" />
+    <attack name="lifedrain" interval="3000" chance="15" range="1" min="-20" max="-55" />
+  </attacks>
+  <defenses armor="18" defense="18">
+    <defense name="healing" interval="3000" chance="10" min="8" max="18" />
+  </defenses>
+  <elements><element holyPercent="-25" /><element firePercent="-10" /></elements>
+  <immunities><immunity lifedrain="1" /><immunity paralyze="1" /><immunity invisible="1" /></immunities>
+  <loot>
+    <item id="2148" chance="90000" countmax="35" />
+    <item id="2229" chance="12000" countmax="1" />
+    <item id="7618" chance="3500" countmax="1" />
+  </loot>
+</monster>
