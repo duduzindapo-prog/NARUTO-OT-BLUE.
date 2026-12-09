@@ -16,11 +16,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
-      - name: Baixar OTClient compatível
-        run: git clone --depth 1 https://github.com/opentibiabr/otclient.git otclient
-
-      - name: Fixar revisao do OTClient
-        run: git -C otclient checkout 0ddb025a37749a23ac635169f8651d74ad289e68
+      - name: Baixar a revisao exata do OTClient
+        run: |
+          git init otclient
+          git -C otclient remote add origin https://github.com/opentibiabr/otclient.git
+          git -C otclient fetch --depth 1 origin 0ddb025a37749a23ac635169f8651d74ad289e68
+          git -C otclient checkout --detach FETCH_HEAD
 
       - name: Preparar download do FreeType com tentativas
         run: |
