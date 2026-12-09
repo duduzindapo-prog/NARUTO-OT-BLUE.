@@ -37,6 +37,20 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y git cmake build-essential libluajit-5.1-dev liblua5.3-dev libmariadb-dev-compat libboost-date-time-dev libboost-system-dev libboost-iostreams-dev libboost-locale-dev libboost-json-dev libpugixml-dev libcrypto++-dev libfmt-dev zlib1g-dev lua5.3
 
+      - name: Validar catalogo dos 11 personagens
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          path = Path("projeto/naruto/overlay/data/naruto/personagens-classico.json")
+          data = json.loads(path.read_text(encoding="utf-8"))
+          characters = data.get("characters", [])
+          ids = [character.get("storageId") for character in characters]
+          if len(characters) != 11 or len(set(ids)) != 11 or any(not isinstance(value, int) for value in ids):
+              raise SystemExit("Catalogo invalido: esperado 11 personagens com IDs unicos.")
+          print("OK: 11 personagens e IDs unicos")
+          PY
+
       - name: Validar sintaxe dos scripts Lua Naruto
         run: |
           set -e
