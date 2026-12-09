@@ -43,4 +43,9 @@ keywordHandler:addKeyword({"cemiterio", "esqueletos", "segunda missao"}, StdModu
     text = "Depois de concluir a tarefa dos lobos, posso oferecer uma nova missao: derrote tres esqueletos no Cemiterio Velho. Use !cemeteryquest para iniciar, acompanhar e concluir. A recompensa e 250 moedas e duas pocoes de vida."
 })
 
+keywordHandler:addKeyword({"cripta", "vampiros", "senhor carmesim", "terceira missao"}, StdModule.say, {
+    npcHandler = npcHandler,
+    text = "A Cripta Carmesim guarda uma ameaca maior. Depois de concluir a missao do Cemiterio, use !cryptquest para iniciar. Derrote dois Vampiros Menores e depois enfrente o Senhor Carmesim. A recompensa final sera de 500 moedas e tres pocoes de vida."
+})
+
 npcHandler:addModule(FocusModule:new())
