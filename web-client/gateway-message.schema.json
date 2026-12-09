@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://darkblood.invalid/schemas/gateway-message.schema.json",
+  "title": "DARKBLOOD Gateway Message",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "type",
+    "payload"
+  ],
+  "properties": {
+    "type": {
+      "type": "string",
+      "enum": [
+        "player.move",
+        "combat.attack",
+        "item.use",
+        "session.ping",
+        "session.ready",
+        "world.snapshot",
+        "world.entity.updated",
+        "world.entity.removed",
+        "player.stats.updated",
+        "combat.result",
+        "inventory.updated",
+        "server.error"
+      ]
+    },
+    "requestId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[A-Za-z0-9_-]+$"
+    },
+    "payload": {
+      "type": "object"
+    }
+  }
+}
