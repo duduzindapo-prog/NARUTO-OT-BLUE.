@@ -152,6 +152,16 @@ const spawnXml = `<?xml version="1.0" encoding="UTF-8"?>
     <monster name="Spider" x="0" y="0" z="${Z}" spawntime="75" />
     <monster name="Bat" x="1" y="1" z="${Z}" spawntime="75" />
   </spawn>
+  <spawn centerx="${BASE_X + 51}" centery="${BASE_Y + 37}" centerz="${Z}" radius="3">
+    <monster name="Esqueleto Errante" x="0" y="0" z="${Z}" spawntime="100" />
+    <monster name="Esqueleto Errante" x="2" y="1" z="${Z}" spawntime="100" />
+  </spawn>
+  <spawn centerx="${BASE_X + 59}" centery="${BASE_Y + 20}" centerz="${Z}" radius="2">
+    <monster name="Vampiro Menor" x="0" y="0" z="${Z}" spawntime="150" />
+  </spawn>
+  <spawn centerx="${BASE_X + 59}" centery="${BASE_Y + 40}" centerz="${Z}" radius="1">
+    <monster name="Senhor Carmesim" x="0" y="0" z="${Z}" spawntime="3600" />
+  </spawn>
   <spawn centerx="${BASE_X + 12}" centery="${BASE_Y + 11}" centerz="${Z}" radius="1">
     <npc name="Guia de Darkblood" x="0" y="0" z="${Z}" spawntime="60" />
   </spawn>
