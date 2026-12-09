@@ -30,5 +30,6 @@
   document.getElementById('attack').addEventListener('click',attack);
   canvas.addEventListener('click',e=>{const r=canvas.getBoundingClientRect(),x=Math.floor((e.clientX-r.left)/r.width*C),y=Math.floor((e.clientY-r.top)/r.height*R);const dx=Math.sign(x-player.x),dy=Math.sign(y-player.y);if(Math.abs(x-player.x)>Math.abs(y-player.y))move(dx,0);else move(0,dy)});
   window.addEventListener('keydown',e=>{const d={ArrowUp:[0,-1],w:[0,-1],ArrowDown:[0,1],s:[0,1],ArrowLeft:[-1,0],a:[-1,0],ArrowRight:[1,0],d:[1,0]};if(d[e.key]){e.preventDefault();move(...d[e.key])}if(e.key===' '||e.key==='1')attack()});
+  document.getElementById('enterWorld').addEventListener('click',()=>{const name=document.getElementById('characterName').value.trim().slice(0,18)||'Aventureiro';const vocation=document.getElementById('vocationSelect').value;document.getElementById('playerName').textContent=name;document.querySelector('.vocation').textContent=vocation;document.getElementById('setupScreen').hidden=true;log(name+' entrou na Vila do Crepúsculo como '+vocation+'.');});
   update();
 })();
