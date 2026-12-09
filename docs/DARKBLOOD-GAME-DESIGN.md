@@ -69,3 +69,8 @@ PvP complexo, casas, guerras de guilda, dezenas de vocações e mundo enorme. En
 No primeiro login, cada personagem recebe um conjunto único, entregue uma única vez e controlado por storage: Knight recebe clava e escudo; Sorcerer recebe wand e spellbook; Paladin recebe arco e flechas; Druid recebe rod e spellbook. Todos recebem proteção básica de couro. Os IDs dos itens são conferidos contra o catálogo TFS 1.6 na compilação. A entrega está implementada em script, mas ainda precisa de teste dentro de um servidor em execução.
 
 A Boticária do Crepúsculo fica na construção ao sul do salão comercial e vende três poções iniciais. Seu NPC foi incluído no XML de spawn gerado pelo mapa.
+
+
+## Progressão inicial de habilidades
+
+O catálogo `darkfantasy/data/spell-progression.json` define quatro habilidades planejadas para cada vocação, distribuídas entre os níveis 8, 14, 22 e 30. O Knight prioriza defesa e combate próximo; o Sorcerer, fogo e energia sombria; o Paladin, ataques à distância e dano sagrado; e o Druid, cura, gelo e controle. O catálogo é validado na compilação quanto às quatro vocações, quantidade de habilidades, ordem dos níveis e integridade dos dados. **Importante:** nesta etapa as habilidades estão especificadas como conteúdo de design; ainda não estão registradas nem testadas como magias utilizáveis no servidor TFS. A próxima etapa é implementar os scripts e registros reais de cada magia, com custos, efeitos e restrições por vocação.
