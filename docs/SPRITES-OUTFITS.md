@@ -28,3 +28,21 @@ O Naruto OT BLUE usará sprites 2D em pixel art, com câmera superior e proporç
 - Variações de clã e roupas especiais.
 
 As artes ainda não estão implementadas no cliente. Este documento registra o padrão e a ordem de integração para evitar criar imagens que depois não funcionem no jogo.
+
+
+## Produção dos 11 personagens clássicos
+
+O manifesto técnico está em `naruto/overlay/data/naruto/outfits-classico.json`. Ele fixa o alvo em protocolo 13.10, mantém os 11 personagens alinhados ao catálogo visual e deixa os IDs finais vazios até a importação real.
+
+- Primeiro personagem de validação: Naruto.
+- Depois: Sasuke, Sakura, Shikamaru, Ino, Choji, Hinata, Kiba, Shino, Rock Lee e Neji.
+- Cada personagem precisa de quatro direções e grupos de animação idle/caminhada.
+- O manifesto contém paletas e descrições de referência, não sprites finais.
+- O build do servidor agora valida que o manifesto contém os 11 personagens e impede atribuir IDs falsos antes do teste no cliente.
+
+### Ferramentas e limites
+
+- Tibia MultiTool Editor: https://github.com/whitecrixu/TibiaAssetEditor
+- O app Android é declarado pelo projeto como experimental/em teste. Usar apenas cópias dos assets; não sobrescrever os originais.
+- A pasta de assets 13.10 do cliente ainda precisa ser fornecida/extraída e inspecionada antes de importar qualquer aparência.
+- Nenhum sprite final foi criado ou testado ainda.
