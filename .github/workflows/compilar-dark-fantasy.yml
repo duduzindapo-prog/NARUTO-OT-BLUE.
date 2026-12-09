@@ -60,6 +60,23 @@ jobs:
               if not target.is_file():
                   raise SystemExit(f"Criatura não encontrada na base TFS: {creature['key']} ({target})")
           print(f"OK: {len(creatures['creatures'])} criaturas encontradas na base TFS")
+          monster_progression = json.loads((root / "monster-progression.json").read_text())
+          progression_names = set()
+          for region in monster_progression["regions"]:
+              for creature in region["creatures"]:
+                  if creature["name"] in progression_names or creature["experience"] < 1 or creature["health"] < 1:
+                      raise SystemExit(f"Progressão de monstros inválida: {creature}")
+                  progression_names.add(creature["name"])
+          custom_registry = Path("projeto/darkfantasy/overlays/data/monster/darkblood-monsters.xml")
+          custom_root = ET.parse(custom_registry).getroot()
+          if len(custom_root.findall("monster")) != 4:
+              raise SystemExit("Esperados quatro monstros originais DARKBLOOD")
+          for entry in custom_root.findall("monster"):
+              monster_file = Path("projeto/darkfantasy/overlays/data/monster") / entry.attrib["file"]
+              if not monster_file.is_file():
+                  raise SystemExit(f"Arquivo de monstro ausente: {monster_file}")
+              ET.parse(monster_file)
+          print("OK: progressão e quatro monstros originais DARKBLOOD validados")
           progression = json.loads((root / "spell-progression.json").read_text())
           spell_classes = {v["key"]: v["spells"] for v in progression["vocations"]}
           if set(spell_classes) != expected or len(progression["vocations"]) != 4:
@@ -95,7 +112,7 @@ jobs:
                   raise SystemExit(f"Monstro do mapa não existe no TFS: {name}")
           print("OK: itens e criaturas do mapa existem no catálogo TFS")
           overlay = Path("projeto/darkfantasy/overlays/data")
-          for relative in ["creaturescripts/creaturescripts.xml", "creaturescripts/scripts/darkblood_welcome.lua", "talkactions/talkactions.xml", "talkactions/scripts/darkblood.lua", "npc/Guia de Darkblood.xml", "npc/scripts/darkblood_guide.lua", "npc/Armeiro do Crepusculo.xml", "npc/scripts/darkblood_armorer.lua", "npc/Boticaria do Crepusculo.xml", "npc/scripts/darkblood_alchemist.lua", "scripts/creaturescripts/player/darkblood_wolf_quest.lua", "scripts/talkactions/player/darkblood_wolf_quest.lua", "scripts/creaturescripts/player/darkblood_starter_kit.lua", "spells/darkblood-spells.xml", "spells/scripts/darkblood/iron_guard.lua", "spells/scripts/darkblood/ember_bolt.lua", "spells/scripts/darkblood/precise_shot.lua", "spells/scripts/darkblood/mending_touch.lua", "spells/scripts/darkblood/heavy_strike.lua", "spells/scripts/darkblood/dark_pulse.lua", "spells/scripts/darkblood/fan_of_arrows.lua", "spells/scripts/darkblood/frost_shard.lua", "spells/scripts/darkblood/battle_cry.lua", "spells/scripts/darkblood/flame_wave.lua", "spells/scripts/darkblood/silver_mark.lua", "spells/scripts/darkblood/briar_root.lua", "spells/scripts/darkblood/iron_wall.lua", "spells/scripts/darkblood/void_storm.lua", "spells/scripts/darkblood/rain_of_arrows.lua", "spells/scripts/darkblood/greater_recovery.lua"]:
+          for relative in ["monster/darkblood-monsters.xml", "monster/monsters/darkblood/lobo_sombrio.xml", "monster/monsters/darkblood/esqueleto_errante.xml", "monster/monsters/darkblood/vampiro_menor.xml", "monster/monsters/darkblood/senhor_carmesim.xml", "creaturescripts/creaturescripts.xml", "creaturescripts/scripts/darkblood_welcome.lua", "talkactions/talkactions.xml", "talkactions/scripts/darkblood.lua", "npc/Guia de Darkblood.xml", "npc/scripts/darkblood_guide.lua", "npc/Armeiro do Crepusculo.xml", "npc/scripts/darkblood_armorer.lua", "npc/Boticaria do Crepusculo.xml", "npc/scripts/darkblood_alchemist.lua", "scripts/creaturescripts/player/darkblood_wolf_quest.lua", "scripts/talkactions/player/darkblood_wolf_quest.lua", "scripts/creaturescripts/player/darkblood_starter_kit.lua", "spells/darkblood-spells.xml", "spells/scripts/darkblood/iron_guard.lua", "spells/scripts/darkblood/ember_bolt.lua", "spells/scripts/darkblood/precise_shot.lua", "spells/scripts/darkblood/mending_touch.lua", "spells/scripts/darkblood/heavy_strike.lua", "spells/scripts/darkblood/dark_pulse.lua", "spells/scripts/darkblood/fan_of_arrows.lua", "spells/scripts/darkblood/frost_shard.lua", "spells/scripts/darkblood/battle_cry.lua", "spells/scripts/darkblood/flame_wave.lua", "spells/scripts/darkblood/silver_mark.lua", "spells/scripts/darkblood/briar_root.lua", "spells/scripts/darkblood/iron_wall.lua", "spells/scripts/darkblood/void_storm.lua", "spells/scripts/darkblood/rain_of_arrows.lua", "spells/scripts/darkblood/greater_recovery.lua"]:
               if not (overlay / relative).is_file():
                   raise SystemExit(f"Overlay ausente: {relative}")
           ET.parse(overlay / "creaturescripts/creaturescripts.xml")
@@ -196,6 +213,25 @@ jobs:
           cp tfs/build/tfs dist/darkblood/
           cp -a tfs/data dist/darkblood/
           cp -a projeto/darkfantasy/overlays/data/. dist/darkblood/data/
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+          data = Path("dist/darkblood/data")
+          registry = data / "monster/monsters.xml"
+          fragment = data / "monster/darkblood-monsters.xml"
+          root = ET.parse(registry).getroot()
+          extra = ET.parse(fragment).getroot()
+          existing = {node.attrib["name"].casefold() for node in root.findall("monster")}
+          for node in extra.findall("monster"):
+              name = node.attrib["name"]
+              if name.casefold() in existing:
+                  raise SystemExit(f"Monstro duplicado no registro TFS: {name}")
+              root.append(node)
+              existing.add(name.casefold())
+          ET.ElementTree(root).write(registry, encoding="UTF-8", xml_declaration=True)
+          ET.parse(registry)
+          print("OK: quatro monstros DARKBLOOD registrados sem sobrescrever o catálogo TFS")
+          PY
           python3 - <<'PY'
           import xml.etree.ElementTree as ET
           from pathlib import Path
