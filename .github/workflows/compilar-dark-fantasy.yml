@@ -70,7 +70,7 @@ jobs:
               else:
                   continue
               item_ranges.append((lo, hi))
-          for item_id in [103, 371, 405, 413, 2044, 2190, 2382, 2386, 2406, 2456, 2461, 2467, 2512, 2544, 2594, 2643, 2666, 5897, 8704, 7618, 7620, 2649, 2701, 4526, 5261, 19744]:
+          for item_id in [103, 371, 405, 413, 2044, 2190, 2382, 2386, 2406, 2456, 2461, 2467, 2512, 2544, 2594, 2643, 2666, 5897, 8704, 7618, 7620, 2175, 2182, 2649, 2701, 4526, 5261, 19744]:
               if not any(lo <= item_id <= hi for lo, hi in item_ranges):
                   raise SystemExit(f"Item do mapa não existe no TFS: {item_id}")
           monster_root = ET.parse("tfs/data/monster/monsters.xml").getroot()
@@ -80,7 +80,7 @@ jobs:
                   raise SystemExit(f"Monstro do mapa não existe no TFS: {name}")
           print("OK: itens e criaturas do mapa existem no catálogo TFS")
           overlay = Path("projeto/darkfantasy/overlays/data")
-          for relative in ["creaturescripts/creaturescripts.xml", "creaturescripts/scripts/darkblood_welcome.lua", "talkactions/talkactions.xml", "talkactions/scripts/darkblood.lua", "npc/Guia de Darkblood.xml", "npc/scripts/darkblood_guide.lua", "npc/Armeiro do Crepusculo.xml", "npc/scripts/darkblood_armorer.lua", "npc/Boticaria do Crepusculo.xml", "npc/scripts/darkblood_alchemist.lua", "scripts/creaturescripts/player/darkblood_wolf_quest.lua", "scripts/talkactions/player/darkblood_wolf_quest.lua"]:
+          for relative in ["creaturescripts/creaturescripts.xml", "creaturescripts/scripts/darkblood_welcome.lua", "talkactions/talkactions.xml", "talkactions/scripts/darkblood.lua", "npc/Guia de Darkblood.xml", "npc/scripts/darkblood_guide.lua", "npc/Armeiro do Crepusculo.xml", "npc/scripts/darkblood_armorer.lua", "npc/Boticaria do Crepusculo.xml", "npc/scripts/darkblood_alchemist.lua", "scripts/creaturescripts/player/darkblood_wolf_quest.lua", "scripts/talkactions/player/darkblood_wolf_quest.lua", "scripts/creaturescripts/player/darkblood_starter_kit.lua"]:
               if not (overlay / relative).is_file():
                   raise SystemExit(f"Overlay ausente: {relative}")
           ET.parse(overlay / "creaturescripts/creaturescripts.xml")
@@ -106,6 +106,7 @@ jobs:
       - name: Validar sintaxe dos scripts Lua
         run: |
           luac -p projeto/darkfantasy/overlays/data/creaturescripts/scripts/darkblood_welcome.lua
+          luac -p projeto/darkfantasy/overlays/data/scripts/creaturescripts/player/darkblood_starter_kit.lua
           luac -p projeto/darkfantasy/overlays/data/talkactions/scripts/darkblood.lua
           luac -p "projeto/darkfantasy/overlays/data/npc/scripts/darkblood_guide.lua"
           luac -p "projeto/darkfantasy/overlays/data/npc/scripts/darkblood_armorer.lua"
