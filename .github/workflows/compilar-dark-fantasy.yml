@@ -60,6 +60,21 @@ jobs:
               if not target.is_file():
                   raise SystemExit(f"Criatura não encontrada na base TFS: {creature['key']} ({target})")
           print(f"OK: {len(creatures['creatures'])} criaturas encontradas na base TFS")
+          progression = json.loads((root / "spell-progression.json").read_text())
+          spell_classes = {v["key"]: v["spells"] for v in progression["vocations"]}
+          if set(spell_classes) != expected or len(progression["vocations"]) != 4:
+              raise SystemExit("Progressão de habilidades deve conter as quatro vocações")
+          for vocation, spells in spell_classes.items():
+              if len(spells) != 4:
+                  raise SystemExit(f"{vocation}: esperado exatamente 4 habilidades iniciais")
+              levels = [spell["level"] for spell in spells]
+              keys = [spell["key"] for spell in spells]
+              if levels != sorted(levels) or len(set(keys)) != len(keys):
+                  raise SystemExit(f"Progressão inválida ou habilidades duplicadas: {vocation}")
+              for spell in spells:
+                  if spell["level"] < 1 or spell["mana"] < 0 or not spell["name"] or not spell["description"]:
+                      raise SystemExit(f"Dados inválidos de habilidade: {vocation}/{spell.get('key')}")
+          print("OK: 16 habilidades catalogadas, quatro por vocação")
           items_root = ET.parse("tfs/data/items/items.xml").getroot()
           item_ranges = []
           for item in items_root.findall("item"):
