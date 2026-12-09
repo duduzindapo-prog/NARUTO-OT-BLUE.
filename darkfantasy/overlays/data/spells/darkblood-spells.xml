@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<spells>
+  <instant group="support" name="Guarda de Ferro" words="utamo darkblood" level="8" mana="8" selftarget="1" aggressive="0" cooldown="8000" groupcooldown="2000" needlearn="0" script="darkblood/iron_guard.lua">
+    <vocation name="Knight" />
+  </instant>
+  <instant group="attack" name="Projétil de Brasa" words="exevo darkblood flam" level="8" mana="8" range="4" needtarget="1" blockwalls="1" aggressive="1" cooldown="3000" groupcooldown="2000" needlearn="0" script="darkblood/ember_bolt.lua">
+    <vocation name="Sorcerer" />
+  </instant>
+  <instant group="attack" name="Disparo Preciso" words="exori darkblood san" level="8" mana="4" range="4" needtarget="1" blockwalls="1" aggressive="1" cooldown="3000" groupcooldown="2000" needlearn="0" script="darkblood/precise_shot.lua">
+    <vocation name="Paladin" />
+  </instant>
+  <instant group="healing" name="Toque Restaurador" words="adura darkblood" level="8" mana="10" selftarget="1" aggressive="0" cooldown="5000" groupcooldown="2000" needlearn="0" script="darkblood/mending_touch.lua">
+    <vocation name="Druid" />
+  </instant>
+</spells>
