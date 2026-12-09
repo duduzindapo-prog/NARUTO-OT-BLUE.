@@ -2,6 +2,8 @@ name: Compilar servidor TFS 1.6
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
 
 permissions:
   contents: read
