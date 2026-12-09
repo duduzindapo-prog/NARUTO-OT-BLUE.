@@ -47,9 +47,9 @@ jobs:
             tfs/data/scripts/spells/naruto_classico_basico.lua \
             tfs/data/scripts/spells/sakura/chakra_precision.lua \
             tfs/data/scripts/spells/shikamaru/kage_mane.lua \
-            tfs/data/scripts/spells/ino/shintenshin.lua \\
-            tfs/data/scripts/spells/hinata/gentle_fist.lua \\
-            tfs/data/scripts/spells/neji/hakkesho_kaiten.lua \\
+            tfs/data/scripts/spells/ino/shintenshin.lua \
+            tfs/data/scripts/spells/hinata/gentle_fist.lua \
+            tfs/data/scripts/spells/neji/hakkesho_kaiten.lua \
             tfs/data/scripts/spells/shino/kikaichu_swarm.lua \
             tfs/data/scripts/spells/choji/baika.lua \
             tfs/data/scripts/spells/rock_lee/konoha_senpu.lua \
