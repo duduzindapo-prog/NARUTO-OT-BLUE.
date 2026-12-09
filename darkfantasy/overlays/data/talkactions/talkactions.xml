@@ -53,4 +53,5 @@
 	<talkaction words="!status" script="darkblood_status.lua" />
 	<talkaction words="!wolfquest" script="darkblood_wolf_quest.lua" />
 	<talkaction words="!cemeteryquest" script="darkblood_cemetery_quest.lua" />
+	<talkaction words="!cryptquest" script="darkblood_crypt_quest.lua" />
 </talkactions>
