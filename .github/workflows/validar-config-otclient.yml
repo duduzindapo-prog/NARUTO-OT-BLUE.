@@ -1,0 +1,53 @@
+name: Validar configuracao OTClient
+
+on:
+  push:
+    branches:
+      - dark-fantasy-reboot
+    paths:
+      - ".github/workflows/validar-config-otclient.yml"
+      - ".github/workflows/compilar-cliente-android.yml"
+      - "docs/CLIENTE-OTCLIENT-ANDROID.md"
+  pull_request:
+    paths:
+      - ".github/workflows/validar-config-otclient.yml"
+      - ".github/workflows/compilar-cliente-android.yml"
+      - "docs/CLIENTE-OTCLIENT-ANDROID.md"
+
+permissions:
+  contents: read
+
+jobs:
+  validar-config:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar configuracao
+        uses: actions/checkout@v4
+
+      - name: Validar YAML do workflow Android
+        run: |
+          ruby -e 'require "yaml"; YAML.load_file(".github/workflows/compilar-cliente-android.yml", aliases: true); puts "YAML Android OK"'
+
+      - name: Validar personalizacao upstream sem compilar APK
+        run: |
+          git init otclient
+          git -C otclient remote add origin https://github.com/opentibiabr/otclient.git
+          git -C otclient fetch --depth 1 origin 0ddb025a37749a23ac635169f8651d74ad289e68
+          git -C otclient checkout --detach FETCH_HEAD
+          python3 - <<'PY'
+          from pathlib import Path
+          gradle = Path("otclient/android/app/build.gradle.kts").read_text()
+          strings = Path("otclient/android/app/src/main/res/values/strings.xml").read_text()
+          dockerfile = Path("otclient/Dockerfile.android").read_text()
+          assert 'applicationId = "com.github.otclient"' in gradle
+          assert '<string name="app_name">otclient</string>' in strings
+          assert "# Build APK inside the image" in dockerfile
+          print("Estrutura upstream OTClient confirmada")
+          PY
+
+      - name: Verificar parametros de identidade
+        run: |
+          grep -q 'com.darkblood.otclient' .github/workflows/compilar-cliente-android.yml
+          grep -q 'DARKBLOOD' .github/workflows/compilar-cliente-android.yml
+          grep -q 'OTCLIENT_ANDROID_ABIS=arm64-v8a' .github/workflows/compilar-cliente-android.yml
+          echo "Personalizacao DARKBLOOD ARM64 declarada"
