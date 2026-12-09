@@ -100,3 +100,7 @@ O evento `DarkbloodProgression` avisa quando o personagem alcança os níveis 8,
 ## Loot e economia inicial
 
 O catálogo `darkfantasy/data/loot-progression.json` documenta as recompensas reais dos quatro monstros originais: Lobo Sombrio, Esqueleto Errante, Vampiro Menor e Senhor Carmesim. Cada entrada registra região, ID do item, chance na escala TFS (0–100000), quantidade máxima e categoria de raridade. O workflow compara o catálogo diretamente com os XMLs dos monstros e confere os IDs no catálogo de itens do TFS, evitando que a documentação fique diferente do loot configurado. As categorias Comum, Incomum e Raro são classificações de design; ainda não existe rolagem de atributos ou equipamento épico aleatório. Chances e quantidades são valores iniciais e precisam de teste em servidor real.
+
+## Segunda missão: Cemitério Velho
+
+Após concluir a caça de três lobos, o Guia libera a missão do Cemitério Velho. O jogador derrota três esqueletos comuns e recebe 250 moedas e duas poções de vida. O progresso usa storages individuais e um evento de morte separado, e o comando `!cemeteryquest` inicia, consulta e conclui a tarefa. A missão só é liberada depois da primeira, evitando pular a progressão. Os scripts são validados por sintaxe Lua no workflow; a recompensa, o evento e o fluxo ainda precisam de teste dentro do servidor em execução.
