@@ -1,9 +1,9 @@
-name: Testar cliente Android OTClient
+name: Testar cliente Android DARKBLOOD
 
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [dark-fantasy-reboot]
     paths:
       - ".github/workflows/testar-cliente-android.yml"
 
@@ -85,7 +85,7 @@ jobs:
       - name: Publicar APK
         uses: actions/upload-artifact@v4
         with:
-          name: naruto-ot-blue-cliente-android
+          name: darkblood-cliente-android
           path: dist/*.apk
           if-no-files-found: error
           retention-days: 7
