@@ -51,7 +51,7 @@ Este é um layout técnico inicial, ainda sem acabamento de bordas, lojas funcio
 
 ## Comércio inicial
 
-O Armeiro do Crepúsculo foi adicionado ao salão comercial da vila. A loja usa o `ShopModule` padrão do TFS 1.6 e oferece armas simples, escudo de madeira, peças de armadura de couro, arco e flechas, wand e rod. Os itens e IDs são conferidos contra o catálogo de itens do TFS durante a compilação. Os preços foram mantidos baixos para a economia inicial; o jogador pode guardar a recompensa da missão para comprar parte do equipamento.
+O Armeiro do Crepúsculo foi adicionado ao salão comercial da vila. A loja usa o `ShopModule` padrão do TFS 1.6 e oferece armas simples, escudo de madeira, peças de armadura de couro, arco e flechas, wand e rod. Também compra carne e patas de lobo, criando uma forma inicial de transformar caça em ouro. Os itens e IDs são conferidos contra o catálogo de itens do TFS durante a compilação. Os preços foram mantidos baixos para a economia inicial; o jogador pode guardar a recompensa da missão para comprar parte do equipamento.
 
 ## Primeira missão implementada
 
