@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<monsters>
+  <monster name="Lobo Sombrio" file="monsters/darkblood/lobo_sombrio.xml" />
+  <monster name="Esqueleto Errante" file="monsters/darkblood/esqueleto_errante.xml" />
+  <monster name="Vampiro Menor" file="monsters/darkblood/vampiro_menor.xml" />
+  <monster name="Senhor Carmesim" file="monsters/darkblood/senhor_carmesim.xml" />
+</monsters>
