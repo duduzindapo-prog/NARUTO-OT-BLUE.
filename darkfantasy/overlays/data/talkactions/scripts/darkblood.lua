@@ -8,5 +8,5 @@ function onSay(player, words, param)
     message = message .. "Paladin: combate a distancia.\n"
     message = message .. "Druid: suporte e controle."
     player:sendTextMessage(MESSAGE_STATUS_DEFAULT, message)
-    return false
+    return true
 end
