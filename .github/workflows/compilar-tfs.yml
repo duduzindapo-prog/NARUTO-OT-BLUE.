@@ -12,12 +12,25 @@ jobs:
   build:
     runs-on: ubuntu-24.04
     steps:
+      - name: Baixar personalizações BLUE
+        uses: actions/checkout@v4
+        with:
+          repository: duduzindapo-prog/NARUTO-OT-BLUE.
+          ref: main
+          path: projeto
+
       - name: Baixar TFS 1.6
         uses: actions/checkout@v4
         with:
           repository: otland/forgottenserver
           ref: v1.6
           path: tfs
+
+      - name: Aplicar arquivos Naruto OT BLUE
+        run: |
+          if [ -d projeto/naruto/overlay ]; then
+            cp -a projeto/naruto/overlay/. tfs/
+          fi
 
       - name: Instalar dependências
         run: |
@@ -35,7 +48,8 @@ jobs:
           cp tfs/build/tfs pacote-naruto-ot-blue/
           cp -a tfs/data pacote-naruto-ot-blue/
           cp tfs/config.lua.dist pacote-naruto-ot-blue/
-          cp tfs/schema.sql pacote-naruto-ot-blue/ 2>/dev/null || true
+          cp tfs/schema.sql pacote-naruto-ot-blue/
+          cp projeto/naruto/overlay/.env.example pacote-naruto-ot-blue/.env.example
           tar -czf naruto-ot-blue-servidor-linux.tar.gz -C pacote-naruto-ot-blue .
 
       - name: Publicar servidor compilado
