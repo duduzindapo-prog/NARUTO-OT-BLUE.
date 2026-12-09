@@ -1,0 +1,47 @@
+{
+  "game": "DARKBLOOD",
+  "version": 1,
+  "note": "Catalog of existing TFS item IDs. Bonuses are progression design labels only; no custom item stat modifiers are active yet.",
+  "rarities": [
+    {"key":"common","label":"Comum","drop_weight":"frequent"},
+    {"key":"uncommon","label":"Incomum","drop_weight":"occasional"},
+    {"key":"rare","label":"Raro","drop_weight":"low"},
+    {"key":"epic","label":"Épico","drop_weight":"boss"}
+  ],
+  "vocations": [
+    {
+      "key":"knight",
+      "tiers":[
+        {"level":1,"rarity":"common","weapon":{"id":2382,"name":"Clava simples"},"shield":{"id":2512,"name":"Escudo de madeira"},"armor":[{"id":2467,"name":"Armadura de couro"},{"id":2649,"name":"Calças de couro"},{"id":2461,"name":"Capacete de couro"}]},
+        {"level":8,"rarity":"uncommon","weapon":{"id":2406,"name":"Espada curta"},"shield":{"id":2512,"name":"Escudo de madeira"},"armor":[{"id":2467,"name":"Armadura de couro"}]}
+      ]
+    },
+    {
+      "key":"sorcerer",
+      "tiers":[
+        {"level":1,"rarity":"common","weapon":{"id":2190,"name":"Wand of Vortex"},"focus":{"id":2175,"name":"Spellbook"},"armor":[{"id":2467,"name":"Armadura de couro"},{"id":2649,"name":"Calças de couro"}]},
+        {"level":8,"rarity":"uncommon","weapon":{"id":2190,"name":"Wand of Vortex"},"focus":{"id":2175,"name":"Spellbook"},"armor":[{"id":2461,"name":"Capacete de couro"}]}
+      ]
+    },
+    {
+      "key":"paladin",
+      "tiers":[
+        {"level":1,"rarity":"common","weapon":{"id":2456,"name":"Arco"},"ammunition":{"id":2544,"name":"Flechas"},"armor":[{"id":2467,"name":"Armadura de couro"},{"id":2649,"name":"Calças de couro"}]},
+        {"level":8,"rarity":"uncommon","weapon":{"id":2456,"name":"Arco"},"ammunition":{"id":2544,"name":"Flechas"},"armor":[{"id":2461,"name":"Capacete de couro"}]}
+      ]
+    },
+    {
+      "key":"druid",
+      "tiers":[
+        {"level":1,"rarity":"common","weapon":{"id":2182,"name":"Snakebite Rod"},"focus":{"id":2175,"name":"Spellbook"},"armor":[{"id":2467,"name":"Armadura de couro"},{"id":2649,"name":"Calças de couro"}]},
+        {"level":8,"rarity":"uncommon","weapon":{"id":2182,"name":"Snakebite Rod"},"focus":{"id":2175,"name":"Spellbook"},"armor":[{"id":2461,"name":"Capacete de couro"}]}
+      ]
+    }
+  ],
+  "future_systems": {
+    "custom_item_attributes": "planned_not_active",
+    "equipment_drop_tables": "planned_not_active",
+    "rarity_rolls": "planned_not_active",
+    "tradeable_boss_rewards": "planned_not_active"
+  }
+}
