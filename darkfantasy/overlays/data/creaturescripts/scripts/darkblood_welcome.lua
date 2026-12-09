@@ -1,6 +1,7 @@
 -- DARKBLOOD: welcome message for the first playable test.
 function onLogin(player)
     player:registerEvent("DarkbloodWolfQuest")
+    player:registerEvent("DarkbloodCemeteryQuest")
     player:registerEvent("DarkbloodStarterKit")
     player:registerEvent("DarkbloodProgression")
     player:sendTextMessage(MESSAGE_STATUS_DEFAULT,
