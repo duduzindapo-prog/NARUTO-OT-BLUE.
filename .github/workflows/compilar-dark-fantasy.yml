@@ -95,7 +95,7 @@ jobs:
                   raise SystemExit(f"Monstro do mapa não existe no TFS: {name}")
           print("OK: itens e criaturas do mapa existem no catálogo TFS")
           overlay = Path("projeto/darkfantasy/overlays/data")
-          for relative in ["creaturescripts/creaturescripts.xml", "creaturescripts/scripts/darkblood_welcome.lua", "talkactions/talkactions.xml", "talkactions/scripts/darkblood.lua", "npc/Guia de Darkblood.xml", "npc/scripts/darkblood_guide.lua", "npc/Armeiro do Crepusculo.xml", "npc/scripts/darkblood_armorer.lua", "npc/Boticaria do Crepusculo.xml", "npc/scripts/darkblood_alchemist.lua", "scripts/creaturescripts/player/darkblood_wolf_quest.lua", "scripts/talkactions/player/darkblood_wolf_quest.lua", "scripts/creaturescripts/player/darkblood_starter_kit.lua", "spells/darkblood-spells.xml", "spells/scripts/darkblood/iron_guard.lua", "spells/scripts/darkblood/ember_bolt.lua", "spells/scripts/darkblood/precise_shot.lua", "spells/scripts/darkblood/mending_touch.lua", "spells/scripts/darkblood/heavy_strike.lua", "spells/scripts/darkblood/dark_pulse.lua", "spells/scripts/darkblood/fan_of_arrows.lua", "spells/scripts/darkblood/frost_shard.lua", "spells/scripts/darkblood/battle_cry.lua", "spells/scripts/darkblood/flame_wave.lua", "spells/scripts/darkblood/silver_mark.lua", "spells/scripts/darkblood/briar_root.lua"]:
+          for relative in ["creaturescripts/creaturescripts.xml", "creaturescripts/scripts/darkblood_welcome.lua", "talkactions/talkactions.xml", "talkactions/scripts/darkblood.lua", "npc/Guia de Darkblood.xml", "npc/scripts/darkblood_guide.lua", "npc/Armeiro do Crepusculo.xml", "npc/scripts/darkblood_armorer.lua", "npc/Boticaria do Crepusculo.xml", "npc/scripts/darkblood_alchemist.lua", "scripts/creaturescripts/player/darkblood_wolf_quest.lua", "scripts/talkactions/player/darkblood_wolf_quest.lua", "scripts/creaturescripts/player/darkblood_starter_kit.lua", "spells/darkblood-spells.xml", "spells/scripts/darkblood/iron_guard.lua", "spells/scripts/darkblood/ember_bolt.lua", "spells/scripts/darkblood/precise_shot.lua", "spells/scripts/darkblood/mending_touch.lua", "spells/scripts/darkblood/heavy_strike.lua", "spells/scripts/darkblood/dark_pulse.lua", "spells/scripts/darkblood/fan_of_arrows.lua", "spells/scripts/darkblood/frost_shard.lua", "spells/scripts/darkblood/battle_cry.lua", "spells/scripts/darkblood/flame_wave.lua", "spells/scripts/darkblood/silver_mark.lua", "spells/scripts/darkblood/briar_root.lua", "spells/scripts/darkblood/iron_wall.lua", "spells/scripts/darkblood/void_storm.lua", "spells/scripts/darkblood/rain_of_arrows.lua", "spells/scripts/darkblood/greater_recovery.lua"]:
               if not (overlay / relative).is_file():
                   raise SystemExit(f"Overlay ausente: {relative}")
           ET.parse(overlay / "creaturescripts/creaturescripts.xml")
@@ -115,8 +115,8 @@ jobs:
               script = overlay / "spells/scripts" / spell.attrib["script"]
               if not script.is_file():
                   raise SystemExit(f"Script de magia ausente: {script}")
-          if len(custom_spells.findall("instant")) != 12:
-              raise SystemExit("Esperadas doze magias jogáveis: três por vocação")
+          if len(custom_spells.findall("instant")) != 16:
+              raise SystemExit("Esperadas dezesseis magias jogáveis: quatro por vocação")
           vocation_counts = {name: 0 for name in ["Knight", "Sorcerer", "Paladin", "Druid"]}
           for spell in custom_spells.findall("instant"):
               for vocation in spell.findall("vocation"):
@@ -124,9 +124,9 @@ jobs:
                   if name not in vocation_counts:
                       raise SystemExit(f"Vocação inválida em magia: {name}")
                   vocation_counts[name] += 1
-          if any(count != 3 for count in vocation_counts.values()):
+          if any(count != 4 for count in vocation_counts.values()):
               raise SystemExit(f"Distribuição de magias por vocação inválida: {vocation_counts}")
-          print("OK: overlay Lua/XML DARKBLOOD e 12 magias (3 por vocação) validados")
+          print("OK: overlay Lua/XML DARKBLOOD e 16 magias (4 por vocação) validados")
           PY
 
       - name: Baixar conversor OTBM (versão fixada)
@@ -163,6 +163,10 @@ jobs:
           luac -p projeto/darkfantasy/overlays/data/spells/scripts/darkblood/flame_wave.lua
           luac -p projeto/darkfantasy/overlays/data/spells/scripts/darkblood/silver_mark.lua
           luac -p projeto/darkfantasy/overlays/data/spells/scripts/darkblood/briar_root.lua
+          luac -p projeto/darkfantasy/overlays/data/spells/scripts/darkblood/iron_wall.lua
+          luac -p projeto/darkfantasy/overlays/data/spells/scripts/darkblood/void_storm.lua
+          luac -p projeto/darkfantasy/overlays/data/spells/scripts/darkblood/rain_of_arrows.lua
+          luac -p projeto/darkfantasy/overlays/data/spells/scripts/darkblood/greater_recovery.lua
 
       - name: Gerar mapa OTBM DARKBLOOD
         run: |
