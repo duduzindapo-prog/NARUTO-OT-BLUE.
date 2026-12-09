@@ -33,3 +33,7 @@ O workflow fixa o OTClient na revisão `0ddb025a37749a23ac635169f8651d74ad289e68
 ## Dependência FreeType
 
 O workflow prepara em cache o arquivo FreeType `VER-2-13-3`, que é a versão declarada pelo portfile do OTClient na revisão fixada. O download usa a origem oficial do projeto FreeType no GitHub e tentativas automáticas. Isso substitui uma tentativa anterior que apontava para uma versão/host diferentes do portfile e não garantia o arquivo esperado pelo vcpkg.
+
+## Download reproduzível do código
+
+O workflow inicializa o repositório OTClient e busca diretamente o SHA fixado, em vez de clonar apenas a ponta da branch e depois tentar fazer checkout de um commit que pode não estar no clone raso. Isso evita falha de checkout por objeto ausente.
