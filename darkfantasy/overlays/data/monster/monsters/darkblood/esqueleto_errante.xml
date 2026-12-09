@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<monster name="Esqueleto Errante" nameDescription="um esqueleto errante" race="undead" experience="65" speed="160">
+  <health now="90" max="90" />
+  <look type="33" corpse="5972" />
+  <targetchange interval="4000" chance="0" />
+  <flags>
+    <flag summonable="0" /><flag attackable="1" /><flag hostile="1" />
+    <flag illusionable="1" /><flag convinceable="0" /><flag pushable="1" />
+    <flag canpushitems="0" /><flag canpushcreatures="0" /><flag targetdistance="1" />
+    <flag staticattack="90" /><flag runonhealth="0" />
+  </flags>
+  <attacks><attack name="melee" interval="2000" min="0" max="-34" /></attacks>
+  <defenses armor="3" defense="4" />
+  <elements><element holyPercent="-25" /><element deathPercent="20" /></elements>
+  <immunities><immunity death="1" /><immunity lifedrain="1" /></immunities>
+  <loot>
+    <item id="2148" chance="80000" countmax="12" />
+    <item id="2230" chance="30000" countmax="1" />
+    <item id="2229" chance="5000" countmax="1" />
+  </loot>
+</monster>
