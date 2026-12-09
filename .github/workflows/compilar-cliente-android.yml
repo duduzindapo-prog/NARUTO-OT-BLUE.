@@ -6,7 +6,7 @@ on:
     branches:
       - dark-fantasy-reboot
     paths:
-      - ".github/workflows/compilar-cliente-android.yml"
+      - ".github/workflows/compilar-cliente-android.yml"\n      - "docs/CLIENTE-OTCLIENT-ANDROID.md"
 
 permissions:
   contents: read
@@ -40,6 +40,30 @@ RUN mkdir -p /opt/vcpkg/downloads \\
           if marker not in dockerfile:
               raise SystemExit("Não encontrei o ponto de inserção no Dockerfile do OTClient")
           path.write_text(dockerfile.replace(marker, patch + marker, 1))
+          PY
+
+      - name: Personalizar identidade e ABI do cliente
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          gradle = Path("otclient/android/app/build.gradle.kts")
+          strings = Path("otclient/android/app/src/main/res/values/strings.xml")
+          dockerfile = Path("otclient/Dockerfile.android")
+          g = gradle.read_text()
+          old = 'applicationId = "com.github.otclient"'
+          if g.count(old) != 1:
+              raise SystemExit("applicationId original do OTClient não encontrado de forma única")
+          gradle.write_text(g.replace(old, 'applicationId = "com.darkblood.otclient"', 1))
+          s = strings.read_text()
+          if '<string name="app_name">otclient</string>' not in s:
+              raise SystemExit("Nome original do aplicativo não encontrado")
+          strings.write_text(s.replace('<string name="app_name">otclient</string>', '<string name="app_name">DARKBLOOD</string>', 1))
+          d = dockerfile.read_text()
+          old_cmd = 'RUN cd /otclient/android \\\\n'
+          if old_cmd not in d:
+              raise SystemExit("Etapa Gradle Android não encontrada no Dockerfile")
+          dockerfile.write_text(d.replace(old_cmd, 'ENV OTCLIENT_ANDROID_ABIS=arm64-v8a\\n' + old_cmd, 1))
+          print("OK: pacote com.d... e rótulo DARKBLOOD; build Android limitado a arm64-v8a")
           PY
 
       - name: Preparar Docker Buildx
