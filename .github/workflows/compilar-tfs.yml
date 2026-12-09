@@ -63,6 +63,22 @@ jobs:
           print("OK: 11 personagens e IDs unicos")
           PY
 
+      - name: Validar catalogo visual dos 11 personagens
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          path = Path("projeto/naruto/overlay/data/naruto/sprite-design-classico.json")
+          data = json.loads(path.read_text(encoding="utf-8"))
+          characters = data.get("characters", [])
+          ids = [item.get("id") for item in characters]
+          if len(characters) != 11 or len(set(ids)) != 11:
+              raise SystemExit("Catalogo visual invalido: esperado 11 personagens com IDs unicos.")
+          if any(not item.get("key") or not item.get("design") for item in characters):
+              raise SystemExit("Catalogo visual incompleto: falta chave ou descricao.")
+          print("OK: conceitos visuais dos 11 personagens")
+          PY
+
       - name: Validar sintaxe dos scripts Lua Naruto
         run: |
           set -e
