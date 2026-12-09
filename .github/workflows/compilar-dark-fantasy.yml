@@ -87,9 +87,6 @@ jobs:
           ET.parse(overlay / "talkactions/talkactions.xml")
           ET.parse(overlay / "npc/Guia de Darkblood.xml")
           print("OK: overlay Lua/XML DARKBLOOD validado")
-          luac = __import__("subprocess").run(["luac", "-p", str(overlay / "npc/scripts/darkblood_guide.lua")], check=False)
-          if luac.returncode:
-              raise SystemExit("Script do guia NPC inválido")
           PY
 
       - name: Baixar conversor OTBM (versão fixada)
@@ -108,6 +105,7 @@ jobs:
         run: |
           luac -p projeto/darkfantasy/overlays/data/creaturescripts/scripts/darkblood_welcome.lua
           luac -p projeto/darkfantasy/overlays/data/talkactions/scripts/darkblood.lua
+          luac -p "projeto/darkfantasy/overlays/data/npc/scripts/darkblood_guide.lua"
 
       - name: Gerar mapa OTBM DARKBLOOD
         run: |
