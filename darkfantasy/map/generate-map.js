@@ -158,6 +158,9 @@ const spawnXml = `<?xml version="1.0" encoding="UTF-8"?>
   <spawn centerx="${BASE_X + 28}" centery="${BASE_Y + 11}" centerz="${Z}" radius="1">
     <npc name="Armeiro do Crepusculo" x="0" y="0" z="${Z}" spawntime="60" />
   </spawn>
+  <spawn centerx="${BASE_X + 28}" centery="${BASE_Y + 19}" centerz="${Z}" radius="1">
+    <npc name="Boticaria do Crepusculo" x="0" y="0" z="${Z}" spawntime="60" />
+  </spawn>
 </spawns>
 `;
 fs.writeFileSync(path.join(outDir, "darkblood-spawn.xml"), spawnXml);
