@@ -20,7 +20,7 @@ end
 spell:name("Gatsuga")
 spell:words("gatsuga")
 spell:group("attack")
-spell:level(8)
+spell:level(12)
 spell:mana(18)
 spell:cooldown(12000)
 spell:needTarget(true)
