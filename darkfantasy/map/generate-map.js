@@ -151,6 +151,9 @@ const spawnXml = `<?xml version="1.0" encoding="UTF-8"?>
     <monster name="Spider" x="0" y="0" z="${Z}" spawntime="75" />
     <monster name="Bat" x="1" y="1" z="${Z}" spawntime="75" />
   </spawn>
+  <spawn centerx="${BASE_X + 12}" centery="${BASE_Y + 11}" centerz="${Z}" radius="1">
+    <npc name="Guia de Darkblood" x="0" y="0" z="${Z}" spawntime="60" />
+  </spawn>
 </spawns>
 `;
 fs.writeFileSync(path.join(outDir, "darkblood-spawn.xml"), spawnXml);
