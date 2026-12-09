@@ -1,0 +1,387 @@
+{
+  "schemaVersion": 1,
+  "era": "Naruto clássico (Parte I)",
+  "status": "design-inicial; habilidades ainda precisam de integração e balanceamento no TFS",
+  "rules": {
+    "resource": "chakra (temporariamente representado por mana no TFS até a interface ser adaptada)",
+    "unlock": "por nível e missão; técnicas avançadas não ficam disponíveis desde o início",
+    "cooldowns": "cada técnica terá recarga própria",
+    "outfits": "IDs reservados; sprites 2D serão adicionados depois, sem usar IDs fictícios como se já existissem"
+  },
+  "characters": [
+    {
+      "id": "naruto",
+      "name": "Naruto Uzumaki",
+      "outfitId": null,
+      "classicSkills": [
+        {
+          "id": "kage_bunshin",
+          "name": "Kage Bunshin no Jutsu",
+          "role": "clone",
+          "unlockLevel": 1,
+          "chakraCost": 12,
+          "cooldownSeconds": 8,
+          "description": "Cria clones para confundir e pressionar o inimigo."
+        },
+        {
+          "id": "uzumaki_combo",
+          "name": "Combo Uzumaki",
+          "role": "melee_combo",
+          "unlockLevel": 8,
+          "chakraCost": 18,
+          "cooldownSeconds": 12,
+          "description": "Sequência de golpes corpo a corpo inspirada nos combos do Naruto."
+        },
+        {
+          "id": "rasengan",
+          "name": "Rasengan",
+          "role": "single_target_burst",
+          "unlockLevel": 25,
+          "chakraCost": 45,
+          "cooldownSeconds": 28,
+          "description": "Técnica aprendida durante a fase clássica; golpe concentrado de alto impacto."
+        }
+      ]
+    },
+    {
+      "id": "sasuke",
+      "name": "Sasuke Uchiha",
+      "outfitId": null,
+      "classicSkills": [
+        {
+          "id": "katon_gokakyu",
+          "name": "Katon: Gōkakyū no Jutsu",
+          "role": "fire_projectile",
+          "unlockLevel": 1,
+          "chakraCost": 16,
+          "cooldownSeconds": 10,
+          "description": "Dispara uma grande bola de fogo."
+        },
+        {
+          "id": "sharingan",
+          "name": "Sharingan",
+          "role": "self_buff",
+          "unlockLevel": 10,
+          "chakraCost": 22,
+          "cooldownSeconds": 35,
+          "description": "Aumenta a percepção e melhora a precisão por um período curto."
+        },
+        {
+          "id": "chidori",
+          "name": "Chidori",
+          "role": "single_target_burst",
+          "unlockLevel": 28,
+          "chakraCost": 48,
+          "cooldownSeconds": 30,
+          "description": "Investida elétrica de alto impacto, disponível na etapa avançada do clássico."
+        }
+      ]
+    },
+    {
+      "id": "sakura",
+      "name": "Sakura Haruno",
+      "outfitId": null,
+      "classicSkills": [
+        {
+          "id": "chakra_control",
+          "name": "Controle de Chakra",
+          "role": "passive",
+          "unlockLevel": 1,
+          "chakraCost": 0,
+          "cooldownSeconds": 0,
+          "description": "Passiva de precisão: reduz o custo de técnicas de suporte."
+        },
+        {
+          "id": "evasion_step",
+          "name": "Esquiva Precisa",
+          "role": "mobility",
+          "unlockLevel": 8,
+          "chakraCost": 14,
+          "cooldownSeconds": 14,
+          "description": "Movimento rápido para escapar de ataques."
+        },
+        {
+          "id": "team_support",
+          "name": "Apoio ao Time",
+          "role": "support",
+          "unlockLevel": 18,
+          "chakraCost": 25,
+          "cooldownSeconds": 35,
+          "description": "Ajuda um aliado próximo com suporte; efeito final será balanceado no jogo."
+        }
+      ]
+    },
+    {
+      "id": "shikamaru",
+      "name": "Shikamaru Nara",
+      "outfitId": null,
+      "classicSkills": [
+        {
+          "id": "kage_mane",
+          "name": "Kage Mane no Jutsu",
+          "role": "root",
+          "unlockLevel": 1,
+          "chakraCost": 20,
+          "cooldownSeconds": 18,
+          "description": "Prende um alvo por pouco tempo se estiver no alcance."
+        },
+        {
+          "id": "shadow_bind",
+          "name": "Prisão das Sombras",
+          "role": "area_control",
+          "unlockLevel": 12,
+          "chakraCost": 30,
+          "cooldownSeconds": 28,
+          "description": "Controla uma pequena área ao redor das sombras."
+        },
+        {
+          "id": "kagemane_strategy",
+          "name": "Estratégia das Sombras",
+          "role": "debuff",
+          "unlockLevel": 22,
+          "chakraCost": 35,
+          "cooldownSeconds": 38,
+          "description": "Reduz temporariamente a mobilidade de um inimigo."
+        }
+      ]
+    },
+    {
+      "id": "ino",
+      "name": "Ino Yamanaka",
+      "outfitId": null,
+      "classicSkills": [
+        {
+          "id": "shintenshin",
+          "name": "Shintenshin no Jutsu",
+          "role": "mind_control",
+          "unlockLevel": 1,
+          "chakraCost": 22,
+          "cooldownSeconds": 30,
+          "description": "Técnica de transferência mental; no jogo terá duração curta e contrajogo."
+        },
+        {
+          "id": "mind_link",
+          "name": "Ligação Mental",
+          "role": "support",
+          "unlockLevel": 10,
+          "chakraCost": 18,
+          "cooldownSeconds": 25,
+          "description": "Revela informações de um alvo para a equipe."
+        },
+        {
+          "id": "sensory_focus",
+          "name": "Foco Sensorial",
+          "role": "reveal",
+          "unlockLevel": 20,
+          "chakraCost": 28,
+          "cooldownSeconds": 35,
+          "description": "Detecta presenças próximas por um breve período."
+        }
+      ]
+    },
+    {
+      "id": "choji",
+      "name": "Choji Akimichi",
+      "outfitId": null,
+      "classicSkills": [
+        {
+          "id": "baika",
+          "name": "Baika no Jutsu",
+          "role": "self_buff",
+          "unlockLevel": 1,
+          "chakraCost": 18,
+          "cooldownSeconds": 22,
+          "description": "Aumenta o tamanho e a resistência por tempo limitado."
+        },
+        {
+          "id": "nikudan_sensha",
+          "name": "Nikudan Sensha",
+          "role": "rolling_charge",
+          "unlockLevel": 12,
+          "chakraCost": 28,
+          "cooldownSeconds": 24,
+          "description": "Transforma o corpo em uma investida giratória."
+        },
+        {
+          "id": "partial_expansion",
+          "name": "Expansão Parcial",
+          "role": "heavy_strike",
+          "unlockLevel": 22,
+          "chakraCost": 34,
+          "cooldownSeconds": 30,
+          "description": "Amplia um membro para um golpe pesado."
+        }
+      ]
+    },
+    {
+      "id": "hinata",
+      "name": "Hinata Hyuga",
+      "outfitId": null,
+      "classicSkills": [
+        {
+          "id": "byakugan",
+          "name": "Byakugan",
+          "role": "reveal_buff",
+          "unlockLevel": 1,
+          "chakraCost": 16,
+          "cooldownSeconds": 28,
+          "description": "Revela alvos próximos e melhora a leitura de movimentos."
+        },
+        {
+          "id": "juho_soshiken",
+          "name": "Punhos de Leões Gêmeos",
+          "role": "melee_burst",
+          "unlockLevel": 20,
+          "chakraCost": 38,
+          "cooldownSeconds": 30,
+          "description": "Técnica avançada mostrada na fase clássica."
+        },
+        {
+          "id": "gentle_fist",
+          "name": "Punho Gentil",
+          "role": "chakra_melee",
+          "unlockLevel": 8,
+          "chakraCost": 20,
+          "cooldownSeconds": 14,
+          "description": "Golpe preciso que enfraquece temporariamente o alvo."
+        }
+      ]
+    },
+    {
+      "id": "kiba",
+      "name": "Kiba Inuzuka",
+      "outfitId": null,
+      "classicSkills": [
+        {
+          "id": "jujin_bunshin",
+          "name": "Jūjin Bunshin",
+          "role": "companion_transform",
+          "unlockLevel": 1,
+          "chakraCost": 14,
+          "cooldownSeconds": 25,
+          "description": "Akamaru assume forma semelhante à de Kiba para lutar em dupla."
+        },
+        {
+          "id": "gatsuuga",
+          "name": "Gatsūga",
+          "role": "spinning_charge",
+          "unlockLevel": 12,
+          "chakraCost": 28,
+          "cooldownSeconds": 22,
+          "description": "Ataque giratório em dupla."
+        },
+        {
+          "id": "dynamic_marking",
+          "name": "Marcação Dinâmica",
+          "role": "tracking",
+          "unlockLevel": 20,
+          "chakraCost": 18,
+          "cooldownSeconds": 32,
+          "description": "Marca um alvo para facilitar o rastreamento."
+        }
+      ]
+    },
+    {
+      "id": "shino",
+      "name": "Shino Aburame",
+      "outfitId": null,
+      "classicSkills": [
+        {
+          "id": "kikaichu_swarm",
+          "name": "Enxame Kikaichū",
+          "role": "damage_over_time",
+          "unlockLevel": 1,
+          "chakraCost": 18,
+          "cooldownSeconds": 16,
+          "description": "Insetos perseguem o alvo e causam dano gradual."
+        },
+        {
+          "id": "bug_clone",
+          "name": "Clone de Insetos",
+          "role": "decoy",
+          "unlockLevel": 10,
+          "chakraCost": 22,
+          "cooldownSeconds": 28,
+          "description": "Cria uma distração feita de insetos."
+        },
+        {
+          "id": "insect_guard",
+          "name": "Defesa de Insetos",
+          "role": "defense",
+          "unlockLevel": 20,
+          "chakraCost": 30,
+          "cooldownSeconds": 35,
+          "description": "Insetos formam uma proteção temporária."
+        }
+      ]
+    },
+    {
+      "id": "rock_lee",
+      "name": "Rock Lee",
+      "outfitId": null,
+      "classicSkills": [
+        {
+          "id": "strong_fist",
+          "name": "Punho Forte",
+          "role": "melee_combo",
+          "unlockLevel": 1,
+          "chakraCost": 0,
+          "cooldownSeconds": 8,
+          "description": "Combinação física rápida; Lee luta principalmente com taijutsu."
+        },
+        {
+          "id": "front_lotus",
+          "name": "Lótus Frontal",
+          "role": "single_target_burst",
+          "unlockLevel": 12,
+          "chakraCost": 0,
+          "cooldownSeconds": 28,
+          "description": "Técnica de taijutsu de alto risco e alto impacto."
+        },
+        {
+          "id": "primary_lotus",
+          "name": "Lótus Primária",
+          "role": "ultimate",
+          "unlockLevel": 25,
+          "chakraCost": 0,
+          "cooldownSeconds": 55,
+          "description": "Técnica avançada ligada à abertura dos portões; terá custo de energia e penalidade após o uso."
+        }
+      ]
+    },
+    {
+      "id": "neji",
+      "name": "Neji Hyuga",
+      "outfitId": null,
+      "classicSkills": [
+        {
+          "id": "byakugan",
+          "name": "Byakugan",
+          "role": "reveal_buff",
+          "unlockLevel": 1,
+          "chakraCost": 16,
+          "cooldownSeconds": 28,
+          "description": "Revela alvos próximos e melhora a leitura de movimentos."
+        },
+        {
+          "id": "hakkeshou_kaiten",
+          "name": "Hakkeshō Kaiten",
+          "role": "area_defense",
+          "unlockLevel": 15,
+          "chakraCost": 32,
+          "cooldownSeconds": 30,
+          "description": "Gira e cria uma defesa ao redor do usuário."
+        },
+        {
+          "id": "hakke_rokujuuyon_shou",
+          "name": "Hakke Rokujūyon Shō",
+          "role": "multi_hit",
+          "unlockLevel": 25,
+          "chakraCost": 42,
+          "cooldownSeconds": 40,
+          "description": "Sequência de golpes precisos nos pontos de chakra."
+        }
+      ]
+    }
+  ]
+}
