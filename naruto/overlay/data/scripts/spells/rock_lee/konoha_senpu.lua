@@ -6,6 +6,10 @@ combat:setFormula(COMBAT_FORMULA_LEVELMAGIC, -1.0, -17, -1.4, -31)
 
 local spell = Spell(SPELL_INSTANT)
 function spell.onCastSpell(creature, variant)
+    if creature:getStorageValue(45002) ~= 10 then
+        creature:sendTextMessage(MESSAGE_EVENT_ADVANCE, "Esta tecnica pertence a outro personagem.")
+        return false
+    end
     return combat:execute(creature, variant)
 end
 spell:name("Konoha Senpu")
