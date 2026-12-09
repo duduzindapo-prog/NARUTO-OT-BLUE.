@@ -1,0 +1,84 @@
+name: Testar cliente Android OTClient
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/testar-cliente-android.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build-apk:
+    name: Compilar APK de teste
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - name: Conferir ambiente
+        run: |
+          docker --version
+          docker buildx version
+          git --version
+
+      - name: Baixar OTClient fixado
+        run: |
+          git init otclient
+          git -C otclient remote add origin https://github.com/opentibiabr/otclient.git
+          git -C otclient fetch --depth 1 origin 0ddb025a37749a23ac635169f8651d74ad289e68
+          git -C otclient checkout --detach FETCH_HEAD
+          test -f otclient/Dockerfile.android
+          grep -q 'apk-artifacts' otclient/Dockerfile.android
+
+      - name: Conferir cache FreeType
+        run: |
+          mkdir -p otclient-cache
+          curl --fail --location --retry 8 --retry-all-errors --retry-delay 3 \
+            https://github.com/freetype/freetype/archive/VER-2-13-3.tar.gz \
+            -o otclient-cache/freetype-freetype-VER-2-13-3.tar.gz
+          test -s otclient-cache/freetype-freetype-VER-2-13-3.tar.gz
+
+      - name: Inserir cache FreeType no build
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          path = Path("otclient/Dockerfile.android")
+          text = path.read_text()
+          marker = "# Build APK inside the image"
+          patch = """# Cache the exact source archive required by the pinned FreeType port
+          COPY ../otclient-cache/freetype-freetype-VER-2-13-3.tar.gz /opt/vcpkg/downloads/freetype-freetype-VER-2-13-3.tar.gz
+
+          """
+          # Docker COPY cannot read outside the build context; place the cache in the context.
+          cache = Path("otclient-cache/freetype-freetype-VER-2-13-3.tar.gz")
+          target = Path("otclient/freetype-freetype-VER-2-13-3.tar.gz")
+          target.write_bytes(cache.read_bytes())
+          patch = """# Cache the exact source archive required by the pinned FreeType port
+          RUN mkdir -p /opt/vcpkg/downloads
+          COPY freetype-freetype-VER-2-13-3.tar.gz /opt/vcpkg/downloads/freetype-freetype-VER-2-13-3.tar.gz
+
+          """
+          if marker not in text:
+              raise SystemExit("Marcador do Dockerfile não encontrado")
+          path.write_text(text.replace(marker, patch + marker, 1))
+          PY
+
+      - name: Preparar Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Compilar APK
+        run: |
+          mkdir -p dist
+          docker buildx build --progress=plain --target apk-artifacts \
+            --output type=local,dest=./dist -f otclient/Dockerfile.android otclient
+          find dist -type f -name '*.apk' -print
+          test -n "$(find dist -type f -name '*.apk' -print -quit)"
+
+      - name: Publicar APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: naruto-ot-blue-cliente-android
+          path: dist/*.apk
+          if-no-files-found: error
+          retention-days: 7
