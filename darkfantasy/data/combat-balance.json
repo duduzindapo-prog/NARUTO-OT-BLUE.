@@ -1,0 +1,48 @@
+{
+  "game": "DARKBLOOD",
+  "version": 1,
+  "status": "initial_balance_targets",
+  "note": "These are design targets, not measured runtime results. Adjust after live combat tests.",
+  "vocations": [
+    {
+      "key": "knight",
+      "combat_role": "frontline",
+      "strengths": ["melee_damage", "shield_defense", "survivability"],
+      "weaknesses": ["short_range", "lower_spell_burst"],
+      "target": "Hold enemy attention and survive close combat."
+    },
+    {
+      "key": "sorcerer",
+      "combat_role": "arcane_damage",
+      "strengths": ["elemental_burst", "area_damage"],
+      "weaknesses": ["low_defense", "mana_dependency"],
+      "target": "Deal high magical damage while avoiding direct hits."
+    },
+    {
+      "key": "paladin",
+      "combat_role": "ranged_hybrid",
+      "strengths": ["distance_damage", "flexible_positioning"],
+      "weaknesses": ["ammunition_dependency", "moderate_defense"],
+      "target": "Maintain distance and deal consistent ranged damage."
+    },
+    {
+      "key": "druid",
+      "combat_role": "support_control",
+      "strengths": ["healing", "slowing", "sustained_magic"],
+      "weaknesses": ["lower_burst_damage", "mana_dependency"],
+      "target": "Control threats and sustain allies or self."
+    }
+  ],
+  "regions": [
+    {"key": "bosque_dos_corvos", "recommended_levels": [1, 7], "combat_pressure": "low"},
+    {"key": "cemiterio_velho", "recommended_levels": [8, 14], "combat_pressure": "medium"},
+    {"key": "cripta_carmesim", "recommended_levels": [15, 30], "combat_pressure": "high"}
+  ],
+  "testing_checklist": [
+    "Each vocation can defeat starter creatures with its intended weapon.",
+    "No starter creature can defeat a properly equipped level-one character in a single normal hit.",
+    "Area spells do not outperform single-target spells against one enemy at equal mana cost.",
+    "Healing does not allow indefinite survival against enemies above the recommended level.",
+    "Boss rewards are valuable but do not guarantee rare equipment on every defeat."
+  ]
+}
