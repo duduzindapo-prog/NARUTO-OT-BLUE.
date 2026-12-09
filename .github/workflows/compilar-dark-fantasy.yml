@@ -80,12 +80,16 @@ jobs:
                   raise SystemExit(f"Monstro do mapa não existe no TFS: {name}")
           print("OK: itens e criaturas do mapa existem no catálogo TFS")
           overlay = Path("projeto/darkfantasy/overlays/data")
-          for relative in ["creaturescripts/creaturescripts.xml", "creaturescripts/scripts/darkblood_welcome.lua", "talkactions/talkactions.xml", "talkactions/scripts/darkblood.lua"]:
+          for relative in ["creaturescripts/creaturescripts.xml", "creaturescripts/scripts/darkblood_welcome.lua", "talkactions/talkactions.xml", "talkactions/scripts/darkblood.lua", "npc/Guia de Darkblood.xml", "npc/scripts/darkblood_guide.lua"]:
               if not (overlay / relative).is_file():
                   raise SystemExit(f"Overlay ausente: {relative}")
           ET.parse(overlay / "creaturescripts/creaturescripts.xml")
           ET.parse(overlay / "talkactions/talkactions.xml")
+          ET.parse(overlay / "npc/Guia de Darkblood.xml")
           print("OK: overlay Lua/XML DARKBLOOD validado")
+          luac = __import__("subprocess").run(["luac", "-p", str(overlay / "npc/scripts/darkblood_guide.lua")], check=False)
+          if luac.returncode:
+              raise SystemExit("Script do guia NPC inválido")
           PY
 
       - name: Baixar conversor OTBM (versão fixada)
