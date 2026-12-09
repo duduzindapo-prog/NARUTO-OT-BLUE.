@@ -65,8 +65,20 @@ jobs:
       - name: Compilar APK
         run: |
           mkdir -p dist
-          docker buildx build --progress=plain --target apk-artifacts \
-            --output type=local,dest=./dist -f otclient/Dockerfile.android otclient
+          # Maven Central pode limitar downloads temporariamente (HTTP 429).
+          # Repetir o build permite recuperar sem alterar o código do cliente.
+          for attempt in 1 2 3; do
+            echo "Tentativa $attempt/3 de compilar o APK"
+            if docker buildx build --progress=plain --target apk-artifacts \
+              --output type=local,dest=./dist -f otclient/Dockerfile.android otclient; then
+              break
+            fi
+            if [ "$attempt" -eq 3 ]; then
+              echo "Build falhou após 3 tentativas"
+              exit 1
+            fi
+            sleep 45
+          done
           find dist -type f -name '*.apk' -print
           test -n "$(find dist -type f -name '*.apk' -print -quit)"
 
