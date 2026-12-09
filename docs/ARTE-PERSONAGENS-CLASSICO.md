@@ -33,21 +33,47 @@ O OTClient possui fluxos distintos de assets conforme a versão do cliente. A do
 - [ ] Personagem técnico de teste importado e exibido no jogo.
 - [ ] Onze outfits finais registrados e testados.
 
-## Fontes externas de sprites já localizadas
+## Fontes externas de sprites já verificadas
 
-Encontramos uma base comunitária de sprites OpenTibia que pode poupar trabalho na parte de cenário, criaturas genéricas e referências de estilo:
+### OpenTibia Sprite Pack (não integrar diretamente)
 
-- OpenTibia Sprite Pack: https://github.com/peonso/opentibia_sprite_pack
-- Licença declarada pelo repositório: Creative Commons Attribution 4.0 (CC BY 4.0).
-- O pacote contém pastas separadas para client_files, server_files, sprite_sheets e sprites_by_author.
-- Os autores devem ser conferidos em AUTHORS.md e os créditos preservados antes de integrar qualquer arquivo.
+- Repositório: https://github.com/peonso/opentibia_sprite_pack
+- Licença declarada: Creative Commons Attribution 4.0 (CC BY 4.0); preservar os créditos de AUTHORS.md.
+- O guia do próprio pacote informa que o protocolo padrão é **10.41**, que usa IDs próprios e exige alterações no engine, nos dados e no cliente.
+- Conclusão: **não é compatível diretamente com nosso TFS 1.6 / protocolo 13.10**. Não copiar `.dat`, `.spr`, IDs de outfit, efeitos ou itens desse pacote para o projeto. Só poderia servir como referência visual ou após um projeto separado de conversão e validação, que não é prioridade agora.
 
-Importante: esse pacote é de assets comunitários genéricos; não confirmei nele um conjunto completo dos 11 personagens de Naruto. Não vamos renomear sprites aleatórios como Naruto/Sasuke. Primeiro vamos selecionar um outfit-base realmente compatível com o nosso cliente, conferir a autoria e licença do arquivo específico, e testar a importação no protocolo 13.10.
+### Spritework (candidato para edição dos assets corretos)
 
-Ferramenta útil para inspecionar e editar assets OpenTibia no navegador: https://spritework.otservers.online/spritework. Ela anuncia suporte a assets OTClient, mas ainda precisamos validar a compatibilidade com a revisão exata usada pelo projeto.
+- Editor: https://spritework.otservers.online/spritework
+- O site declara suporte a clientes 7.10–10.99 via `.dat/.spr` e a clientes 11+ via pasta de assets/appearances/spritesheets.
+- Também declara suporte a opções estendidas do OTClient e leitura local no navegador.
+- Como nosso alvo é 13.10, o caminho a investigar é o formato moderno de assets (11+), não importar o pacote antigo OTSP.
+- Ainda falta abrir uma cópia real dos assets da revisão escolhida do OTClient e confirmar que o editor preserva exatamente os arquivos e recursos exigidos pelo nosso cliente. Não salvar nem substituir assets originais antes desse teste.
 
-## Referências
+### Regras para selecionar arte
 
+1. Preferir sprites/outfits com licença explícita e créditos identificáveis.
+2. Registrar origem, autor, licença e arquivo exato antes de copiar qualquer asset.
+3. Não usar um sprite genérico e rotulá-lo como personagem de Naruto.
+4. Confirmar quatro direções, animações, escala e transparência.
+5. Testar primeiro um único outfit no cliente Android; só depois expandir para os outros dez.
+
+## Estado atualizado
+
+- [x] Catálogo conceitual dos 11 personagens.
+- [x] Identificada uma fonte comunitária CC BY 4.0.
+- [x] Verificada a incompatibilidade direta do pacote OTSP (protocolo padrão 10.41).
+- [x] Identificado editor que declara suporte a assets modernos 11+.
+- [ ] Cliente Android compilado e iniciado com sucesso.
+- [ ] Assets reais do cliente 13.10 inspecionados e backupados.
+- [ ] Um outfit de teste importado e validado no Android.
+- [ ] Onze outfits finais registrados e testados.
+
+## Referências técnicas
+
+- Guia OTSP e protocolo 10.41: https://github.com/peonso/opentibia_sprite_pack/blob/master/GUIDE.md
+- Licença e créditos OTSP: https://github.com/peonso/opentibia_sprite_pack
+- Spritework e formatos 7.10–10.99 / 11+: https://spritework.otservers.online/spritework
 - OTClient OpenTibiaBR: https://github.com/opentibiabr/otclient
 - Guia upstream de assets: https://github.com/opentibiabr/otclient/blob/main/docs/client-assets-auto-install.md
 - Guia Android do projeto: https://github.com/opentibiabr/otclient/blob/main/docs/building/android.md
