@@ -1,0 +1,19 @@
+-- Sakura Haruno: Controle de Chakra / golpe preciso (prototipo).
+local combat = Combat()
+combat:setParameter(COMBAT_PARAM_TYPE, COMBAT_PHYSICALDAMAGE)
+combat:setParameter(COMBAT_PARAM_EFFECT, CONST_ME_HITAREA)
+combat:setFormula(COMBAT_FORMULA_LEVELMAGIC, -1.0, -12, -1.4, -24)
+
+local spell = Spell(SPELL_INSTANT)
+function spell.onCastSpell(creature, variant)
+    return combat:execute(creature, variant)
+end
+spell:name("Golpe de Chakra")
+spell:words("golpe chakra")
+spell:group("attack")
+spell:level(5)
+spell:mana(12)
+spell:cooldown(9000)
+spell:needTarget(true)
+spell:isAggressive(true)
+spell:register()
