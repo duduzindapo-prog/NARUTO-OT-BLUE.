@@ -1,0 +1,35 @@
+name: Validar cliente web DARKBLOOD
+
+on:
+  push:
+    branches: [dark-fantasy-reboot]
+    paths:
+      - 'web-client/**'
+      - 'docs/CLIENTE-WEB.md'
+      - '.github/workflows/validar-cliente-web.yml'
+  pull_request:
+    branches: [dark-fantasy-reboot]
+    paths:
+      - 'web-client/**'
+      - 'docs/CLIENTE-WEB.md'
+      - '.github/workflows/validar-cliente-web.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar projeto
+        uses: actions/checkout@v4
+      - name: Conferir arquivos do cliente
+        run: |
+          test -s web-client/index.html
+          test -s web-client/style.css
+          test -s web-client/app.js
+          grep -q 'id="world"' web-client/index.html
+          grep -q 'id="attack"' web-client/index.html
+      - name: Validar JavaScript
+        run: node --check web-client/app.js
