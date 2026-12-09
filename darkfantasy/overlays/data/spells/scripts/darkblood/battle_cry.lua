@@ -4,7 +4,7 @@ combat:setParameter(COMBAT_PARAM_EFFECT, CONST_ME_HITAREA)
 combat:setArea(createCombatArea(AREA_CIRCLE2X2))
 
 function onGetFormulaValues(player, level, magicLevel)
-    local skill = player:getSkillLevel(SKILL_SWORD)
+    local skill = math.max(player:getSkillLevel(SKILL_SWORD), player:getSkillLevel(SKILL_AXE), player:getSkillLevel(SKILL_CLUB))
     local min = (level / 5) + (skill * 1.1) + 12
     local max = (level / 5) + (skill * 1.6) + 20
     return -min, -max
