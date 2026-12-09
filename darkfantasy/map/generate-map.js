@@ -77,6 +77,37 @@ buildBuilding(17, 7, 24, 14, 405, 5261, "south", 20);
 buildBuilding(26, 7, 31, 14, 405, 5261, "south", 28);
 buildBuilding(26, 16, 31, 22, 413, 371, "south", 28);
 
+// Town facilities: a fenced practice yard and a paved market forecourt.
+function buildTrainingYard() {
+  const x1 = 2, y1 = 16, x2 = 8, y2 = 20;
+  for (let y = y1; y <= y2; y++) {
+    for (let x = x1; x <= x2; x++) {
+      const tile = getTile(x, y);
+      tile.tileid = 405;
+      tile.items = [];
+      const boundary = x === x1 || x === x2 || y === y1 || y === y2;
+      const gate = y === y2 && x === 5;
+      if (boundary && !gate) putItem(x, y, 371);
+    }
+  }
+  // Clear stone approach from the gate to the main road.
+  for (let y = 20; y <= 22; y++) {
+    const tile = getTile(5, y);
+    tile.tileid = 19744;
+    tile.items = [];
+  }
+  putItem(3, 17, 2044);
+  putItem(7, 17, 2044);
+}
+buildTrainingYard();
+for (let y = 16; y <= 20; y++) {
+  for (let x = 17; x <= 24; x++) {
+    const tile = getTile(x, y);
+    tile.tileid = 19744;
+    tile.items = [];
+  }
+}
+
 // Depot chest and lamps. These IDs are present in the TFS 1.6 item catalog.
 putItem(20, 10, 2594, { depotId: 1 });
 putItem(9, 10, 2044);
