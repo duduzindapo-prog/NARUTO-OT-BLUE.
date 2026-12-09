@@ -51,6 +51,8 @@ RUN mkdir -p /opt/vcpkg/downloads \\
           docker buildx build \
             --progress=plain \
             --target apk-artifacts \
+            --cache-from type=gha,scope=darkblood-otclient-android \
+            --cache-to type=gha,scope=darkblood-otclient-android,mode=max \
             --output type=local,dest=./dist \
             -f otclient/Dockerfile.android \
             otclient
