@@ -40,4 +40,7 @@ shopModule:addBuyableItem({"arrow", "flecha"}, 2544, 2, "arrow")
 shopModule:addBuyableItem({"wand of vortex", "wand", "varinha"}, 2190, 80, "wand of vortex")
 shopModule:addBuyableItem({"snakebite rod", "rod", "bastao"}, 2182, 80, "snakebite rod")
 
+shopModule:addSellableItem({"meat", "carne"}, 2666, 2, "meat")
+shopModule:addSellableItem({"wolf paw", "pata de lobo"}, 5897, 12, "wolf paw")
+
 npcHandler:addModule(FocusModule:new())
