@@ -89,6 +89,42 @@ for (let x = 32; x <= 36; x++) {
   for (let y = 22; y <= 26; y++) getTile(x, y).tileid = 19744;
 }
 
+// Cripta Carmesim: three connected chambers carved into the eastern forest.
+function buildDungeonRoom(x1, y1, x2, y2, door) {
+  for (let y = y1; y <= y2; y++) {
+    for (let x = x1; x <= x2; x++) {
+      const tile = getTile(x, y);
+      tile.tileid = 413;
+      tile.items = []; // clear any forest decoration inside the dungeon
+      const boundary = x === x1 || x === x2 || y === y1 || y === y2;
+      if (!boundary) continue;
+      const isDoor =
+        (door.side === "west" && x === x1 && y === door.at) ||
+        (door.side === "east" && x === x2 && y === door.at) ||
+        (door.side === "north" && y === y1 && x === door.at) ||
+        (door.side === "south" && y === y2 && x === door.at);
+      if (!isDoor) putItem(x, y, 371);
+    }
+  }
+}
+function paveDungeonCorridor(x1, y1, x2, y2) {
+  const minX = Math.min(x1, x2), maxX = Math.max(x1, x2);
+  const minY = Math.min(y1, y2), maxY = Math.max(y1, y2);
+  for (let y = minY; y <= maxY; y++) {
+    for (let x = minX; x <= maxX; x++) {
+      const tile = getTile(x, y);
+      tile.tileid = 413;
+      tile.items = [];
+    }
+  }
+}
+buildDungeonRoom(43, 5, 50, 12, { side: "east", at: 9 });
+buildDungeonRoom(53, 5, 61, 12, { side: "west", at: 9 });
+buildDungeonRoom(48, 15, 61, 22, { side: "north", at: 57 });
+paveDungeonCorridor(39, 9, 43, 9); // forest entrance
+paveDungeonCorridor(50, 9, 53, 9); // first to second chamber
+paveDungeonCorridor(57, 12, 57, 15); // descent to the boss chamber
+
 // Dark forest: tree clusters deliberately leave a clear path and spawn pockets.
 const treePositions = [
   [39,8],[42,10],[46,7],[51,9],[57,7],[61,12],
@@ -159,11 +195,11 @@ const spawnXml = `<?xml version="1.0" encoding="UTF-8"?>
     <monster name="Esqueleto Errante" x="0" y="0" z="${Z}" spawntime="100" />
     <monster name="Esqueleto Errante" x="2" y="1" z="${Z}" spawntime="100" />
   </spawn>
-  <spawn centerx="${BASE_X + 59}" centery="${BASE_Y + 20}" centerz="${Z}" radius="2">
+  <spawn centerx="${BASE_X + 46}" centery="${BASE_Y + 8}" centerz="${Z}" radius="1">
     <monster name="Vampiro Menor" x="0" y="0" z="${Z}" spawntime="150" />
     <monster name="Vampiro Menor" x="1" y="1" z="${Z}" spawntime="150" />
   </spawn>
-  <spawn centerx="${BASE_X + 59}" centery="${BASE_Y + 40}" centerz="${Z}" radius="1">
+  <spawn centerx="${BASE_X + 55}" centery="${BASE_Y + 18}" centerz="${Z}" radius="1">
     <monster name="Senhor Carmesim" x="0" y="0" z="${Z}" spawntime="3600" />
   </spawn>
   <spawn centerx="${BASE_X + 12}" centery="${BASE_Y + 11}" centerz="${Z}" radius="1">
