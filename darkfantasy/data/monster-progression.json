@@ -1,0 +1,34 @@
+{
+  "game": "DARKBLOOD",
+  "version": 1,
+  "notes": "Experience and rewards are initial balancing targets and require playtesting.",
+  "regions": [
+    {
+      "key": "bosque_dos_corvos",
+      "recommended_level": "1-7",
+      "creatures": [
+        {"name":"Wolf","role":"starter","experience":18,"health":25,"loot":["meat","wolf paw"]},
+        {"name":"Lobo Sombrio","role":"uncommon","experience":28,"health":40,"loot":["gold coin","meat"]},
+        {"name":"Spider","role":"starter","experience":22,"health":20,"loot":["spider silk"]}
+      ]
+    },
+    {
+      "key": "cemiterio_velho",
+      "recommended_level": "8-14",
+      "creatures": [
+        {"name":"Skeleton","role":"common","experience":35,"health":50,"loot":["bone","gold coin"]},
+        {"name":"Esqueleto Errante","role":"uncommon","experience":65,"health":90,"loot":["bone","gold coin","skull"]},
+        {"name":"Ghoul","role":"dangerous","experience":85,"health":100,"loot":["gold coin","meat"]}
+      ]
+    },
+    {
+      "key": "cripta_carmesim",
+      "recommended_level": "15+",
+      "creatures": [
+        {"name":"Vampiro Menor","role":"elite","experience":220,"health":350,"loot":["gold coin","skull","health potion"]},
+        {"name":"Vampire","role":"elite","experience":305,"health":475,"loot":["gold coin","vampire teeth","blood preservation"]},
+        {"name":"Senhor Carmesim","role":"boss","experience":1200,"health":1800,"loot":["gold coin","skull","health potion"]}
+      ]
+    }
+  ]
+}
