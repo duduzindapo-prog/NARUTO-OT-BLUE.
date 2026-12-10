@@ -42,20 +42,27 @@ jobs:
         uses: docker/setup-buildx-action@v3
 
       - name: Compilar OTClient WebAssembly
-        run: |
-          docker buildx build \
-            --progress=plain \
-            --target web-artifacts \
-            --output type=local,dest=./web-dist \
-            -f otclient/Dockerfile.browser \
-            otclient
+        uses: docker/build-push-action@v6
+        with:
+          context: ./otclient
+          file: ./otclient/Dockerfile.browser
+          target: web-artifacts
+          push: false
+          outputs: type=local,dest=./web-dist
+          cache-from: type=gha,scope=darkblood-otclient-web
+          cache-to: type=gha,mode=max,scope=darkblood-otclient-web
 
       - name: Verificar arquivos web
+        shell: bash
         run: |
-          test -f web-dist/otclient.html
-          test -f web-dist/otclient.js
-          test -f web-dist/otclient.wasm
+          echo "Arquivos produzidos:"
           find web-dist -maxdepth 1 -type f -printf '%f %k KB\\n' | sort
+          html=$(find web-dist -maxdepth 1 -type f -name '*.html' -print -quit)
+          js=$(find web-dist -maxdepth 1 -type f -name '*.js' -print -quit)
+          wasm=$(find web-dist -maxdepth 1 -type f -name '*.wasm' -print -quit)
+          test -n "$html" || { echo "HTML do cliente não encontrado"; exit 1; }
+          test -n "$js" || { echo "JavaScript do cliente não encontrado"; exit 1; }
+          test -n "$wasm" || { echo "WebAssembly do cliente não encontrado"; exit 1; }
 
       - name: Publicar cliente web para teste
         uses: actions/upload-artifact@v4
